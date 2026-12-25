@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Landfall: five lights on a dark coast, and the list that names them</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Five lighthouses flash on a dark coast, each in its own rhythm. Count them against the light list and give each its name, as a navigator does making the land at night.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Landfall</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="sea" role="img" aria-describedby="said" aria-label="A dark coast seen from the sea: a line of low hills on the horizon with five lighthouses along it, each flashing in its own rhythm. With Sound on, a tone sounds while the chosen light is lit."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="p0"></span><span class="pin" id="p1"></span><span class="pin" id="p2"></span><span class="pin" id="p3"></span><span class="pin" id="p4"></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The light list">
+  <div class="controls">
+    <fieldset class="count"><legend>Light</legend><label><input type="radio" name="light" value="0" checked aria-label="the first light from the left"><span>1</span></label><label><input type="radio" name="light" value="1" aria-label="the second light from the left"><span>2</span></label><label><input type="radio" name="light" value="2" aria-label="the third light from the left"><span>3</span></label><label><input type="radio" name="light" value="3" aria-label="the fourth light from the left"><span>4</span></label><label><input type="radio" name="light" value="4" aria-label="the fifth light from the left"><span>5</span></label></fieldset>
+    <button type="button" class="btn ghost small" id="sound" aria-pressed="false">Sound</button>
+    <p class="cap">The light list. Each strip is fifteen seconds.</p>
+    <div id="list"></div>
+    <button type="submit" class="btn" id="go">Check</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>

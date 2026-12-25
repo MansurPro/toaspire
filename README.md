@@ -23,7 +23,7 @@ Each picture opens the live page.
 | [![Balloon](assets/img/balloon.webp)](https://mansurpro.github.io/toaspire/balloon/)<br>**[Balloon](https://mansurpro.github.io/toaspire/balloon/)** | [![Changes](assets/img/changes.webp)](https://mansurpro.github.io/toaspire/changes/)<br>**[Changes](https://mansurpro.github.io/toaspire/changes/)** | [![Staircase](assets/img/staircase.webp)](https://mansurpro.github.io/toaspire/staircase/)<br>**[Staircase](https://mansurpro.github.io/toaspire/staircase/)** |
 | [![Geodesic](assets/img/geodesic.webp)](https://mansurpro.github.io/toaspire/geodesic/)<br>**[Geodesic](https://mansurpro.github.io/toaspire/geodesic/)** | [![Trebuchet](assets/img/trebuchet.webp)](https://mansurpro.github.io/toaspire/trebuchet/)<br>**[Trebuchet](https://mansurpro.github.io/toaspire/trebuchet/)** | [![Wave](assets/img/wave.webp)](https://mansurpro.github.io/toaspire/wave/)<br>**[Wave](https://mansurpro.github.io/toaspire/wave/)** |
 | [![Slide Rule](assets/img/sliderule.webp)](https://mansurpro.github.io/toaspire/sliderule/)<br>**[Slide Rule](https://mansurpro.github.io/toaspire/sliderule/)** | [![Regulator](assets/img/regulator.webp)](https://mansurpro.github.io/toaspire/regulator/)<br>**[Regulator](https://mansurpro.github.io/toaspire/regulator/)** | [![Arch](assets/img/arch.webp)](https://mansurpro.github.io/toaspire/arch/)<br>**[Arch](https://mansurpro.github.io/toaspire/arch/)** |
-| [![Gears](assets/img/gears.webp)](https://mansurpro.github.io/toaspire/gears/)<br>**[Gears](https://mansurpro.github.io/toaspire/gears/)** | | |
+| [![Gears](assets/img/gears.webp)](https://mansurpro.github.io/toaspire/gears/)<br>**[Gears](https://mansurpro.github.io/toaspire/gears/)** | [![Landfall](assets/img/landfall.webp)](https://mansurpro.github.io/toaspire/landfall/)<br>**[Landfall](https://mansurpro.github.io/toaspire/landfall/)** | |
 
 ## Running it
 
@@ -66,7 +66,8 @@ Each picture opens the live page.
 | `regulator/` | Reckoning game: a pendulum clock wrong by an unknown amount, set right by its rating nut a day at a time |
 | `arch/` | Statics toy: a round and a pointed stone arch with their lines of thrust, to thin, load and strike |
 | `gears/` | Counting toy: one pair of gear wheels with a marked tooth on each, and the teeth that pass before the two meet again |
-| `hall/` | The hub again as a first-person walk: a yard with thirty-four flat-coloured pavilions, one project framed in each |
+| `landfall/` | Five-light game: lighthouses on a dark coast told apart by their rhythms against a navigator's light list |
+| `hall/` | The hub again as a first-person walk: a yard with thirty-five flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

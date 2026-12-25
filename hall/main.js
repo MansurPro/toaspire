@@ -45,6 +45,7 @@ export const PAVILIONS = [
   { name: 'Regulator', g: '--ink', i: '--yellow', href: '../regulator/', img: 'regulator', verb: 'Play', ar: 1450 / 693 },
   { name: 'Arch', g: '--cobalt', i: '--cream', href: '../arch/', img: 'arch', verb: 'Open', ar: 1450 / 693 },
   { name: 'Gears', g: '--tomato', i: '--ink', href: '../gears/', img: 'gears', verb: 'Open', ar: 1450 / 693 },
+  { name: 'Landfall', g: '--ink', i: '--cream', href: '../landfall/', img: 'landfall', verb: 'Play', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider
