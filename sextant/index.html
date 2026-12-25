@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sextant: a star, a horizon, and the few minutes with both</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Take a star sight at dusk: bring Polaris down to the horizon with a sextant before the horizon is lost, and find the ship's latitude to the mile.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Sextant</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="The round field of a sextant's telescope with the sea horizon across it, and beside it the sextant's arc with its arm."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinField">through the telescope</span><span class="pin" id="deg0">0</span><span class="pin" id="deg30">30</span><span class="pin" id="deg60">60</span><span class="pin" id="deg90">90</span><span class="pin" id="deg120">120</span><span class="pin" id="pinDR">reckoned</span><span class="pin" id="pinRead"></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The sextant">
+  <div class="controls">
+    <button type="submit" class="btn" id="take">Take the sight</button>
+    <label class="field" for="arm">Arm <output id="armv" aria-hidden="true"></output>
+      <input type="range" id="arm" min="15" max="75" step="0.5" value="45"></label>
+    <label class="field" for="drum">Drum <output id="drumv" aria-hidden="true"></output>
+      <input type="range" id="drum" min="-30" max="30" step="1" value="0"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
