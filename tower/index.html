@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tower: move the stack, and find the rule that needs no thinking</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><path d='M4 26h24M16 26V6' stroke='%23fbf4da' stroke-width='2'/><rect x='6' y='20' width='20' height='5' rx='2' fill='%23fbf4da'/><rect x='9' y='14' width='14' height='5' rx='2' fill='%23fbf4da'/><rect x='12' y='8' width='8' height='5' rx='2' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Move a stack of discs across three pegs, one at a time, never a larger on a smaller. Then try the two buttons that solve it without a thought: the small disc round, and the only other move.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Tower</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<main class="board" id="board" aria-label="Three pegs"></main>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The tower">
+  <div class="controls">
+    <button type="button" class="btn" id="again">Start again</button>
+    <fieldset class="count"><legend>Discs</legend>
+      <label><input type="radio" name="n" value="3"><span>3</span></label>
+      <label><input type="radio" name="n" value="4" checked><span>4</span></label>
+      <label><input type="radio" name="n" value="5"><span>5</span></label>
+      <label><input type="radio" name="n" value="6"><span>6</span></label>
+    </fieldset>
+    <fieldset class="rule"><legend>Small disc</legend>
+      <button type="button" class="btn ghost" id="smallL" aria-label="Small disc one peg left">Left</button>
+      <button type="button" class="btn ghost" id="smallR" aria-label="Small disc one peg right">Right</button>
+    </fieldset>
+    <span class="then" aria-hidden="true">then</span>
+    <button type="button" class="btn ghost" id="other">The only other move</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
