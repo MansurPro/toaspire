@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Needles: drop needles on a ruled floor and find pi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><path d='M3 11h26M3 21h26' stroke='%23fbf4da' stroke-width='2'/><path d='M8 6l6 9' stroke='%23f5cd1c' stroke-width='2.5' stroke-linecap='round'/><path d='M17 13l9 5' stroke='%23fbf4da' stroke-width='2.5' stroke-linecap='round'/><path d='M9 17l4 9' stroke='%23f5cd1c' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<meta name="description" content="A floor ruled with lines one needle apart. Drop needles anyhow and count the ones across a line: twice the needles over the crossings creeps toward pi, and the page says how slowly.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Needles</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A ruled floor with needles lying on it."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The needles">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Drop one</button>
+    <button type="button" class="btn ghost" id="ten" aria-label="Drop ten">Ten</button>
+    <button type="button" class="btn ghost" id="many" aria-label="Drop a thousand">A thousand</button>
+    <button type="button" class="btn ghost" id="again">Sweep up</button>
+    <p id="said" role="status"></p>
+    <p class="source">The problem is the Comte de Buffon's, printed 1777.</p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
