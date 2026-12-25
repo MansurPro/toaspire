@@ -139,6 +139,15 @@
         ],
         "createdAt": "2026-12-25T09:24:57.634Z",
         "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as the ground for a cobalt abacus; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tackle/index.html"
+        ],
+        "createdAt": "2026-12-25T11:15:00.000Z",
+        "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as the ground for a cobalt tackle and a tomato load; not user confirmed"
       }
     ]
   }
