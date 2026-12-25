@@ -32,6 +32,7 @@ Each picture opens the live page.
 | [![Engine](assets/img/engine.webp)](https://mansurpro.github.io/toaspire/engine/)<br>**[Engine](https://mansurpro.github.io/toaspire/engine/)** | [![Key](assets/img/key.webp)](https://mansurpro.github.io/toaspire/key/)<br>**[Key](https://mansurpro.github.io/toaspire/key/)** | [![Stops](assets/img/stops.webp)](https://mansurpro.github.io/toaspire/stops/)<br>**[Stops](https://mansurpro.github.io/toaspire/stops/)** |
 | [![Moiré](assets/img/moire.webp)](https://mansurpro.github.io/toaspire/moire/)<br>**[Moiré](https://mansurpro.github.io/toaspire/moire/)** | [![Cup](assets/img/cup.webp)](https://mansurpro.github.io/toaspire/cup/)<br>**[Cup](https://mansurpro.github.io/toaspire/cup/)** | [![Sunflower](assets/img/sunflower.webp)](https://mansurpro.github.io/toaspire/sunflower/)<br>**[Sunflower](https://mansurpro.github.io/toaspire/sunflower/)** |
 | [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | [![Roads](assets/img/roads.webp)](https://mansurpro.github.io/toaspire/roads/)<br>**[Roads](https://mansurpro.github.io/toaspire/roads/)** | [![Nim](assets/img/nim.webp)](https://mansurpro.github.io/toaspire/nim/)<br>**[Nim](https://mansurpro.github.io/toaspire/nim/)** |
+| [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | | |
 
 ## Running it
 
@@ -100,7 +101,8 @@ Each picture opens the live page.
 | `descent/` | Racing toy: three beads down three wires, the straight one, the fastest curve there is, and one you bend |
 | `roads/` | Map puzzle: join four towns with the least road by dragging two forks, or let soap film find it |
 | `nim/` | Match game: Nim against a page that plays perfectly, with the sum that beats it on a switch |
-| `hall/` | The hub again as a first-person walk: a yard with sixty flat-coloured pavilions, one project framed in each |
+| `sieve/` | Number puzzle: strike out multiples on a board of a hundred until only the primes stand |
+| `hall/` | The hub again as a first-person walk: a yard with sixty-one flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
