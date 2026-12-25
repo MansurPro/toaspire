@@ -36,7 +36,7 @@ Each picture opens the live page.
 | [![Life](assets/img/life.webp)](https://mansurpro.github.io/toaspire/life/)<br>**[Life](https://mansurpro.github.io/toaspire/life/)** | [![Wells](assets/img/wells.webp)](https://mansurpro.github.io/toaspire/wells/)<br>**[Wells](https://mansurpro.github.io/toaspire/wells/)** | [![Parity](assets/img/parity.webp)](https://mansurpro.github.io/toaspire/parity/)<br>**[Parity](https://mansurpro.github.io/toaspire/parity/)** |
 | [![Snowflake](assets/img/snowflake.webp)](https://mansurpro.github.io/toaspire/snowflake/)<br>**[Snowflake](https://mansurpro.github.io/toaspire/snowflake/)** | [![Doors](assets/img/doors.webp)](https://mansurpro.github.io/toaspire/doors/)<br>**[Doors](https://mansurpro.github.io/toaspire/doors/)** | [![Lens](assets/img/lens.webp)](https://mansurpro.github.io/toaspire/lens/)<br>**[Lens](https://mansurpro.github.io/toaspire/lens/)** |
 | [![Truss](assets/img/truss.webp)](https://mansurpro.github.io/toaspire/truss/)<br>**[Truss](https://mansurpro.github.io/toaspire/truss/)** | [![Shuffle](assets/img/shuffle.webp)](https://mansurpro.github.io/toaspire/shuffle/)<br>**[Shuffle](https://mansurpro.github.io/toaspire/shuffle/)** | [![Needles](assets/img/needles.webp)](https://mansurpro.github.io/toaspire/needles/)<br>**[Needles](https://mansurpro.github.io/toaspire/needles/)** |
-| [![Cam](assets/img/cam.webp)](https://mansurpro.github.io/toaspire/cam/)<br>**[Cam](https://mansurpro.github.io/toaspire/cam/)** | | |
+| [![Cam](assets/img/cam.webp)](https://mansurpro.github.io/toaspire/cam/)<br>**[Cam](https://mansurpro.github.io/toaspire/cam/)** | [![Leap](assets/img/leap.webp)](https://mansurpro.github.io/toaspire/leap/)<br>**[Leap](https://mansurpro.github.io/toaspire/leap/)** | |
 
 ## Running it
 
@@ -118,7 +118,8 @@ Each picture opens the live page.
 | `shuffle/` | Card toy: a pack drawn as a plot, riffled a press at a time until the stripes are gone |
 | `needles/` | Chance toy: needles dropped on a ruled floor, and pi found in the count of those across a line |
 | `cam/` | Machine toy: a cam, the rod riding on it, and the rim unrolled beside it to reshape by hand |
-| `hall/` | The hub again as a first-person walk: a yard with seventy-three flat-coloured pavilions, one project framed in each |
+| `leap/` | Calendar toy: the spring equinox drifting through the months under three leap-day rules |
+| `hall/` | The hub again as a first-person walk: a yard with seventy-four flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leap: why the calendar needs its odd days</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><path d='M4 11h24v12H4zM10 11v12M16 11v12M22 11v12' fill='none' stroke='%23fbf4da' stroke-width='2'/><circle cx='19' cy='17' r='3.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="The seasons take 365.2422 days to come round. Count the years three ways, run the centuries, and watch the spring equinox slide through the calendar, creep, or hold.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Leap</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A calendar of twelve months with a marker where the spring equinox falls."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="m0"></span><span class="pin" id="m1"></span><span class="pin" id="m2"></span><span class="pin" id="m3"></span><span class="pin" id="m4"></span><span class="pin" id="m5"></span><span class="pin" id="m6"></span><span class="pin" id="m7"></span><span class="pin" id="m8"></span><span class="pin" id="m9"></span><span class="pin" id="m10"></span><span class="pin" id="m11"></span><span class="pin" id="pinNow"></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The calendar">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Run the centuries</button>
+    <fieldset class="count"><legend>Leap days</legend>
+      <label><input type="radio" name="rule" value="none" checked><span>None</span></label>
+      <label><input type="radio" name="rule" value="four"><span>One year in four</span></label>
+      <label><input type="radio" name="rule" value="greg"><span>As now</span></label>
+    </fieldset>
+    <label class="field" for="years">Years on <output id="yv" aria-hidden="true"></output>
+      <input type="range" id="years" min="0" max="3000" step="10" value="0"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
