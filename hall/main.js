@@ -31,6 +31,7 @@ export const PAVILIONS = [
   { name: 'Stool', g: '--cream', i: '--cobalt', href: '../stool/', img: 'stool', verb: 'Open', ar: 1450 / 693 },
   { name: 'Hump Yard', g: '--ink', i: '--cream', href: '../hump/', img: 'hump', verb: 'Play', ar: 1450 / 693 },
   { name: 'Signal Box', g: '--tomato', i: '--ink', href: '../signal/', img: 'signal', verb: 'Play', ar: 1450 / 693 },
+  { name: 'Mirrors', g: '--ink', i: '--tomato', href: '../mirrors/', img: 'mirrors', verb: 'Open', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider
