@@ -93,3 +93,4 @@ label[for="R"], label[for="index"] { width: 9rem; max-width: 100%; }
 .count input:focus-visible + span { outline: 3px solid var(--i); outline-offset: 6px; }
 @media (pointer: coarse) { .count span { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; } }
 @media (max-width: 760px) { .readout span { display: block; } .readout span + span::before { content: none; } }
+@media (max-width: 760px) { label[for="screen"] { width: 100%; } }      /* the one to play with takes the whole row on a phone */
