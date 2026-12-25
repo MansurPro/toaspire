@@ -111,7 +111,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after { content: ""; width: 0.45rem; height: 0.45rem; border-right: var(--rule) solid; border-bottom: var(--rule) solid; rotate: 45deg; translate: 0 -0.15rem; }
 .menu[open] summary { border-color: currentColor; } .menu[open] summary::after { rotate: -135deg; translate: 0 0.1rem; }
-.menu > ul { position: absolute; right: 0; top: calc(100% + 0.5rem); display: grid; grid-template-columns: repeat(2, max-content); gap: 0 1.75rem; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.6rem 1.1rem 0.7rem; }
+.menu > ul { position: absolute; right: 0; top: calc(100% + 0.5rem); display: grid; grid-template-columns: repeat(5, max-content); max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overflow-y: auto; overscroll-behavior: contain; gap: 0 1.75rem; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.6rem 1.1rem 0.7rem; }
 .menu > ul a { display: block; white-space: nowrap; }
 .mark { font: 800 1.5rem/1 var(--display); letter-spacing: -0.03em; }
 .intro { width: min(27rem, 100%); margin-top: auto; position: sticky; bottom: var(--pad); }
@@ -174,7 +174,7 @@ footer { position: relative; z-index: 2; font-size: 0.9375rem; background: var(-
   .sec-plate > h1 + .intro { margin-top: 1.25rem; }
   .nav { flex-wrap: wrap; row-gap: 0.25rem; }
   .nav > ul { flex-basis: 100%; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.9375rem; }      /* links drop to their own row, leaving the top right for the readout */
-  .menu > ul { right: auto; left: 0; }
+  .menu > ul { right: auto; left: 0; grid-template-columns: repeat(2, max-content); max-height: calc(100dvh - 9rem); }
   .menu > ul a { padding: 0.55rem 0; }
   h1 { margin-top: 1.5rem; }
   .intro { position: static; }
@@ -203,3 +203,5 @@ footer { position: relative; z-index: 2; font-size: 0.9375rem; background: var(-
   .sec .exhibit.panel { padding: 1rem 1.4rem; }
   .exhibit .spec div { padding: 0.4rem 0; }
 }
+
+@media (min-width: 761px) and (max-width: 1100px) { .menu > ul { grid-template-columns: repeat(3, max-content); } }      /* fifty names: five columns on a wide window, three between, two on a phone, and it scrolls if it must */
