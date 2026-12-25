@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monochord: one string, taken apart into its harmonics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23f5cd1c' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Pluck one string and see it twice: the shape it makes, and the eight simple motions that add up to it. Pluck it elsewhere, or touch it lightly, and both the picture and the sound change. The sound is the string as heard at its bridge.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Monochord</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="string" role="img" aria-describedby="said" aria-label="A string stretched between two bridges, drawn aside where it is plucked, and beneath it eight lines, one for each of its first eight harmonics."></canvas>
+<div id="pins" aria-hidden="true"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The string">
+  <div class="controls">
+    <fieldset class="touch"><legend>Touch it at</legend>
+      <label><input type="radio" name="touch" value="0" checked><span>nowhere</span></label>
+      <label><input type="radio" name="touch" value="2" aria-label="1/2, a half"><span>1/2</span></label>
+      <label><input type="radio" name="touch" value="3" aria-label="1/3, a third"><span>1/3</span></label>
+      <label><input type="radio" name="touch" value="4" aria-label="1/4, a quarter"><span>1/4</span></label>
+    </fieldset>
+    <label class="field" for="at">Pluck at <output id="atv" aria-hidden="true"></output>
+      <input type="range" id="at" min="4" max="96" step="1" value="20"></label>
+    <button type="button" class="btn" id="pluck">Pluck</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This string needs WebGL</h1>
+  <p>Your browser did not offer it, so the string cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
