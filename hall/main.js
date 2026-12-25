@@ -77,6 +77,7 @@ export const PAVILIONS = [
   { name: 'Life', g: '--cream', i: '--cobalt', href: '../life/', img: 'life', verb: 'Open', ar: 1456 / 839 },
   { name: 'Wells', g: '--tomato', i: '--ink', href: '../wells/', img: 'wells', verb: 'Open', ar: 1456 / 839 },
   { name: 'Parity', g: '--ink', i: '--cream', href: '../parity/', img: 'parity', verb: 'Play', ar: 1456 / 839 },
+  { name: 'Snowflake', g: '--cobalt', i: '--cream', href: '../snowflake/', img: 'snowflake', verb: 'Open', ar: 1456 / 839 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider

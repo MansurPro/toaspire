@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snowflake: an endless edge round a shape that fits on the wall</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><path d='M16 4l3.5 6h6.5l-3.3 6l3.3 6h-6.5L16 28l-3.5-6H6l3.3-6L6 10h6.5z' fill='none' stroke='%23fbf4da' stroke-width='2.5' stroke-linejoin='round'/></svg>">
+<meta name="description" content="Take a triangle and raise a bump on the middle third of every side, again and again. The edge grows by a third each time, without end; the area never reaches eight fifths of the triangle.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Snowflake</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A triangle whose edge has been folded into a snowflake outline."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The folding">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Fold again</button>
+    <label class="field" for="n">Folds <output id="nv" aria-hidden="true"></output>
+      <input type="range" id="n" min="0" max="6" step="1" value="0"></label>
+    <label class="field" for="zoom">Look closer <output id="zv" aria-hidden="true"></output>
+      <input type="range" id="zoom" min="0" max="4" step="1" value="0"></label>
+    <p id="said" role="status"></p>
+    <p class="source">The curve is Helge von Koch's, 1904.</p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
