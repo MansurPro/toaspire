@@ -60,7 +60,7 @@ function draw() {
 
 // ---------- hands ----------
 $('rail').addEventListener('input', e => { if (e.target.id === 'angle') angle = +e.target.value; else if (e.target.id === 'seeds') { n = +e.target.value; going = false; } else return; tell(); draw(); });
-$('rail').addEventListener('click', e => { const b = e.target.closest('[data-angle]'); if (!b) return; angle = b.dataset.angle === 'gold' ? Math.round(GOLD * 100) / 100 : +b.dataset.angle; tell(); draw(); });
+$('rail').addEventListener('click', e => { const b = e.target.closest('[data-angle]'); if (!b) return; angle = b.dataset.angle === 'gold' ? GOLD : +b.dataset.angle; tell(); draw(); });
 $('go').addEventListener('click', () => { const again = n >= MOST && !going; if (again) n = 1; going = !going && n < MOST; if (still.matches) { if (going || again) n = MOST; going = false; } tell(); draw(); });
 $('rail').addEventListener('submit', e => e.preventDefault());
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; last = performance.now(); });

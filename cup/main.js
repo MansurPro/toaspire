@@ -23,7 +23,7 @@ export function strikes(n, lamp) {
   return out;
 }
 // What the bright curve is called.
-export const curve = lamp => (!lamp ? 'a nephroid' : Math.abs(Math.hypot(lamp[0], lamp[1]) - 1) < .02 ? 'a cardioid' : 'neither, but on the way between');
+export const curve = lamp => (!lamp ? 'a nephroid' : Math.abs(Math.hypot(lamp[0], lamp[1]) - 1) < .02 ? 'a cardioid' : 'somewhere between a cardioid and a nephroid');
 
 const $ = id => document.getElementById(id), canvas = $('wall'), ctx = canvas.getContext('2d');
 const css = getComputedStyle(document.documentElement), GROUND = css.getPropertyValue('--g').trim(), INK = css.getPropertyValue('--i').trim(), PIECE = css.getPropertyValue('--piece').trim();
@@ -95,7 +95,7 @@ if (location.search.includes('test')) {
   console.assert(bounce(Math.PI, null) === null && bounce(2, [1.5, 0]) !== null && bounce(.1, [1.5, 0]) === null, 'no ray strikes the wall from outside');
   const low = bounce(.05, null), cross = low.from[0] + (low.to[0] - low.from[0]) * (0 - low.from[1]) / (low.to[1] - low.from[1]); console.assert(Math.abs(cross - .5) < .01, 'a ray of sunlight near the middle line crosses it half way out: the nephroid\'s point');
   console.assert([null, [-1, 0], [1.7, .4], [0, 2.2]].every(L => [1, 2, 7, 160].every(m => strikes(m, L).filter(a => bounce(a, L)).length === m)) && strikes(8, null).slice(0, 7).join() === strikes(7, null).join() && Math.abs(strikes(1, null)[0]) > .2, 'every ray dealt is drawn, adding one moves none of the others, and the first is well off the middle line');
-  console.assert(strikes(7, null).length === 7 && strikes(60, null).every(a => Math.abs(a) < Math.PI / 2) && curve(null) === 'a nephroid' && curve([-1, 0]) === 'a cardioid' && curve([1.6, 0]).startsWith('neither'), 'sunlight reaches the far half of the wall; the curve has its name');
+  console.assert(strikes(7, null).length === 7 && strikes(60, null).every(a => Math.abs(a) < Math.PI / 2) && curve(null) === 'a nephroid' && curve([-1, 0]) === 'a cardioid' && curve([1.6, 0]).startsWith('somewhere'), 'sunlight reaches the far half of the wall; the curve has its name');
   console.log('CUP SELFTEST DONE', $('readout').textContent);
 }
 window.cup = { bounce, strikes, curve };
