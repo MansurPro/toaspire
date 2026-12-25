@@ -82,7 +82,7 @@ for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type,
 canvas.addEventListener('keydown', e => {
   const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (e.key === ' ') { e.preventDefault(); active = (active + 1) % n; tell(`Well ${active + 1} of ${n} is chosen.`); draw(); return; }
-  if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); const s = e.shiftKey ? 1 : .2, to = hold([wells[active][0] + d[0] * s, wells[active][1] + d[1] * s]); set(active, to, `Well ${active + 1} moved: its parish is now ${Math.round(area(parish(wells.map((w, i) => (i === active ? to : w)), active)) / (W * H) * 100)}% of the common.`);
+  if (!d || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); const s = e.shiftKey ? 1 : .2, k = geo.turn ? [d[1], d[0]] : d, to = hold([wells[active][0] + k[0] * s, wells[active][1] + k[1] * s]);      // on a common laid on its side the keys still move the well the way they point set(active, to, `Well ${active + 1} moved: its parish is now ${Math.round(area(parish(wells.map((w, i) => (i === active ? to : w)), active)) / (W * H) * 100)}% of the common.`);
 });
 canvas.addEventListener('focus', draw); canvas.addEventListener('blur', draw);
 $('go').addEventListener('click', () => {
