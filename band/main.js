@@ -54,7 +54,7 @@ const hoop = (twists, R, centre = [0, 0, 0], upright = false) => s => {
 };
 // A trefoil's path, the strip lying flat on the doughnut the knot is wound on.
 const trefoil = s => {
-  const a = s * 2 * Math.PI, f = t => { const r = 1 + .45 * Math.cos(3 * t); return new THREE.Vector3(r * Math.cos(2 * t), r * Math.sin(2 * t), .45 * Math.sin(3 * t)); };
+  const a = s * 2 * Math.PI, f = t => { const r = 1 + .45 * Math.cos(3 * t); return new THREE.Vector3(r * Math.cos(2 * t), r * Math.sin(2 * t), .45 * Math.sin(3 * t)).multiplyScalar(.9); };
   const p = f(a), t = f(a + 1e-3).sub(f(a - 1e-3)).normalize(), n = new THREE.Vector3(Math.cos(3 * a) * Math.cos(2 * a), Math.cos(3 * a) * Math.sin(2 * a), Math.sin(3 * a)), d = n.cross(t).normalize();
   return { p: p.toArray(), d: d.toArray() };
 };
