@@ -21,6 +21,7 @@ Each picture opens the live page.
 | [![Monochord](assets/img/monochord.webp)](https://mansurpro.github.io/toaspire/monochord/)<br>**[Monochord](https://mansurpro.github.io/toaspire/monochord/)** | [![Signal Box](assets/img/signal.webp)](https://mansurpro.github.io/toaspire/signal/)<br>**[Signal Box](https://mansurpro.github.io/toaspire/signal/)** | [![Mirrors](assets/img/mirrors.webp)](https://mansurpro.github.io/toaspire/mirrors/)<br>**[Mirrors](https://mansurpro.github.io/toaspire/mirrors/)** |
 | [![Quay Crane](assets/img/crane.webp)](https://mansurpro.github.io/toaspire/crane/)<br>**[Quay Crane](https://mansurpro.github.io/toaspire/crane/)** | [![Loom](assets/img/loom.webp)](https://mansurpro.github.io/toaspire/loom/)<br>**[Loom](https://mansurpro.github.io/toaspire/loom/)** | [![Lathe](assets/img/lathe.webp)](https://mansurpro.github.io/toaspire/lathe/)<br>**[Lathe](https://mansurpro.github.io/toaspire/lathe/)** |
 | [![Balloon](assets/img/balloon.webp)](https://mansurpro.github.io/toaspire/balloon/)<br>**[Balloon](https://mansurpro.github.io/toaspire/balloon/)** | [![Changes](assets/img/changes.webp)](https://mansurpro.github.io/toaspire/changes/)<br>**[Changes](https://mansurpro.github.io/toaspire/changes/)** | [![Staircase](assets/img/staircase.webp)](https://mansurpro.github.io/toaspire/staircase/)<br>**[Staircase](https://mansurpro.github.io/toaspire/staircase/)** |
+| [![Geodesic](assets/img/geodesic.webp)](https://mansurpro.github.io/toaspire/geodesic/)<br>**[Geodesic](https://mansurpro.github.io/toaspire/geodesic/)** | | |
 
 ## Running it
 
@@ -56,7 +57,8 @@ Each picture opens the live page.
 | `balloon/` | Three-flight game: a hot-air balloon steered only by its height, through five layers of wind, down onto a cross |
 | `changes/` | Ringing toy with sound: six bells rung in changes, their ropes drawn crossing as the bells swap places; take a rope yourself |
 | `staircase/` | Six-boat game: a staircase of two canal locks, with gates that only move on level water and a towpath that floods |
-| `hall/` | The hub again as a first-person walk: a yard with twenty-seven flat-coloured pavilions, one project framed in each |
+| `geodesic/` | Geometry toy: a geodesic ball to turn, one icosahedron face cut finer and pushed out to the sphere, with its strut lengths |
+| `hall/` | The hub again as a first-person walk: a yard with twenty-eight flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Geodesic: one triangle, cut up, pushed out, twenty times</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23231127'/></svg>">
+<meta name="description" content="A geodesic ball to turn by hand: one face of an icosahedron cut into smaller triangles and pushed out to the sphere, with the strut lengths it needs.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Geodesic</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="ball" tabindex="0" role="application" aria-describedby="said" aria-label="A ball built of triangles."></canvas>
+<div id="pins" aria-hidden="true"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The ball">
+  <div class="controls">
+    <fieldset class="count"><legend>Parts a side</legend>
+      <label><input type="radio" name="freq" value="1"><span>1</span></label>
+      <label><input type="radio" name="freq" value="2"><span>2</span></label>
+      <label><input type="radio" name="freq" value="3" checked><span>3</span></label>
+      <label><input type="radio" name="freq" value="4"><span>4</span></label>
+      <label><input type="radio" name="freq" value="5"><span>5</span></label>
+      <label><input type="radio" name="freq" value="6"><span>6</span></label>
+    </fieldset>
+    <label class="field" for="round">Pushed out <output id="roundv" aria-hidden="true"></output>
+      <input type="range" id="round" min="0" max="100" step="1" value="100"></label>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This ball needs WebGL</h1>
+  <p>Your browser did not offer it, so it cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
