@@ -35,6 +35,7 @@ Each picture opens the live page.
 | [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | [![Tower](assets/img/tower.webp)](https://mansurpro.github.io/toaspire/tower/)<br>**[Tower](https://mansurpro.github.io/toaspire/tower/)** | [![Curve](assets/img/curve.webp)](https://mansurpro.github.io/toaspire/curve/)<br>**[Curve](https://mansurpro.github.io/toaspire/curve/)** |
 | [![Life](assets/img/life.webp)](https://mansurpro.github.io/toaspire/life/)<br>**[Life](https://mansurpro.github.io/toaspire/life/)** | [![Wells](assets/img/wells.webp)](https://mansurpro.github.io/toaspire/wells/)<br>**[Wells](https://mansurpro.github.io/toaspire/wells/)** | [![Parity](assets/img/parity.webp)](https://mansurpro.github.io/toaspire/parity/)<br>**[Parity](https://mansurpro.github.io/toaspire/parity/)** |
 | [![Snowflake](assets/img/snowflake.webp)](https://mansurpro.github.io/toaspire/snowflake/)<br>**[Snowflake](https://mansurpro.github.io/toaspire/snowflake/)** | [![Doors](assets/img/doors.webp)](https://mansurpro.github.io/toaspire/doors/)<br>**[Doors](https://mansurpro.github.io/toaspire/doors/)** | [![Lens](assets/img/lens.webp)](https://mansurpro.github.io/toaspire/lens/)<br>**[Lens](https://mansurpro.github.io/toaspire/lens/)** |
+| [![Truss](assets/img/truss.webp)](https://mansurpro.github.io/toaspire/truss/)<br>**[Truss](https://mansurpro.github.io/toaspire/truss/)** | | |
 
 ## Running it
 
@@ -112,7 +113,8 @@ Each picture opens the live page.
 | `snowflake/` | Folding toy: a triangle's edge folded again and again, endless round an area that stalls |
 | `doors/` | Game of chance: three doors, one prize, keep or swap, and a tally that settles the argument |
 | `lens/` | Light toy: rays traced through a glass lens by the true rule, and a screen to place where they gather |
-| `hall/` | The hub again as a first-person walk: a yard with sixty-nine flat-coloured pavilions, one project framed in each |
+| `truss/` | Bridge toy: fifteen pinned bars that only pull or push, and a load to walk across them |
+| `hall/` | The hub again as a first-person walk: a yard with seventy flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

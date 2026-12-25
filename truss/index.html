@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Truss: a bridge of bars that only pull or push</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><path d='M3 22h26M3 22l6.5-11l6.5 11l6.5-11l6.5 11M9.5 11h13' fill='none' stroke='%23fbf4da' stroke-width='2.5' stroke-linejoin='round'/><rect x='13' y='16' width='6' height='5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="A bridge truss of pinned bars, and a load to walk across it. Every bar is either pulled or pushed along its length and never bent; watch which is which, and how the middle slanting bars swap as the load passes.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Truss</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="application" tabindex="0" aria-describedby="said" aria-label="A bridge truss with a load on its deck."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinPull"></span><span class="pin" id="pinPush"></span><span class="pin" id="pinL"></span><span class="pin" id="pinR"></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The load">
+  <div class="controls">
+    <label class="field" for="x">Load <output id="xv" aria-hidden="true"></output>
+      <input type="range" id="x" min="0" max="8" step="0.1" value="2.6"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
