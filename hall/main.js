@@ -35,6 +35,7 @@ export const PAVILIONS = [
   { name: 'Quay Crane', g: '--cobalt', i: '--cream', href: '../crane/', img: 'crane', verb: 'Play', ar: 1450 / 693 },
   { name: 'Loom', g: '--yellow', i: '--ink', href: '../loom/', img: 'loom', verb: 'Open', ar: 1450 / 693 },
   { name: 'Lathe', g: '--ink', i: '--cream', href: '../lathe/', img: 'lathe', verb: 'Open', ar: 1450 / 693 },
+  { name: 'Balloon', g: '--cream', i: '--cobalt', href: '../balloon/', img: 'balloon', verb: 'Play', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider

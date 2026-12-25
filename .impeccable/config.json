@@ -121,6 +121,15 @@
         ],
         "createdAt": "2026-12-25T03:35:04.807Z",
         "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as drawing paper with cobalt ink; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "balloon/index.html"
+        ],
+        "createdAt": "2026-12-25T07:31:45.951Z",
+        "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as chart paper with cobalt ink and a tomato balloon; not user confirmed"
       }
     ]
   }

@@ -20,6 +20,7 @@ Each picture opens the live page.
 | [![Ferry](assets/img/ferry.webp)](https://mansurpro.github.io/toaspire/ferry/)<br>**[Ferry](https://mansurpro.github.io/toaspire/ferry/)** | [![Stool](assets/img/stool.webp)](https://mansurpro.github.io/toaspire/stool/)<br>**[Stool](https://mansurpro.github.io/toaspire/stool/)** | [![Hump Yard](assets/img/hump.webp)](https://mansurpro.github.io/toaspire/hump/)<br>**[Hump Yard](https://mansurpro.github.io/toaspire/hump/)** |
 | [![Monochord](assets/img/monochord.webp)](https://mansurpro.github.io/toaspire/monochord/)<br>**[Monochord](https://mansurpro.github.io/toaspire/monochord/)** | [![Signal Box](assets/img/signal.webp)](https://mansurpro.github.io/toaspire/signal/)<br>**[Signal Box](https://mansurpro.github.io/toaspire/signal/)** | [![Mirrors](assets/img/mirrors.webp)](https://mansurpro.github.io/toaspire/mirrors/)<br>**[Mirrors](https://mansurpro.github.io/toaspire/mirrors/)** |
 | [![Quay Crane](assets/img/crane.webp)](https://mansurpro.github.io/toaspire/crane/)<br>**[Quay Crane](https://mansurpro.github.io/toaspire/crane/)** | [![Loom](assets/img/loom.webp)](https://mansurpro.github.io/toaspire/loom/)<br>**[Loom](https://mansurpro.github.io/toaspire/loom/)** | [![Lathe](assets/img/lathe.webp)](https://mansurpro.github.io/toaspire/lathe/)<br>**[Lathe](https://mansurpro.github.io/toaspire/lathe/)** |
+| [![Balloon](assets/img/balloon.webp)](https://mansurpro.github.io/toaspire/balloon/)<br>**[Balloon](https://mansurpro.github.io/toaspire/balloon/)** | | |
 
 ## Running it
 
@@ -52,7 +53,8 @@ Each picture opens the live page.
 | `crane/` | Twelve-box game: a quay crane whose load swings as a pendulum, and a ship that lists if loaded unevenly |
 | `loom/` | Pattern toy: eight warp and eight weft threads in two colours and a weave, making houndstooth, gingham or hairlines |
 | `lathe/` | Turning toy: a square stick on a wood lathe, cut down to a dashed pattern with a gouge; what comes off stays off |
-| `hall/` | The hub again as a first-person walk: a yard with twenty-four flat-coloured pavilions, one project framed in each |
+| `balloon/` | Three-flight game: a hot-air balloon steered only by its height, through five layers of wind, down onto a cross |
+| `hall/` | The hub again as a first-person walk: a yard with twenty-five flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
