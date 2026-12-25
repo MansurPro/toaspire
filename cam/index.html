@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cam: a shape that is a motion written down</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><path d='M16 27c-6 0-10-4-10-9s4-12 10-12s10 7 10 12s-4 9-10 9z' fill='none' stroke='%23231127' stroke-width='2.5'/><circle cx='16' cy='18' r='2.5' fill='%23231127'/><path d='M16 6V2' stroke='%23231127' stroke-width='2.5' stroke-linecap='round'/></svg>">
+<meta name="description" content="A cam turns on its shaft and a rod rides on its rim, rising and falling by the rim's shape. Reshape the rim by hand and watch the rod's rise, drawn through one whole turn, follow.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Cam</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="application" tabindex="0" aria-describedby="said" aria-label="A cam on a shaft with a rod resting on it, and a curve of the rod's height through one turn."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinTurn">one whole turn</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The cam">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Turn</button>
+    <fieldset class="count"><legend>Cam</legend>
+      <label><input type="radio" name="shape" value="round"><span>Round</span></label>
+      <label><input type="radio" name="shape" value="egg" checked><span>Egg</span></label>
+      <label><input type="radio" name="shape" value="snail"><span>Snail</span></label>
+      <label><input type="radio" name="shape" value="heart"><span>Heart</span></label>
+    </fieldset>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
