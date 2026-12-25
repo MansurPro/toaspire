@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engine: a steam cylinder cut open, and the card it draws</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="One steam cylinder cut open: the slide valve lets steam in, cuts it off and lets it out, and under the piston the pressure draws its own card as the engine turns.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Engine</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A steam cylinder cut open, with its slide valve, crank and flywheel, and an indicator card beneath it."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinChest">steam chest</span><span class="pin" id="pinCard">pressure, left end</span><span class="pin" id="pinStroke">where the piston is</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The engine">
+  <div class="controls">
+    <label class="field" for="speed">Speed <output id="speedv" aria-hidden="true"></output>
+      <input type="range" id="speed" min="0" max="100" step="5" value="35"></label>
+    <label class="field" for="lap">Cut off at <output id="lapv" aria-hidden="true"></output>
+      <input type="range" id="lap" min="10" max="50" step="2" value="30"></label>
+    <button type="button" class="btn ghost" id="way" aria-pressed="false">Astern</button>
+    <button type="button" class="btn ghost" id="bar" hidden>Bar it round</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>

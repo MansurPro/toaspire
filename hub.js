@@ -5,8 +5,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)');
 const COUNT = small.matches ? 26000 : 72000;
 const canvas = document.getElementById('plate');
-const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Points and sidings', 'Six mirrors', 'Crane and ship', 'Houndstooth', 'Turned vase', 'Balloon and its winds', 'Six ropes crossing', 'Two locks', 'One face, cut four ways', 'Engine and its throw', 'Pendulum wave', 'Two scales, one slid', 'Dial and pendulum', 'Round and pointed', 'Two wheels in mesh', 'Five lights', 'Five rods of beads', 'Signaller sending R', 'A fortnight of tides', 'A star and its copy', 'The heap chance builds', 'Two blocks and a load', 'A star on the horizon', 'Four sorts, one shape', 'Two pencils of light', 'The trefoil', 'Two grooves and an ellipse', 'A line of buoys', 'A band with a half twist', 'A cube within a cube', 'Twelve coins and a balance', 'Three wheels of wire', 'Trefoil knot', 'Rings'];
-const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 104, 370, 117, 82, 73, 65, 58, 52, 46, 41, 37, 33, 29, 26, 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 247, 392];
+const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Points and sidings', 'Six mirrors', 'Crane and ship', 'Houndstooth', 'Turned vase', 'Balloon and its winds', 'Six ropes crossing', 'Two locks', 'One face, cut four ways', 'Engine and its throw', 'Pendulum wave', 'Two scales, one slid', 'Dial and pendulum', 'Round and pointed', 'Two wheels in mesh', 'Five lights', 'Five rods of beads', 'Signaller sending R', 'A fortnight of tides', 'A star and its copy', 'The heap chance builds', 'Two blocks and a load', 'A star on the horizon', 'Four sorts, one shape', 'Two pencils of light', 'The trefoil', 'Two grooves and an ellipse', 'A line of buoys', 'A band with a half twist', 'A cube within a cube', 'Twelve coins and a balance', 'Three wheels of wire', 'A cylinder and its card', 'Trefoil knot', 'Rings'];
+const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 104, 370, 117, 82, 73, 65, 58, 52, 46, 41, 37, 33, 29, 26, 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 247, 392];
 
 // ---------- figures (plate spans -1..1 on x and z, y is up) ----------
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -356,6 +356,19 @@ function wired() {
   }
   return [a, s];
 }
+function cylinder() {
+  // Engine laid flat: a cylinder with its piston, a rod to a crank on a flywheel, and under the cylinder the loop of its indicator card
+  const a = new Float32Array(COUNT * 3), s = new Float32Array(COUNT);
+  for (let i = 0; i < COUNT; i++) {
+    const u = Math.random(), f = Math.random(), g = Math.random(), t = f * Math.PI * 2;
+    if (u < 0.2) { const e = Math.floor(g * 4); s[i] = 0.8; a.set(e < 2 ? [-0.9 + f * 0.6, 0, e ? -0.2 : -0.62] : [e === 2 ? -0.9 : -0.3, 0, -0.62 + f * 0.42], i * 3); }
+    else if (u < 0.3) { s[i] = 1.1; a.set([-0.62 + (g - 0.5) * 0.05, 0, -0.62 + f * 0.42], i * 3); }
+    else if (u < 0.42) { s[i] = 0.7; a.set(f < 0.45 ? [-0.62 + f / 0.45 * 0.62, 0, -0.41] : [0 + (f - 0.45) / 0.55 * 0.42, 0, -0.41 - (f - 0.45) / 0.55 * 0.2], i * 3); }
+    else if (u < 0.7) { s[i] = 0.85; a.set([0.55 + Math.cos(t) * 0.38, 0, -0.41 + Math.sin(t) * 0.38], i * 3); }
+    else { const top = f < 0.4, x = top ? f / 0.4 : 1 - (f - 0.4) / 0.6, z = top ? (x < 0.6 ? 0 : (x - 0.6) * 0.5) : (x < 0.15 ? 0.36 - (0.15 - x) * 2 : 0.36); s[i] = 1; a.set([-0.86 + x * 0.52, 0, 0.3 + z], i * 3); }
+  }
+  return [a, s];
+}
 function signaller() {
   // Semaphore laid flat: one signaller sending R, both arms level, a square flag in each hand
   const a = new Float32Array(COUNT * 3), s = new Float32Array(COUNT);
@@ -701,7 +714,7 @@ const INK_GLSL = `
   uniform vec3 uInk[${NSEC}]; uniform float uEdge[${NSEC}];
   vec3 inkHere() { vec3 k = uInk[0]; for (int i = 1; i < ${NSEC}; i++) if (gl_FragCoord.y < uEdge[i]) k = uInk[i]; return k; }`;   // grains take the ink of the panel behind them
 
-const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), fan(), sixfold(), quay(), cloth(), turned(), aloft(), braid(), locks(), facet(), engine(), snake(), scales(), clock(), arches(), wheels(), lights(), frame5(), signaller(), fortnight(), copied(), heap(), blocks(), sighted(), sorts(), pencils(), trefoil(), ellipse(), buoyed(), twisted(), hypercube(), weighed(), wired(), knot(), rings()];
+const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), fan(), sixfold(), quay(), cloth(), turned(), aloft(), braid(), locks(), facet(), engine(), snake(), scales(), clock(), arches(), wheels(), lights(), frame5(), signaller(), fortnight(), copied(), heap(), blocks(), sighted(), sorts(), pencils(), trefoil(), ellipse(), buoyed(), twisted(), hypercube(), weighed(), wired(), cylinder(), knot(), rings()];
 // Every figure's grains live in one float texture: a block of rows per figure, one texel per grain (xyz position, w size).
 // The shader looks a grain up by its index, so a new figure costs no vertex attribute (the old one-attribute-per-figure plate stopped linking at fifteen).
 const TW = 256, ROWS = Math.ceil(COUNT / TW), texels = new Float32Array(TW * ROWS * figs.length * 4);
@@ -748,7 +761,7 @@ hall.add(grains, edge);
 // ---------- layout: read colours and section edges from the page ----------
 const secs = [...document.querySelectorAll('.sec')];
 const stops = [document.getElementById('top'), ...document.querySelectorAll('[data-stop]')];
-const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
+const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
 function cssRgb(el, prop) {
   const c = document.createElement('canvas').getContext('2d');
   c.fillStyle = getComputedStyle(el).getPropertyValue(prop); c.fillRect(0, 0, 1, 1);
