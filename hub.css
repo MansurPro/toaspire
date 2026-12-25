@@ -128,6 +128,11 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var
 .spec dt { font-weight: 700; }
 .spec dd { margin: 0; }
 .exhibit .actions { margin-top: 0; }
+/* The closing wall lists every exhibit: with this many, they are outlined chips in the Label face, not a wall of filled buttons. */
+.actions.index { gap: 0.5rem 0.55rem; }
+.actions.index .btn { font: 700 0.9375rem/1 var(--body); letter-spacing: 0; padding: 0.6rem 0.7rem; background: var(--g); color: var(--i); }
+.actions.index .btn:hover { background: var(--i); color: var(--g); }
+@media (pointer: coarse) { .actions.index .btn { padding: 0.85rem 0.8rem; } }
 
 .made { width: min(34rem, 100%); }
 .facts { list-style: none; margin: clamp(1.25rem, 3vw, 2.25rem) 0 0; padding: 0; }
