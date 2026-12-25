@@ -29,7 +29,8 @@ p { margin: 0; }
 /* the simple fractions of the round, under the chart: small outlined buttons that put the rule there */
 .frac { position: fixed; z-index: 2; translate: -50% 0; font: 700 0.9375rem/1 var(--body); font-feature-settings: "frac" 0; background: var(--g); color: var(--i); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.3rem 0.4rem; cursor: pointer; }
 @media (hover: hover) { .frac:hover { background: var(--i); color: var(--g); } }
-@media (pointer: coarse) { .frac { padding: 0.45rem 0.5rem; } }
+@media (pointer: coarse) { .frac { padding: 0.45rem 0.5rem; min-height: 2.75rem; min-width: 2.75rem; } }
+#go { min-width: 6.4rem; }      /* Let go and Hold take the same room */
 
 /* One short row of chrome at the top, the rail at the bottom; the frame takes everything between (main.js measures both). */
 .panel { position: fixed; z-index: 2; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; }
