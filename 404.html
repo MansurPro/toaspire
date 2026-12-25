@@ -9,14 +9,14 @@
 /* The hall's yellow wall in ink. The fonts are fetched by absolute path because this page is served for any missing address. */
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("/toaspire/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/toaspire/assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2"); }
-:root { --g: oklch(0.87 0.175 92); --i: oklch(0.21 0.06 318); }
+:root { --g: oklch(0.87 0.175 92); --i: oklch(0.21 0.06 318); --display: "Bricolage Grotesque", sans-serif; --body: "Atkinson Hyperlegible", sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 "Atkinson Hyperlegible", sans-serif; display: grid; place-items: center; min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); }
+body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body); display: grid; place-items: center; min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); }
 main { border: 2px solid var(--i); border-radius: 6px; padding: clamp(1.2rem, 3vw, 2rem); max-width: 34rem; }
-h1 { font: 800 clamp(2.25rem, 7vw, 4rem)/0.95 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; margin: 0 0 0.8rem; text-wrap: balance; }
+h1 { font: 800 clamp(2.25rem, 7vw, 4rem)/0.95 var(--display); letter-spacing: -0.03em; margin: 0 0 0.8rem; text-wrap: balance; }
 p { margin: 0 0 1.2rem; }
-a.btn { display: inline-block; font: 800 1.125rem/1 "Bricolage Grotesque", sans-serif; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.8rem 1.1rem; text-decoration: none; }
+a.btn { display: inline-block; font: 800 1.125rem/1 var(--display); background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.8rem 1.1rem; text-decoration: none; }
 a.btn:hover { background: var(--g); color: var(--i); }
 a:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; }
 </style>
