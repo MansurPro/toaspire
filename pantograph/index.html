@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pantograph: trace a small outline and the pen draws it large</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Four bars pinned into a parallelogram: drag the tracer round a small dotted outline and the pen draws it half as big again, twice or three times the size, slips and all.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Pantograph</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="board" role="img" tabindex="0" aria-describedby="said" aria-label="A drawing board with a pantograph: four bars pinned into a parallelogram, one end fixed, a tracer on a small dotted outline and a pen further out."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinO">fixed</span><span class="pin" id="pinT">tracer</span><span class="pin" id="pinP">pen</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The pantograph">
+  <div class="controls">
+    <fieldset class="count"><legend>Copy</legend>
+      <label><input type="radio" name="size" value="1.5" aria-label="half as big again"><span>1½×</span></label>
+      <label><input type="radio" name="size" value="2" checked aria-label="twice the size"><span>2×</span></label>
+      <label><input type="radio" name="size" value="3" aria-label="three times the size"><span>3×</span></label>
+    </fieldset>
+    <fieldset class="count"><legend>Pattern</legend>
+      <label><input type="radio" name="shape" value="leaf" checked><span>Leaf</span></label>
+      <label><input type="radio" name="shape" value="key"><span>Key</span></label>
+      <label><input type="radio" name="shape" value="star"><span>Star</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="pen" aria-pressed="true">Pen down</button>
+    <button type="submit" class="btn ghost" id="clean">Clean sheet</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>

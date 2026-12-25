@@ -24,7 +24,7 @@ Each picture opens the live page.
 | [![Geodesic](assets/img/geodesic.webp)](https://mansurpro.github.io/toaspire/geodesic/)<br>**[Geodesic](https://mansurpro.github.io/toaspire/geodesic/)** | [![Trebuchet](assets/img/trebuchet.webp)](https://mansurpro.github.io/toaspire/trebuchet/)<br>**[Trebuchet](https://mansurpro.github.io/toaspire/trebuchet/)** | [![Wave](assets/img/wave.webp)](https://mansurpro.github.io/toaspire/wave/)<br>**[Wave](https://mansurpro.github.io/toaspire/wave/)** |
 | [![Slide Rule](assets/img/sliderule.webp)](https://mansurpro.github.io/toaspire/sliderule/)<br>**[Slide Rule](https://mansurpro.github.io/toaspire/sliderule/)** | [![Regulator](assets/img/regulator.webp)](https://mansurpro.github.io/toaspire/regulator/)<br>**[Regulator](https://mansurpro.github.io/toaspire/regulator/)** | [![Arch](assets/img/arch.webp)](https://mansurpro.github.io/toaspire/arch/)<br>**[Arch](https://mansurpro.github.io/toaspire/arch/)** |
 | [![Gears](assets/img/gears.webp)](https://mansurpro.github.io/toaspire/gears/)<br>**[Gears](https://mansurpro.github.io/toaspire/gears/)** | [![Landfall](assets/img/landfall.webp)](https://mansurpro.github.io/toaspire/landfall/)<br>**[Landfall](https://mansurpro.github.io/toaspire/landfall/)** | [![Abacus](assets/img/abacus.webp)](https://mansurpro.github.io/toaspire/abacus/)<br>**[Abacus](https://mansurpro.github.io/toaspire/abacus/)** |
-| [![Semaphore](assets/img/semaphore.webp)](https://mansurpro.github.io/toaspire/semaphore/)<br>**[Semaphore](https://mansurpro.github.io/toaspire/semaphore/)** | [![Tide](assets/img/tide.webp)](https://mansurpro.github.io/toaspire/tide/)<br>**[Tide](https://mansurpro.github.io/toaspire/tide/)** | |
+| [![Semaphore](assets/img/semaphore.webp)](https://mansurpro.github.io/toaspire/semaphore/)<br>**[Semaphore](https://mansurpro.github.io/toaspire/semaphore/)** | [![Tide](assets/img/tide.webp)](https://mansurpro.github.io/toaspire/tide/)<br>**[Tide](https://mansurpro.github.io/toaspire/tide/)** | [![Pantograph](assets/img/pantograph.webp)](https://mansurpro.github.io/toaspire/pantograph/)<br>**[Pantograph](https://mansurpro.github.io/toaspire/pantograph/)** |
 
 ## Running it
 
@@ -71,7 +71,8 @@ Each picture opens the live page.
 | `abacus/` | Six-number game: a soroban to work by hand or keyboard, with a bill of numbers called against the clock |
 | `semaphore/` | Four-word game: a message sent in flag semaphore, answered back a letter at a time |
 | `tide/` | Tide toy: a harbour wall and fifteen days of tide made from three waves, with springs and neaps |
-| `hall/` | The hub again as a first-person walk: a yard with thirty-eight flat-coloured pavilions, one project framed in each |
+| `pantograph/` | Drawing toy: a four-bar pantograph that enlarges what the tracer goes round, scored on how true the copy is |
+| `hall/` | The hub again as a first-person walk: a yard with thirty-nine flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
