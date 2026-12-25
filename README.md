@@ -32,7 +32,7 @@ Each picture opens the live page.
 | [![Engine](assets/img/engine.webp)](https://mansurpro.github.io/toaspire/engine/)<br>**[Engine](https://mansurpro.github.io/toaspire/engine/)** | [![Key](assets/img/key.webp)](https://mansurpro.github.io/toaspire/key/)<br>**[Key](https://mansurpro.github.io/toaspire/key/)** | [![Stops](assets/img/stops.webp)](https://mansurpro.github.io/toaspire/stops/)<br>**[Stops](https://mansurpro.github.io/toaspire/stops/)** |
 | [![Moiré](assets/img/moire.webp)](https://mansurpro.github.io/toaspire/moire/)<br>**[Moiré](https://mansurpro.github.io/toaspire/moire/)** | [![Cup](assets/img/cup.webp)](https://mansurpro.github.io/toaspire/cup/)<br>**[Cup](https://mansurpro.github.io/toaspire/cup/)** | [![Sunflower](assets/img/sunflower.webp)](https://mansurpro.github.io/toaspire/sunflower/)<br>**[Sunflower](https://mansurpro.github.io/toaspire/sunflower/)** |
 | [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | [![Roads](assets/img/roads.webp)](https://mansurpro.github.io/toaspire/roads/)<br>**[Roads](https://mansurpro.github.io/toaspire/roads/)** | [![Nim](assets/img/nim.webp)](https://mansurpro.github.io/toaspire/nim/)<br>**[Nim](https://mansurpro.github.io/toaspire/nim/)** |
-| [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | [![Tower](assets/img/tower.webp)](https://mansurpro.github.io/toaspire/tower/)<br>**[Tower](https://mansurpro.github.io/toaspire/tower/)** | |
+| [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | [![Tower](assets/img/tower.webp)](https://mansurpro.github.io/toaspire/tower/)<br>**[Tower](https://mansurpro.github.io/toaspire/tower/)** | [![Curve](assets/img/curve.webp)](https://mansurpro.github.io/toaspire/curve/)<br>**[Curve](https://mansurpro.github.io/toaspire/curve/)** |
 
 ## Running it
 
@@ -103,7 +103,8 @@ Each picture opens the live page.
 | `nim/` | Match game: Nim against a page that plays perfectly, with the sum that beats it on a switch |
 | `sieve/` | Number puzzle: strike out multiples on a board of a hundred until only the primes stand |
 | `tower/` | Peg puzzle: carry a stack of discs across three pegs, by hand or by the two-beat rule that needs no planning |
-| `hall/` | The hub again as a first-person walk: a yard with sixty-two flat-coloured pavilions, one project framed in each |
+| `curve/` | Drawing toy: the smooth curve between four points, built from straight lines cut at one fraction |
+| `hall/` | The hub again as a first-person walk: a yard with sixty-three flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
