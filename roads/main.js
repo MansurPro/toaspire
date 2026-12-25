@@ -69,6 +69,8 @@ function draw() {
     const a = angles(towns, J, n);      // where three roads meet, each gap is named in it
     for (let i = 0; i < 3; i++) { const pin = $(`pin${n}${i}`), on = a.length === 3; pin.hidden = !on; if (on) { pin.textContent = `${a[i][1]}°`; pin.style.left = `${X(p) + 38 * Math.cos(a[i][0])}px`; pin.style.top = `${Y(p) + 38 * Math.sin(a[i][0])}px`; } }
   });
+  const at = id => [parseFloat($(id).style.left), parseFloat($(id).style.top)];      // two junctions nearly touching share a gap: it is named once
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (!$(`pin0${j}`).hidden && !$(`pin1${i}`).hidden) { const p = at(`pin1${i}`), q = at(`pin0${j}`); if (Math.abs(p[0] - q[0]) < 36 && Math.abs(p[1] - q[1]) < 20) $(`pin1${i}`).hidden = true; }
 }
 const hold = p => [Math.max(-1, Math.min(geo.w + 1, p[0])), Math.max(-1, Math.min(geo.h + 1, p[1]))];      // junctions stay on the map
 const shake = j => [j[0] + (Math.random() - .5) * .8, j[1] + (Math.random() - .5) * .8];      // a film never sits exactly on a balance point: nor does this one

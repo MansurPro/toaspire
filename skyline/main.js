@@ -105,12 +105,12 @@ function resize() {
   VW = innerWidth; VH = innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(VW, VH, false);
   line.resolution.set(VW, VH); cut.resolution.set(VW, VH);
-  const aspect = VW / VH, wide = aspect > 1, halfW = Math.max(wide ? 14.5 : 7, 7.8 * aspect), halfH = halfW / aspect;
+  const aspect = VW / VH, wide = aspect > 1, halfW = Math.max(VH < 560 && wide ? 23 : wide ? 14.5 : 7, 7.8 * aspect), halfH = halfW / aspect;
   camera.left = -halfW; camera.right = halfW; camera.top = halfH; camera.bottom = -halfH;
   const yaw = wide ? -.5 : -1.15, pitch = .6;                         // the street climbs to the right, clear of the title; phones look more along it so sixteen steps fit
   camera.position.set(Math.sin(yaw) * Math.cos(pitch) * 60, Math.sin(pitch) * 60, Math.cos(yaw) * Math.cos(pitch) * 60);
   camera.lookAt(0, 1.2, 1.6);
-  camera.setViewOffset(VW, VH, wide ? -.03 * VW : 0, wide ? .07 * VH : .1 * VH, VW, VH);       // lift the street off the control rail
+  camera.setViewOffset(VW, VH, wide ? -.03 * VW : 0, VH < 560 && wide ? .19 * VH : wide ? .07 * VH : .1 * VH, VW, VH);       // lift the street off the control rail
   camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const v = new THREE.Vector3();
   for (const l of labels) {

@@ -40,7 +40,7 @@ function resize() {
   const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, foot ? 0 : read.bottom, box ? rail.bottom : 0) + 12, bottom = (side ? (foot ? read.top : innerHeight) : rail.top) - 12, left = 16, right = (side && !box ? rail.left : innerWidth) - 16;
   const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = right - left, H = bottom - top, tall = W < H * 1.35, R = tall ? Math.min(W / 2 - 4, H * .3) : Math.min((H - 30) / 2, W * .23);
-  geo = tall ? { lx: left + W / 2, ly: top + R + 24, R, dx: left, dy: top + 2 * R + 46, dw: W, dh: H - 2 * R - 50 } : { lx: left + R + 10, ly: top + H / 2 + 10, R, dx: left + 2 * R + 60, dy: top + 20, dw: W - 2 * R - 70, dh: H - 30 };
+  geo = tall ? { lx: left + W / 2, ly: top + R + 24, R, dx: left, dy: top + 2 * R + 46, dw: W, dh: H - 2 * R - 60 } : { lx: left + R + 10, ly: top + H / 2 + 10, R, dx: left + 2 * R + 60, dy: top + 20, dw: W - 2 * R - 70, dh: H - 30 };
   draw();
 }
 function draw() {
@@ -66,7 +66,7 @@ function draw() {
     ctx.setLineDash([]); line(back + 7, land - half, back + 7, land + half); line(back + 3, land - half, back + 11, land - half); line(back + 3, land + half, back + 11, land + half);      // the spot, bracketed just behind the back
   }
   const pin = (id, x, y) => { $(id).style.left = `${x}px`; $(id).style.top = `${y}px`; };
-  pin('pinLoupe', lx, ly - R - 6); pin('pinCard', cx, by - ch - 10); pin('pinHole', bx, by + 100 * k + 8); pin('pinBack', back, by - 100 * k - 6);
+  pin('pinLoupe', Math.max(lx, $('pinLoupe').offsetWidth / 2 + 6), ly - R - 10); pin('pinCard', cx, by - ch - 10); pin('pinHole', bx, by + 100 * k + 8); pin('pinBack', back, by - 100 * k - 6);
 }
 
 // ---------- hands ----------

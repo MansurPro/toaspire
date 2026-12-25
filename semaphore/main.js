@@ -42,7 +42,7 @@ function tell() {
 }
 function resize() {
   const rail = document.querySelector('.rail').getBoundingClientRect(), high = rail.top < innerHeight * .3, read0 = $('readout').getBoundingClientRect();
-  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, high ? rail.bottom : read0.bottom) + 12, bottom = (high ? read0.top : rail.top) - 10, W = innerWidth - 24, H = Math.max(200, bottom - top);
+  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, high ? 0 : read0.bottom) + 12, bottom = (high ? read0.top : rail.top) - 10, W = (high ? rail.left : innerWidth) - 24, H = Math.max(200, bottom - top);
   const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const stripH = Math.min(76, H * .2), big = Math.max(40, Math.min((H - stripH - 44) / 2.95, W / 7.5));
   geo = { W, left: 12, big, yBig: top + 24 + big * 1.45, stripY: Math.min(bottom - stripH - 4, top + 48 + big * 2.95), stripH };

@@ -21,6 +21,7 @@ body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body)
 :focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
 p { margin: 0; }
+body { -webkit-user-select: none; user-select: none; } p, table, dd { -webkit-user-select: text; user-select: text; }      /* a drag that starts on the wall marks no words; what is worth copying still can be */
 
 
 /* One short row of chrome at the top, the rail at the bottom; the wall takes everything between (main.js measures both). */
@@ -93,3 +94,9 @@ label[for="rays"] { width: 15rem; max-width: 100%; }      /* the one to play wit
 @media (pointer: coarse) { .count span { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; } }
 @media (max-width: 760px) { .readout span { display: block; } .readout span + span::before { content: none; } }
 #pins .pin { translate: -50% -50%; background: none; padding: 0; }      /* an angle sits in its gap between roads, with nothing behind it */
+/* A phone on its side: the rail stands as a column down the right, the readout at the left foot, and the wall takes the rest at full height. */
+@media (max-height: 560px) and (min-width: 700px) {
+  .rail { left: auto; right: var(--pad); top: var(--pad); bottom: var(--pad); width: min(21rem, 40%); max-width: none; margin: 0; overflow-y: auto; }
+  #said { min-height: 0; }
+  .readout { top: auto; bottom: var(--pad); left: var(--pad); right: auto; translate: none; min-width: 0; max-width: calc(100% - min(21rem, 40%) - var(--pad) * 3); white-space: normal; text-align: left; }
+}

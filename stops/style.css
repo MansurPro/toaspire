@@ -105,3 +105,10 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
 .pin span { display: inline; }
 @media (max-width: 760px) { .pin span { display: none; } #stops { width: 100%; flex-wrap: nowrap; gap: 0.25rem; } .stop { flex: 1 1 0; min-width: 0; padding: 0.7rem 0.1rem; } #said { min-height: 4.4em; } }
 @media (pointer: coarse) { .stop { min-height: 2.75rem; } }
+/* A phone on its side: the rail stands as a column down the right, the readout at the left foot, and the wall takes the rest at full height. */
+@media (max-height: 560px) and (min-width: 700px) {
+  .rail { left: auto; right: var(--pad); top: var(--pad); bottom: var(--pad); width: min(23rem, 44%); max-width: none; margin: 0; overflow-y: auto; }
+  #said { min-height: 0; }
+  .readout { top: auto; bottom: var(--pad); left: var(--pad); right: auto; translate: none; min-width: 0; max-width: calc(100% - min(23rem, 44%) - var(--pad) * 3); white-space: normal; text-align: left; }
+}
+@media (max-height: 560px) and (min-width: 700px) { .pin span { display: none; } }

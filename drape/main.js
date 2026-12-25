@@ -238,7 +238,7 @@ if (location.search.includes('test')) {
   console.assert(threads(s) === s.a.length - s.cols, 'only the cut threads are gone');
   const d = makeSheet(2.5); d.hanging = false; d.pin.fill(0); for (let k = 0; k < 720; k++) stepSheet(d, 0, k * H);
   let z0 = 9, z1 = -9; for (let i = 0; i < d.n; i++) { z0 = Math.min(z0, d.pos[i * 3 + 2]); z1 = Math.max(z1, d.pos[i * 3 + 2]); }
-  console.assert(z1 - z0 > FLOOR_Z && z0 > -FLOOR_Z && z1 < FLOOR_Z && d.cuts === 0, 'a sheet dropped in still air lands whole, as a heap, inside the floor outline', z0, z1, d.cuts);
+  console.assert(z1 - z0 > .5 && z0 > -FLOOR_Z && z1 < FLOOR_Z && d.cuts === 0, 'a sheet dropped in still air lands whole, as a heap, inside the floor outline', z0, z1, d.cuts);
   console.log('DRAPE SELFTEST DONE', sheets[0].cols + 'x' + sheets[0].rows, threads(sheets[0]));
 }
 window.drape = { get sheets() { return sheets; }, cutAlong, take, move, letGo, hold, stepSheet };

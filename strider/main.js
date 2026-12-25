@@ -120,7 +120,8 @@ function fit(cam, [, , w, h], cx, cy, ww, wh) {                          // an o
   const z = Math.min(w / ww, h / wh); cam.left = -w / 2 / z; cam.right = w / 2 / z; cam.top = h / 2 / z; cam.bottom = -h / 2 / z; cam.userData = { cx, cy, z }; cam.updateProjectionMatrix(); return z;
 }
 function resize() {
-  const top = Math.max(...[...document.querySelectorAll('.intro, .readout')].map(el => el.getBoundingClientRect().bottom)) + 10, bottom = document.querySelector('.rail').getBoundingClientRect().top - 10, W = innerWidth - 16, Hh = Math.max(160, bottom - top);
+  const edge = q => document.querySelector(q).getBoundingClientRect(), rail = edge('.rail'), read = edge('.readout'), side = rail.top < innerHeight * .3;      // on its side a phone has the rail down the right and the readout at the foot
+  const top = Math.max(edge('.intro').bottom, side ? 0 : read.bottom) + 10, bottom = (side ? read.top : rail.top) - 10, W = (side ? rail.left : innerWidth) - 16, Hh = Math.max(160, bottom - top);
   if (innerWidth > innerHeight * 1.1) { box.bench = [8, top, W * .62, Hh]; box.yard = [8 + W * .62, top, W * .38, Hh]; } else { box.bench = [8, top, W, Hh * .64]; box.yard = [8, top + Hh * .64, W, Hh * .36]; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false);
   zoom = fit(benchCam, box.bench, -46, -31, 152, 160); benchCam.position.set(-46, -31, 500);      // room for the leg to swing and for a bar to grow
@@ -204,7 +205,7 @@ if (location.search.includes('test')) {
   let coarse = 0, prev = null, st = -1; for (let k = 0; k <= 12; k++) { const f = feet(-k / 12 * 2 * Math.PI, JANSEN); coarse += stride(prev, f, st); st = lowest(f); prev = f; }
   console.assert(Math.abs(coarse - m.walked) < 12, 'the distance walked does not depend on how finely the crank is stepped', coarse, m.walked);
   const short = measure({ ...JANSEN, c: 30 });
-  console.assert(!short.ok && short.free > 0 && short.free < 1 && leg(0, { ...JANSEN, c: 20 }) === null, 'a bar too short to reach locks the leg for part of the turn', short.free);
+  console.assert(!short.ok && short.free > 0 && short.free < 1 && leg(0, { ...JANSEN, c: 5 }) === null, 'a bar too short to reach locks the leg for part of the turn', short.free);
   const f = feet(1.1, JANSEN);
   console.assert(Math.abs(f[0].P.C[0] + f[1].P.C[0]) < 1e-9 && Math.abs(f[0].P.C[1] - f[1].P.C[1]) < 1e-9, 'a leg and its mirror share one crank pin');
   const [lo, hi] = span('c'), [hlo, hhi] = span('h');

@@ -20,6 +20,7 @@ body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body)
 :focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
 p { margin: 0; }
+body { -webkit-user-select: none; user-select: none; } p, table, dd { -webkit-user-select: text; user-select: text; }      /* a drag that starts on the wall marks no words; what is worth copying still can be */
 
 
 /* The bench: the copy, the proof and the forme, one under another in the middle of the wall, between the chrome at the top and the rail at the foot. */
@@ -72,3 +73,4 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
   .readout span { display: block; }
   .readout span + span::before { content: none; }
 }
+@media (max-height: 560px) { .rail { position: static; } #said { min-height: 0; } }      /* a phone on its side: the rail takes its place in the page and covers nothing */

@@ -61,7 +61,7 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
 }
 /* A short, wide window: the buttons and their line go up beside the title, the readout down to the foot, and the yard takes the height. */
 @media (max-height: 560px) and (min-width: 700px) {
-  .rail { bottom: auto; top: var(--pad); left: auto; right: var(--pad); width: min(40rem, 64%); padding: 0.4rem 0.6rem; }
+  .rail { bottom: auto; top: var(--pad); left: auto; right: var(--pad); width: min(40rem, 58%); padding: 0.4rem 0.6rem; }
   #said { line-height: 1.3; }
   .readout { top: auto; bottom: 0.5rem; left: 50%; right: auto; translate: -50% 0; padding: 0.4rem 0.8rem; }
   .btn { padding: 0.6rem 0.9rem; }

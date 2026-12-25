@@ -104,7 +104,7 @@ if (location.search.includes('test')) {
   for (const k of [3, 4, 5, 6]) { const good = play(k, k % 2 ? -1 : 1), bad = play(k, k % 2 ? 1 : -1); console.assert(good[0] === 2 && good[1] === least(k) && bad[0] === 1 && bad[1] === least(k), `with ${k} discs, the small disc going ${k % 2 ? 'left' : 'right'} and the only other move in turn put the tower on the right peg in the least moves; the other way round puts it on the middle`); }
   const p = fresh(3); console.assert(legal(p, 0, 1) && !legal(p, 1, 0) && !legal(move(p, 0, 1), 0, 1) && other(p) === null && other(move(p, 0, 2)).join() === '0,1', 'a larger disc never goes on a smaller; with the small disc moved there is exactly one other move');
   console.assert(least(4) === 15 && least(6) === 63 && done(fresh(4)) === 0 && done([[], [], [3, 2, 1]]) === 2 && small(fresh(3), -1).join() === '0,2', 'the least moves double and add one with each disc');
-  console.assert(leads(fresh(4), 1, true).join() === '2,15' && leads(fresh(4), -1, true).join() === '1,15' && leads(fresh(5), -1, true).join() === '2,31' && leads(move(move(fresh(4), 0, 1), 1, 2), 1, true)[0] === 0, 'the drill is followed ahead: to the right peg, to the middle, or round in a ring from a tangle');
+  console.assert(leads(fresh(4), 1, true).join() === '2,15' && leads(fresh(4), -1, true).join() === '1,15' && leads(fresh(5), -1, true).join() === '2,31' && leads(move(move(fresh(4), 0, 1), 1, 2), -1, true)[0] === 0, 'the drill is followed ahead: to the right peg, to the middle, or round in a ring from a tangle');
   console.log('TOWER SELFTEST DONE', $('readout').textContent);
 }
 window.tower = { fresh, legal, move, small, other, least, done, leads };

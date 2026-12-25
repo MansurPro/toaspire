@@ -20,6 +20,7 @@ body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body)
 :focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
 p { margin: 0; }
+body { -webkit-user-select: none; user-select: none; } p, table, dd { -webkit-user-select: text; user-select: text; }      /* a drag that starts on the wall marks no words; what is worth copying still can be */
 
 #bench { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: ew-resize; }
 #bench:focus-visible { outline-offset: -8px; border-radius: 0; }
@@ -72,4 +73,12 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
   .field { width: 100%; }
   .btn { padding: 0.75rem 0.8rem; font-size: 0.9375rem; }
   .letter { width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0 -0.625rem; }
+}
+/* Between a phone and a wide desktop the readout stands at the right, clear of the title. */
+@media (min-width: 761px) and (max-width: 1100px) { .readout { left: auto; right: var(--pad); translate: none; min-width: 0; } }
+/* A phone on its side: the rail stands as a column down the right, the readout at the left foot, and the wall takes the rest at full height. */
+@media (max-height: 560px) and (min-width: 700px) {
+  .rail { left: auto; right: var(--pad); top: var(--pad); bottom: var(--pad); width: min(21rem, 40%); max-width: none; margin: 0; overflow-y: auto; }
+  #said { min-height: 0; }
+  .readout { top: auto; bottom: var(--pad); left: var(--pad); right: auto; translate: none; min-width: 0; max-width: calc(100% - min(21rem, 40%) - var(--pad) * 3); white-space: normal; text-align: left; }
 }

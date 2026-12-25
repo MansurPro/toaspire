@@ -168,7 +168,7 @@ if (location.search.includes('test')) {
   const near = (p, q, e) => Math.abs(p - q) < e;
   console.assert(current(0, 1.5) === 1.5 && current(H, 1.5) === 0 && current(-H, 1.5) === 0 && current(2.5, 2) === 1.5, 'the river runs fastest in midstream and is still at the banks');
   console.assert(stiffness(0) === .6 && stiffness(15) > stiffness(14) && stiffness(99) < SPEED, 'the river stiffens all shift long but never outruns the boat');
-  const straight = { x: 0, y: -TIP, a: Math.PI / 2, throttle: 1 }; for (let i = 0; i < 2000 && straight.y < TIP; i++) step(straight, 1 / 120, 0, 1.2);
+  const straight = { x: 0, y: -TIP, a: Math.PI / 2, throttle: 1 }; for (let i = 0; i < 2000 && straight.y < TIP - .12; i++) step(straight, 1 / 120, 0, 1.2);
   console.assert(straight.x > 1.5, 'pointing straight across, the boat is carried downstream');
   const t = track({ x: 0, y: -TIP, a: Math.PI / 2, throttle: 0 }, 1.2, 1);
   console.assert(near(t[t.length - 2], straight.x, .3) && t[t.length - 1] >= TIP - .3 && t.length < 80, 'and the dashed track ends where it will really land');

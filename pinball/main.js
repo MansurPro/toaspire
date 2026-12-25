@@ -17,7 +17,7 @@ export function makeTable() {
     walls, kick,
     bumpers: [[3, 11.2, .62], [6.1, 11.6, .62], [MID, 9.2, .62]].map(([x, y, r]) => ({ x, y, r, hit: 0 })),
     posts: [2.9, 4, 5.1, 6.2].map(x => [x, 13.6, .16]),
-    lanes: [3.45, 4.55, 5.65].map(x => [x, 13.6]), lit: [0, 0, 0],
+    lanes: [3.45, 4.55, 5.65].map(x => [x, 13.6]), lit: [0, 0, 0], over: -1,
     flip: [{ px: 2.55, py: 2.1, rest: -30 * DEG, up: 30 * DEG }, { px: LANE - 2.55, py: 2.1, rest: 210 * DEG, up: 150 * DEG }].map(f => ({ ...f, a: f.rest, w: 0, on: false })),
     ball: { x: LANE + .45, y: .6 + R, vx: 0, vy: 0, live: false }, gate: false, kicked: [0, 0], score: 0, mult: 1, events: [],
   };
@@ -52,11 +52,11 @@ export function step(T, dt = H) {
     const h = touch(b, f.px, f.py, f.px + Math.cos(f.a) * FLIP, f.py + Math.sin(f.a) * FLIP, FR);
     if (h) bounce(b, h[0], h[1], .3, -f.w * (h[3] - f.py), f.w * (h[2] - f.px));      // the flipper's own motion at the point of contact is what bats the ball
   }
-  T.lanes.forEach(([x, y], i) => {
-    if (T.lit[i] || Math.hypot(b.x - x, b.y - y) > .45) return;
+  const lane = T.lanes.findIndex(([x, y]) => Math.hypot(b.x - x, b.y - y) <= .45), i = lane === T.over ? -1 : lane; T.over = lane;      // a pass counts once: the lane that clears the lamps must not light itself again
+  if (i >= 0 && !T.lit[i]) {
     T.lit[i] = 1; T.score += 250 * T.mult; T.events.push('lane');
     if (T.lit.every(Boolean)) { T.lit.fill(0); T.mult = Math.min(5, T.mult + 1); T.events.push('mult'); }
-  });
+  }
   const sp = Math.hypot(b.vx, b.vy); if (sp > 42) { b.vx *= 42 / sp; b.vy *= 42 / sp; }
   if (b.y < -1) { b.live = false; T.events.push('drain'); }
 }
@@ -217,10 +217,10 @@ if (location.search.includes('test')) {
   t = makeTable(); Object.assign(t.ball, { vy: 30, live: true }); let entered = false;
   run(t, 4, b => { if (b.x < LANE - 1) entered = true; });
   console.assert(entered, 'a launched ball rounds the arc onto the table');
-  t = makeTable(); Object.assign(t.ball, { x: 3, y: 12.4, vy: -4, live: true }); run(t, .3);
-  console.assert(t.score >= 100 && t.events.includes('bump') && t.ball.vy > 0, 'a bumper scores and throws the ball back', t.score, t.ball.vy);
-  t = makeTable(); t.lit = [1, 1, 0]; Object.assign(t.ball, { x: 5.65, y: 14.4, vy: -3, live: true }); run(t, .4);
-  console.assert(t.mult === 2 && t.lit.join('') === '000', 'lighting the third lane raises the multiplier and clears the lamps', t.mult, t.lit);
+  t = makeTable(); Object.assign(t.ball, { x: 3, y: 12.4, vy: -4, live: true }); let up = 0; run(t, .3, b => { up = Math.max(up, b.vy); });
+  console.assert(t.score >= 100 && t.events.includes('bump') && up > 10, 'a bumper scores and throws the ball back', t.score, up);
+  t = makeTable(); t.lit = [1, 1, 0]; Object.assign(t.ball, { x: 5.65, y: 14.4, vy: -3, live: true }); run(t, .3);
+  console.assert(t.mult === 2 && t.lit.join('') === '000' && t.score === 250, 'lighting the third lane raises the multiplier and clears the lamps', t.mult, t.lit);
   console.log('PINBALL SELFTEST DONE');
 }
 window.pinball = { T, step, makeTable, launch, get charge() { return charge; }, set charge(v) { charge = v; } };

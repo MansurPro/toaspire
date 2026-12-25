@@ -44,7 +44,7 @@ function resize() {
   if (tall) { const r = Math.max(34, Math.min(W / 4 - 12, H * .13)), rod = Math.max(34, Math.min(r * 1.9, H - (26 + r * 2 + 62) - 150)); box = { r, a: [left + W * .27, top + 26 + r], b: [left + W * .73, top + 26 + r], rod, chart: [left + 6, top + 26 + r * 2 + rod + 62, W - 12, 0] }; box.chart[3] = Math.max(90, bottom - box.chart[1] - 4); }      // the chart keeps at least 150px of a tall window; dials and pendulum give way
   else { const r = Math.min(W * .1, H * .24), cw = Math.min(W * .42, 560); box = { r, a: [left + W * .14, top + 26 + r], b: [left + W * .38, top + 26 + r], rod: Math.max(40, Math.min(H - r * 2 - 76, r * 3.6)), chart: [right - cw, top + 30, cw, H - 44] }; }
   $('pinTrue').style.cssText = `left:${box.a[0]}px;top:${box.a[1] - box.r - 26}px`; $('pinMine').style.cssText = `left:${box.b[0]}px;top:${box.b[1] - box.r - 26}px`;
-  const [cx, cy, cw, ch] = box.chart; $('pinFast').style.cssText = `left:${cx}px;top:${cy - 4}px`; $('pinSlow').style.cssText = `left:${cx}px;top:${cy + ch - 16}px`; $('pinChart').style.cssText = `left:${cx + cw}px;top:${cy - (tall ? 4 : 26)}px`;
+  const [cx, cy, cw, ch] = box.chart; $('pinFast').style.cssText = `left:${cx}px;top:${cy - (ch < 150 ? 18 : 4)}px`; $('pinSlow').style.cssText = `left:${cx}px;top:${cy + ch - 16}px`; $('pinSlow').hidden = ch < 150; $('pinChart').style.cssText = `left:${cx + cw}px;top:${cy - (tall ? 4 : 26)}px`;
   draw();
 }
 function dial([x, y], r, secs, hourOnly) {

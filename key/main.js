@@ -71,8 +71,9 @@ function resize() {
   const rail = document.querySelector('.rail').getBoundingClientRect(), side = rail.top < innerHeight * .3, read0 = $('readout').getBoundingClientRect(), foot = read0.top > innerHeight / 2, box = side && rail.bottom < innerHeight * .6;
   const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, foot ? 0 : read0.bottom, box ? rail.bottom : 0) + 12, bottom = (side ? (foot ? read0.top : innerHeight) : rail.top) - 12, left = 16, right = (side && !box ? rail.left : innerWidth) - 16;
   const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  geo = { left, right, top, bottom, ty: top + (bottom - top) * .3, ky: top + (bottom - top) * .78, cx: (left + right) / 2 };
-  $('words').style.left = `${geo.cx}px`; $('words').style.top = `${geo.ty + 78}px`;
+  const h = bottom - top, wh = $('words').offsetHeight, ky = h > 380 ? top + h * .78 : bottom - 34, ty = Math.max(top + 34, Math.min(top + h * .3, ky - 66 - wh));      // on a low wall the tape and the key move apart to let the word stand between them
+  geo = { left, right, top, bottom, ty, ky, cx: (left + right) / 2 };
+  $('words').style.left = `${geo.cx}px`; $('words').style.top = `${Math.min(geo.ty + 78, geo.ky - 30 - wh)}px`;
   draw();
 }
 function draw() {

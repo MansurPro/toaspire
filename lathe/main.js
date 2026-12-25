@@ -19,7 +19,7 @@ const under = (tip, R, dz) => Math.abs(dz) < R ? Math.max(MIN, tip + R - Math.sq
 // Would the tool touch wood there?
 export function bites(wood, x, tip, R) { for (let i = 0; i <= N; i++) if (wood[i] > under(tip, R, at(i) - x) + 1e-6) return true; return false; }
 // Take away whatever the tool overlaps. Returns how much came off.
-export function cut(wood, x, tip, R) { let took = 0; for (let i = 0; i <= N; i++) { const lim = under(tip, R, at(i) - x); if (wood[i] > lim) { took += wood[i] - lim; wood[i] = lim; } } return took; }
+export function cut(wood, x, tip, R) { let took = 0; for (let i = 0; i <= N; i++) { const lim = Math.fround(under(tip, R, at(i) - x)); if (wood[i] > lim) { took += wood[i] - lim; wood[i] = lim; } } return took; }
 // The patterns to turn to: radius at u, from 0 at the headstock to 1 at the tailstock.
 export const PATTERNS = {
   none: null,
@@ -192,7 +192,7 @@ requestAnimationFrame(frame);
 
 // ---------- self-check: open index.html?test ----------
 if (location.search.includes('test')) {
-  const w = blank(); console.assert(Math.abs(reach(w[0], Math.PI / 4) - FULL) < 1e-9 && Math.abs(reach(w[0], 0) - HALF) < 1e-9 && reach(.2, Math.PI / 4) === .2 && reach(.2, 0) === .2, 'the blank is square until a cut reaches inside its flats, and round there after');
+  const w = blank(); console.assert(Math.abs(reach(w[0], Math.PI / 4) - FULL) < 1e-6 && Math.abs(reach(w[0], 0) - HALF) < 1e-9 && reach(.2, Math.PI / 4) === .2 && reach(.2, 0) === .2, 'the blank is square until a cut reaches inside its flats, and round there after');
   console.assert(!bites(w, 0, FULL + .01, .3) && bites(w, 0, FULL - .01, .3) && !bites(w, 0, .2, .3) === false, 'the tool touches wood only once its nose is inside it');
   const took = cut(w, 0, .2, .3), mid = N / 2; console.assert(took > 0 && Math.abs(w[mid] - .2) < 1e-6 && w[mid + 4] > w[mid] && w[mid + 4] < FULL && w[mid + 13] === w[0] && w[0] === Math.fround(FULL), 'a round nose leaves a hollow as deep as its tip, shallower to either side and nothing beyond its width');
   console.assert(cut(w, 0, .2, .3) === 0 && cut(w, 0, .3, .3) === 0, 'a cut already made takes nothing more, and wood cannot be put back');

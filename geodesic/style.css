@@ -96,3 +96,5 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
   #said { min-height: 0; }
   .count { flex-wrap: wrap; }
 }
+/* Up to a wide desktop these long readings stand at the right, clear of the title. */
+@media (min-width: 761px) and (max-width: 1400px) and (min-height: 561px) { .readout { left: auto; right: var(--pad); translate: none; min-width: 0; } }
