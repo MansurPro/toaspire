@@ -2,6 +2,10 @@
 
 Original browser 3D projects. Static files, no build step.
 
+**Live: https://mansurpro.github.io/toaspire/** (the hub), or [walk the hall](https://mansurpro.github.io/toaspire/hall/). It is served by GitHub Pages straight from `main`, so a push is a deploy.
+
+To run it locally:
+
     python3 -m http.server 8765      # then open http://127.0.0.1:8765/
 
 | Path | What it is |
@@ -24,7 +28,8 @@ Original browser 3D projects. Static files, no build step.
 | `zoetrope/` | Turntable zoetrope: twelve balls, thirteen pegs and a lamp whose flashes freeze them or make them creep |
 | `ferry/` | Two-minute game: work a ferry across a current, with engine and current drawn as arrows and the true track dashed ahead |
 | `stool/` | Drafting sheet: one stool in plan, front, side and a turning view, with a cut list that follows your changes |
-| `hall/` | The hub again as a first-person walk: a yard with seventeen flat-coloured pavilions, one project framed in each |
+| `hump/` | Ten-wagon game: brake wagons rolling off a railway hump so each couples gently; an energy line shows how far each will run |
+| `hall/` | The hub again as a first-person walk: a yard with eighteen flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

@@ -28,6 +28,7 @@ export const PAVILIONS = [
   { name: 'Zoetrope', g: '--tomato', i: '--ink', href: '../zoetrope/', img: 'zoetrope', verb: 'Open', ar: 1450 / 693 },
   { name: 'Ferry', g: '--cobalt', i: '--cream', href: '../ferry/', img: 'ferry', verb: 'Play', ar: 1450 / 693 },
   { name: 'Stool', g: '--cream', i: '--cobalt', href: '../stool/', img: 'stool', verb: 'Open', ar: 1450 / 693 },
+  { name: 'Hump Yard', g: '--ink', i: '--cream', href: '../hump/', img: 'hump', verb: 'Play', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider
