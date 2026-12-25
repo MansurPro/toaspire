@@ -87,7 +87,7 @@ function draw() {
   } else { piece.visible = false; $('pinSpeed').hidden = $('pinFate').hidden = true; }
   const wide = innerWidth > 760;
   pinAt('pinHump', -14, Y(0), true, 0, 18); pinAt('pinRet', (RET[0] + RET[1]) / 2, 0, true, 0, 30); pinAt('pinGate', end, hi, wide && state !== 'roll', -62, -14); pinAt('pinScale', 150, 0, wide, 0, 30);
-  for (const x of [0, 50, 100, 150, 200]) pinAt('pinAt' + x, x, Y(x), wide && x !== 50 && x !== 150, 0, 22);
+  for (const x of [0, 100, 200]) pinAt('pinAt' + x, x, Y(x), wide, 0, 22);      // every other tick carries its figure
   lines.geometry.instanceCount = k; lines.geometry.attributes.instanceStart.data.needsUpdate = true;
   renderer.render(scene, camera);
 }
