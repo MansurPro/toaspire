@@ -27,7 +27,7 @@ Each picture opens the live page.
 | [![Semaphore](assets/img/semaphore.webp)](https://mansurpro.github.io/toaspire/semaphore/)<br>**[Semaphore](https://mansurpro.github.io/toaspire/semaphore/)** | [![Tide](assets/img/tide.webp)](https://mansurpro.github.io/toaspire/tide/)<br>**[Tide](https://mansurpro.github.io/toaspire/tide/)** | [![Pantograph](assets/img/pantograph.webp)](https://mansurpro.github.io/toaspire/pantograph/)<br>**[Pantograph](https://mansurpro.github.io/toaspire/pantograph/)** |
 | [![Galton](assets/img/galton.webp)](https://mansurpro.github.io/toaspire/galton/)<br>**[Galton](https://mansurpro.github.io/toaspire/galton/)** | [![Tackle](assets/img/tackle.webp)](https://mansurpro.github.io/toaspire/tackle/)<br>**[Tackle](https://mansurpro.github.io/toaspire/tackle/)** | [![Sextant](assets/img/sextant.webp)](https://mansurpro.github.io/toaspire/sextant/)<br>**[Sextant](https://mansurpro.github.io/toaspire/sextant/)** |
 | [![Letterpress](assets/img/letterpress.webp)](https://mansurpro.github.io/toaspire/letterpress/)<br>**[Letterpress](https://mansurpro.github.io/toaspire/letterpress/)** | [![Pinhole](assets/img/pinhole.webp)](https://mansurpro.github.io/toaspire/pinhole/)<br>**[Pinhole](https://mansurpro.github.io/toaspire/pinhole/)** | [![Knot](assets/img/knot.webp)](https://mansurpro.github.io/toaspire/knot/)<br>**[Knot](https://mansurpro.github.io/toaspire/knot/)** |
-| [![Trammel](assets/img/trammel.webp)](https://mansurpro.github.io/toaspire/trammel/)<br>**[Trammel](https://mansurpro.github.io/toaspire/trammel/)** | | |
+| [![Trammel](assets/img/trammel.webp)](https://mansurpro.github.io/toaspire/trammel/)<br>**[Trammel](https://mansurpro.github.io/toaspire/trammel/)** | [![Soundings](assets/img/soundings.webp)](https://mansurpro.github.io/toaspire/soundings/)<br>**[Soundings](https://mansurpro.github.io/toaspire/soundings/)** | |
 
 ## Running it
 
@@ -82,7 +82,8 @@ Each picture opens the live page.
 | `pinhole/` | Optics toy: a pinhole camera whose picture, seen through a loupe, softens when the hole is too wide and again when it is too narrow |
 | `knot/` | Knot toy: torus knots and links wound from two numbers, drawn as a hidden-line rope to turn in the hand |
 | `trammel/` | Drawing toy: the trammel of Archimedes, two shuttles in crossed grooves whose rod draws an ellipse |
-| `hall/` | The hub again as a first-person walk: a yard with forty-six flat-coloured pavilions, one project framed in each |
+| `soundings/` | Deduction game: cast the lead square by square and buoy a hidden channel from the sea to the harbour |
+| `hall/` | The hub again as a first-person walk: a yard with forty-seven flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

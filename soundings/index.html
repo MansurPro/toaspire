@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soundings: buoy a channel through water you cannot see into</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/></svg>">
+<meta name="description" content="Cast the lead to find the depth, square by square, and lay a line of buoys through the shoals from the sea to the harbour in as few casts as you can.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Soundings</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<main id="bench">
+  <div id="water">
+    <p class="lab" id="sea">the sea</p>
+    <div id="chart" role="group" aria-label="The shoal water: twelve stations, column by column from the sea to the harbour, eight squares across each"></div>
+    <p class="lab" id="port">the harbour</p>
+  </div>
+</main>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The survey">
+  <div class="controls">
+    <button type="submit" class="btn" id="again">Another shoal</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
