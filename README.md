@@ -28,7 +28,7 @@ Each picture opens the live page.
 | [![Galton](assets/img/galton.webp)](https://mansurpro.github.io/toaspire/galton/)<br>**[Galton](https://mansurpro.github.io/toaspire/galton/)** | [![Tackle](assets/img/tackle.webp)](https://mansurpro.github.io/toaspire/tackle/)<br>**[Tackle](https://mansurpro.github.io/toaspire/tackle/)** | [![Sextant](assets/img/sextant.webp)](https://mansurpro.github.io/toaspire/sextant/)<br>**[Sextant](https://mansurpro.github.io/toaspire/sextant/)** |
 | [![Letterpress](assets/img/letterpress.webp)](https://mansurpro.github.io/toaspire/letterpress/)<br>**[Letterpress](https://mansurpro.github.io/toaspire/letterpress/)** | [![Pinhole](assets/img/pinhole.webp)](https://mansurpro.github.io/toaspire/pinhole/)<br>**[Pinhole](https://mansurpro.github.io/toaspire/pinhole/)** | [![Knot](assets/img/knot.webp)](https://mansurpro.github.io/toaspire/knot/)<br>**[Knot](https://mansurpro.github.io/toaspire/knot/)** |
 | [![Trammel](assets/img/trammel.webp)](https://mansurpro.github.io/toaspire/trammel/)<br>**[Trammel](https://mansurpro.github.io/toaspire/trammel/)** | [![Soundings](assets/img/soundings.webp)](https://mansurpro.github.io/toaspire/soundings/)<br>**[Soundings](https://mansurpro.github.io/toaspire/soundings/)** | [![Band](assets/img/band.webp)](https://mansurpro.github.io/toaspire/band/)<br>**[Band](https://mansurpro.github.io/toaspire/band/)** |
-| [![Tesseract](assets/img/tesseract.webp)](https://mansurpro.github.io/toaspire/tesseract/)<br>**[Tesseract](https://mansurpro.github.io/toaspire/tesseract/)** | [![Balance](assets/img/balance.webp)](https://mansurpro.github.io/toaspire/balance/)<br>**[Balance](https://mansurpro.github.io/toaspire/balance/)** | |
+| [![Tesseract](assets/img/tesseract.webp)](https://mansurpro.github.io/toaspire/tesseract/)<br>**[Tesseract](https://mansurpro.github.io/toaspire/tesseract/)** | [![Balance](assets/img/balance.webp)](https://mansurpro.github.io/toaspire/balance/)<br>**[Balance](https://mansurpro.github.io/toaspire/balance/)** | [![Rotor](assets/img/rotor.webp)](https://mansurpro.github.io/toaspire/rotor/)<br>**[Rotor](https://mansurpro.github.io/toaspire/rotor/)** |
 
 ## Running it
 
@@ -87,7 +87,8 @@ Each picture opens the live page.
 | `band/` | Paper toy: bands with half twists, a pencil to count their sides and scissors to cut them down the middle |
 | `tesseract/` | Geometry toy: a tesseract folded up, in four dimensions, from its cross of eight cubes |
 | `balance/` | Logic game: twelve coins, one false, and a balance to be loaded by hand and used three times |
-| `hall/` | The hub again as a first-person walk: a yard with fifty flat-coloured pavilions, one project framed in each |
+| `rotor/` | Cipher toy: a three-wheel rotor machine with its wiring laid open and the current's path drawn for every key |
+| `hall/` | The hub again as a first-person walk: a yard with fifty-one flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

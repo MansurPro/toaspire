@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rotor: a cipher machine with its wiring laid open</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Press a key and follow the current through three wired wheels, back off a turning plate, and out to a lamp. The wheels step on, and the same setting that enciphers a message deciphers it.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Rotor</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<main id="bench">
+  <div id="machine">
+    <div id="windows" role="group" aria-label="The three wheels: where each stands">
+      <div class="win"><span class="lab">left<i> wheel</i></span><span class="set"><button type="button" class="nudge" data-w="0" data-by="-1" aria-label="Left wheel back a letter">−</button><span class="at" id="l" role="img">A</span><button type="button" class="nudge" data-w="0" data-by="1" aria-label="Left wheel on a letter">+</button></span></div>
+      <div class="win"><span class="lab">middle<i> wheel</i></span><span class="set"><button type="button" class="nudge" data-w="1" data-by="-1" aria-label="Middle wheel back a letter">−</button><span class="at" id="m" role="img">A</span><button type="button" class="nudge" data-w="1" data-by="1" aria-label="Middle wheel on a letter">+</button></span></div>
+      <div class="win"><span class="lab">right<i> wheel</i></span><span class="set"><button type="button" class="nudge" data-w="2" data-by="-1" aria-label="Right wheel back a letter">−</button><span class="at" id="r" role="img">A</span><button type="button" class="nudge" data-w="2" data-by="1" aria-label="Right wheel on a letter">+</button></span></div>
+    </div>
+    <div id="open">
+      <canvas id="wiring" role="img" aria-describedby="said" aria-label="The machine's wiring laid open: three wheels of twenty-six wires each and a turning plate at the left."></canvas>
+      <span class="pin" id="pinKey" aria-hidden="true" hidden></span><span class="pin" id="pinLamp" aria-hidden="true" hidden></span>
+    </div>
+  </div>
+  <dl id="tape">
+    <dt>typed</dt><dd id="typed">—</dd>
+    <dt>lit</dt><dd id="lit">—</dd>
+    <dt id="lastrow" hidden>lit last time</dt><dd id="last" hidden>—</dd>
+  </dl>
+  <div id="desk">
+    <div id="lamps" aria-hidden="true"></div>
+    <div id="keys" role="group" aria-label="The keys"></div>
+  </div>
+</main>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The machine">
+  <div class="controls">
+    <button type="submit" class="btn" id="wind">Wind back</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
