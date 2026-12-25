@@ -43,7 +43,7 @@ Each picture opens the live page.
 | `harmonograph/` | Pendulum drawing machine: two decaying swings at a chosen ratio wind a figure you can save |
 | `zoetrope/` | Turntable zoetrope: twelve balls, thirteen pegs and a lamp whose flashes freeze them or make them creep |
 | `ferry/` | Two-minute game: work a ferry across a current, with engine and current drawn as arrows and the true track dashed ahead |
-| `monochord/` | One string to pluck and hear, shown as its shape and as the eight modes that add up to it |
+| `monochord/` | One string to pluck and hear, shown as its shape and as the eight harmonics that add up to it |
 | `stool/` | Drafting sheet: one stool in plan, front, side and a turning view, with a cut list that follows your changes |
 | `hump/` | Ten-wagon game: brake wagons rolling off a railway hump so each couples gently; an energy line shows how far each will run |
 | `hall/` | The hub again as a first-person walk: a yard with nineteen flat-coloured pavilions, one project framed in each |
