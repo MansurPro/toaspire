@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lens: rays bent through glass, and the focus that is never a point</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><path d='M12 5q8 11 0 22q-8-11 0-22z' fill='none' stroke='%23fbf4da' stroke-width='2.5'/><path d='M3 10h9l16 8M3 22h9l16-8' fill='none' stroke='%23fbf4da' stroke-width='2'/><circle cx='24' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="Level rays of light traced through a glass lens by the real bending rule. Slide a screen to where the patch of light is smallest, and find that a round-faced lens never brings them to a point.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Lens</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A lens seen edge on, bending rays of light toward a screen."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinLens">lens</span><span class="pin" id="pinScreen">screen</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The lens and the screen">
+  <div class="controls">
+    <label class="field" for="screen">Screen <output id="sv" aria-hidden="true"></output>
+      <input type="range" id="screen" min="1" max="9.5" step="0.1" value="8"></label>
+    <label class="field" for="R">Faces <output id="rv" aria-hidden="true"></output>
+      <input type="range" id="R" min="-8.5" max="-3" step="0.1" value="-6"></label>
+    <label class="field" for="index">Glass <output id="iv" aria-hidden="true"></output>
+      <input type="range" id="index" min="1.45" max="1.9" step="0.01" value="1.5"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
