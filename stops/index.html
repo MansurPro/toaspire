@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stops: one note, six pipes, and the wave they add up to</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/></svg>">
+<meta name="description" content="Draw organ stops one by one and play the same key: each stop adds a faster pipe, the waves add up, and the ear hears one note change its colour.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Stops</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="Six rows, one for each organ stop, each showing that stop's wave, and beneath them the waves of the drawn stops added together."></canvas>
+<div id="pins" aria-hidden="true"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The organ">
+  <div class="controls">
+    <div class="group"><span class="lab" id="stopsl">Stops</span><div id="stops" role="group" aria-labelledby="stopsl"></div></div>
+    <div class="group"><span class="lab" id="keysl">Keys</span><div id="keys" role="group" aria-labelledby="keysl" aria-description="Hold a key to sound it; the letters A S D F G H J K on your keyboard play them too"></div></div>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
