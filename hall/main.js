@@ -60,6 +60,7 @@ export const PAVILIONS = [
   { name: 'Soundings', g: '--ink', i: '--cream', href: '../soundings/', img: 'soundings', verb: 'Play', ar: 1450 / 693 },
   { name: 'Band', g: '--tomato', i: '--ink', href: '../band/', img: 'band', verb: 'Open', ar: 1450 / 693 },
   { name: 'Tesseract', g: '--cobalt', i: '--cream', href: '../tesseract/', img: 'tesseract', verb: 'Open', ar: 1450 / 693 },
+  { name: 'Balance', g: '--cream', i: '--cobalt', href: '../balance/', img: 'balance', verb: 'Play', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider

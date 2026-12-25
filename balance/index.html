@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Balance: twelve coins, one false, three weighings</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231b3ab7' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f0683f'/></svg>">
+<meta name="description" content="Twelve coins that look alike, one of them false, and a balance you may use three times. Load the pans by hand, weigh, reason, and name the coin.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Balance</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A beam balance with two empty pans, and a tray of coins below."></canvas>
+<div id="coins" role="group" aria-label="The coins: press one to move it from the tray to the left pan, the right pan and back, or use the left, right and down keys"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The weighing">
+  <div class="controls">
+    <button type="submit" class="btn" id="weigh">Weigh</button>
+    <fieldset class="count"><legend>Coins</legend>
+      <label><input type="radio" name="coins" value="9" aria-label="9: nine coins, one heavy, two weighings"><span>9</span></label>
+      <label><input type="radio" name="coins" value="12" aria-label="12: twelve coins, one heavy or light, three weighings"><span>12</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="name" aria-pressed="false">Name the false coin</button>
+    <button type="button" class="btn ghost off" id="heavier">Heavier</button>
+    <button type="button" class="btn ghost off" id="lighter">Lighter</button>
+  </div>
+  <ol id="log" aria-label="Weighings so far"></ol>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
