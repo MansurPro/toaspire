@@ -66,6 +66,7 @@ body { margin: 0; font: 400 1.125rem/1.5 var(--body); background: var(--yellow);
 .sec-sliderule { --g: var(--yellow); --i: var(--ink); }
 .sec-regulator { --g: var(--ink); --i: var(--yellow); }
 .sec-arch { --g: var(--cobalt); --i: var(--cream); }
+.sec-gears { --g: var(--tomato); --i: var(--ink); }
 .sec-made { --g: var(--yellow); --i: var(--ink); }
 .sec-next { --g: var(--ink); --i: var(--yellow); }
 .sec ::selection { background: var(--i); color: var(--g); }
@@ -111,8 +112,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var
 .beat { margin: auto 0 12vh auto; font: 800 clamp(1.5rem, 3vw, 2.25rem)/1 var(--display); letter-spacing: -0.02em; width: fit-content; }
 
 /* ---- exhibits ---- */
-.sec-neon, .sec-thermal, .sec-tracer, .sec-flock, .sec-storeys, .sec-orrery, .sec-sundial, .sec-marble, .sec-tilt, .sec-pinball, .sec-drape, .sec-strider, .sec-ripple, .sec-harm, .sec-zoe, .sec-ferry, .sec-mono, .sec-stool, .sec-hump, .sec-signal, .sec-mirrors, .sec-crane, .sec-loom, .sec-lathe, .sec-balloon, .sec-changes, .sec-staircase, .sec-geodesic, .sec-trebuchet, .sec-wave, .sec-sliderule, .sec-regulator, .sec-arch, .sec-made { display: flex; align-items: center; }
-.sec-neon, .sec-tracer, .sec-storeys, .sec-sundial, .sec-tilt, .sec-drape, .sec-ripple, .sec-zoe, .sec-mono, .sec-hump, .sec-mirrors, .sec-loom, .sec-balloon, .sec-staircase, .sec-trebuchet, .sec-sliderule, .sec-arch { justify-content: flex-end; }
+.sec-neon, .sec-thermal, .sec-tracer, .sec-flock, .sec-storeys, .sec-orrery, .sec-sundial, .sec-marble, .sec-tilt, .sec-pinball, .sec-drape, .sec-strider, .sec-ripple, .sec-harm, .sec-zoe, .sec-ferry, .sec-mono, .sec-stool, .sec-hump, .sec-signal, .sec-mirrors, .sec-crane, .sec-loom, .sec-lathe, .sec-balloon, .sec-changes, .sec-staircase, .sec-geodesic, .sec-trebuchet, .sec-wave, .sec-sliderule, .sec-regulator, .sec-arch, .sec-gears, .sec-made { display: flex; align-items: center; }
+.sec-neon, .sec-tracer, .sec-storeys, .sec-sundial, .sec-tilt, .sec-drape, .sec-ripple, .sec-zoe, .sec-mono, .sec-hump, .sec-mirrors, .sec-loom, .sec-balloon, .sec-staircase, .sec-trebuchet, .sec-sliderule, .sec-arch, .sec-made { justify-content: flex-end; }
 .exhibit { width: min(44rem, 100%); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(0.9rem, 1.6vw, 1.4rem) clamp(1.25rem, 2.4vw, 2rem); align-items: start; }
 .exhibit > h2, .exhibit > .lead, .exhibit > .shots { grid-column: 1 / -1; }
 .exhibit > .spec { grid-column: 2; grid-row: span 2; }               /* the spec grid runs down the right; the drawing and the button stack on the left */
@@ -170,7 +171,7 @@ footer { position: relative; z-index: 2; font-size: 0.9375rem; background: var(-
   .close { align-self: start; }
   .keys .cap { font-size: 23px; }
   .gestures { gap: 0.75rem; }
-  .sec-neon, .sec-thermal, .sec-tracer, .sec-flock, .sec-storeys, .sec-orrery, .sec-sundial, .sec-marble, .sec-tilt, .sec-pinball, .sec-drape, .sec-strider, .sec-ripple, .sec-harm, .sec-zoe, .sec-ferry, .sec-mono, .sec-stool, .sec-hump, .sec-signal, .sec-mirrors, .sec-crane, .sec-loom, .sec-lathe, .sec-balloon, .sec-changes, .sec-staircase, .sec-geodesic, .sec-trebuchet, .sec-wave, .sec-sliderule, .sec-regulator, .sec-arch, .sec-made { align-items: flex-end; padding-top: 39vh; }
+  .sec-neon, .sec-thermal, .sec-tracer, .sec-flock, .sec-storeys, .sec-orrery, .sec-sundial, .sec-marble, .sec-tilt, .sec-pinball, .sec-drape, .sec-strider, .sec-ripple, .sec-harm, .sec-zoe, .sec-ferry, .sec-mono, .sec-stool, .sec-hump, .sec-signal, .sec-mirrors, .sec-crane, .sec-loom, .sec-lathe, .sec-balloon, .sec-changes, .sec-staircase, .sec-geodesic, .sec-trebuchet, .sec-wave, .sec-sliderule, .sec-regulator, .sec-arch, .sec-gears, .sec-made { align-items: flex-end; padding-top: 39vh; }
   .close { margin-top: 39vh; }
 }
 
