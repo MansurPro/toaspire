@@ -28,6 +28,7 @@ Each picture opens the live page.
 | [![Galton](assets/img/galton.webp)](https://mansurpro.github.io/toaspire/galton/)<br>**[Galton](https://mansurpro.github.io/toaspire/galton/)** | [![Tackle](assets/img/tackle.webp)](https://mansurpro.github.io/toaspire/tackle/)<br>**[Tackle](https://mansurpro.github.io/toaspire/tackle/)** | [![Sextant](assets/img/sextant.webp)](https://mansurpro.github.io/toaspire/sextant/)<br>**[Sextant](https://mansurpro.github.io/toaspire/sextant/)** |
 | [![Letterpress](assets/img/letterpress.webp)](https://mansurpro.github.io/toaspire/letterpress/)<br>**[Letterpress](https://mansurpro.github.io/toaspire/letterpress/)** | [![Pinhole](assets/img/pinhole.webp)](https://mansurpro.github.io/toaspire/pinhole/)<br>**[Pinhole](https://mansurpro.github.io/toaspire/pinhole/)** | [![Knot](assets/img/knot.webp)](https://mansurpro.github.io/toaspire/knot/)<br>**[Knot](https://mansurpro.github.io/toaspire/knot/)** |
 | [![Trammel](assets/img/trammel.webp)](https://mansurpro.github.io/toaspire/trammel/)<br>**[Trammel](https://mansurpro.github.io/toaspire/trammel/)** | [![Soundings](assets/img/soundings.webp)](https://mansurpro.github.io/toaspire/soundings/)<br>**[Soundings](https://mansurpro.github.io/toaspire/soundings/)** | [![Band](assets/img/band.webp)](https://mansurpro.github.io/toaspire/band/)<br>**[Band](https://mansurpro.github.io/toaspire/band/)** |
+| [![Tesseract](assets/img/tesseract.webp)](https://mansurpro.github.io/toaspire/tesseract/)<br>**[Tesseract](https://mansurpro.github.io/toaspire/tesseract/)** | | |
 
 ## Running it
 
@@ -84,7 +85,8 @@ Each picture opens the live page.
 | `trammel/` | Drawing toy: the trammel of Archimedes, two shuttles in crossed grooves whose rod draws an ellipse |
 | `soundings/` | Deduction game: cast the lead square by square and buoy a hidden channel from the sea to the harbour |
 | `band/` | Paper toy: bands with half twists, a pencil to count their sides and scissors to cut them down the middle |
-| `hall/` | The hub again as a first-person walk: a yard with forty-eight flat-coloured pavilions, one project framed in each |
+| `tesseract/` | Geometry toy: a tesseract folded up, in four dimensions, from its cross of eight cubes |
+| `hall/` | The hub again as a first-person walk: a yard with forty-nine flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
