@@ -35,17 +35,18 @@ let light = 'sun', dist = 1, swing = Math.PI, n = 1, going = false, away = false
 const room = () => { const c = Math.abs(Math.cos(swing)), sn = Math.sin(swing), { hw = 9, up = 9, down = 9 } = geo; return Math.max(1, Math.min(hw / (c || 1e-9), (sn < 0 ? up : down) / (Math.abs(sn) || 1e-9)) - .12); };
 const lamp = () => { if (light === 'sun') return null; const d = Math.min(dist, room()); return [d * Math.cos(swing), d * Math.sin(swing)]; };
 function tell(line) {
-  const text = `<span>${light === 'sun' ? 'sunlight' : `a lamp ${dist === 1 ? 'on the rim' : `${dist.toFixed(1)} radii from the middle`}`}</span> <span>${n} ${n === 1 ? 'ray' : 'rays'}</span> <span>the bright curve is ${curve(lamp())}</span>`;
+  const eff = Math.round(Math.min(dist, room()) * 10) / 10;      // what is told is where the lamp really stands, held in by the wall's room
+  const text = `<span>${light === 'sun' ? 'sunlight' : `a lamp ${eff === 1 ? 'on the rim' : `${eff.toFixed(1)} radii from the middle`}`}</span> <span>${n} ${n === 1 ? 'ray' : 'rays'}</span> <span>the bright curve is ${curve(lamp())}</span>`;
   if (text !== shown) $('readout').innerHTML = shown = text;
   $('raysv').textContent = n; $('rays').value = n; $('rays').setAttribute('aria-valuetext', `${n} ${n === 1 ? 'ray' : 'rays'}`);
-  $('distv').textContent = dist === 1 ? 'on the rim' : `${dist.toFixed(1)} radii`; $('dist').setAttribute('aria-valuetext', dist === 1 ? 'on the rim' : `${dist.toFixed(1)} radii from the middle`); $('dist').closest('label').hidden = light === 'sun';
+  $('distv').textContent = eff === 1 ? 'on the rim' : `${eff.toFixed(1)} radii`; $('dist').setAttribute('aria-valuetext', eff === 1 ? 'on the rim' : `${eff.toFixed(1)} radii from the middle`); $('dist').closest('label').hidden = light === 'sun';
   $('go').textContent = going ? 'Hold' : n >= MOST ? 'Again from one' : 'Add rays';
   const said = line ?? (n === 1 ? `One ray: ${light === 'sun' ? 'in over the near rim' : 'from the lamp, over the near rim'}, off the far wall, and across the tea. Add more.`
     : n < 12 ? 'Each ray is straight and bounces once. Nothing is drawn but rays; keep adding.'
       : n < 50 ? 'Where the bounced rays crowd, they begin to mark out a curve none of them follows.'
-        : `The curve is ${curve(lamp())}: the edge the bounced rays crowd against.${light === 'sun' ? ' Its point lies half way from the middle of the cup to the wall.' : dist === 1 ? ' Its point is a third of the way from the middle to the far wall, and its round end touches the rim at the lamp.' : ''}${touched || light === 'sun' ? '' : ' Drag the lamp round, or use the left and right keys.'}`);
+        : `The curve is ${curve(lamp())}: the edge the bounced rays crowd against.${light === 'sun' ? ' Its point lies half way from the middle of the cup to the wall.' : eff === 1 ? ' Its point is a third of the way from the middle to the far wall, and its round end touches the rim at the lamp.' : ''}${touched || light === 'sun' ? '' : ' Drag the lamp round, or use the left and right keys.'}`);
   if (said !== spoken) $('said').textContent = spoken = said;
-  canvas.setAttribute('aria-label', `A teacup seen from above, a ring with a handle, ${light === 'sun' ? 'with sunlight coming in level from the left' : `with a lamp ${dist === 1 ? 'on its rim' : 'beside it'}, ${Math.round(((swing * 180 / Math.PI) % 360 + 360) % 360)} degrees round from the right`}. ${n} straight ${n === 1 ? 'ray strikes' : 'rays strike'} the inside of the far wall and ${n === 1 ? 'is' : 'are'} bounced back across the cup${n >= 12 ? `; where they crowd they mark out ${curve(lamp())}` : ''}.`);
+  canvas.setAttribute('aria-label', `A teacup seen from above, a ring with a handle, ${light === 'sun' ? 'with sunlight coming in level from the left' : `with a lamp ${eff === 1 ? 'on its rim' : 'beside it'}, ${Math.round(((swing * 180 / Math.PI) % 360 + 360) % 360)} degrees round from the right`}. ${n} straight ${n === 1 ? 'ray strikes' : 'rays strike'} the inside of the far wall and ${n === 1 ? 'is' : 'are'} bounced back across the cup${n >= 12 ? `; where they crowd they mark out ${curve(lamp())}` : ''}.`);
 }
 function resize() {
   const rail = document.querySelector('.rail').getBoundingClientRect(), side = rail.top < innerHeight * .3, read = $('readout').getBoundingClientRect(), foot = read.top > innerHeight / 2, box = side && rail.bottom < innerHeight * .6;
