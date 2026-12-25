@@ -32,7 +32,7 @@ function tell() {
   const text = n < 2 ? '<span>1 seed</span> <span>add more to see how they pack</span>' : `<span>${n} seeds</span> <span>closest two, centre to centre: yours ${mine.toFixed(2)} of a seed's width</span> <span>golden ${best.toFixed(2)}</span>`;
   if (text !== shown) $('readout').innerHTML = shown = text;
   $('anglev').textContent = `${angle.toFixed(2)}°`; $('angle').value = angle; $('angle').setAttribute('aria-valuetext', `${angle.toFixed(2)} degrees${exact ? `, exactly ${exact[0]}/${exact[1]} of a turn` : gold ? ', the golden angle' : ''}`);
-  $('seedsv').textContent = n; $('seeds').value = n; $('seeds').setAttribute('aria-valuetext', `${n} seeds`);
+  $('seedsv').textContent = n; $('seeds').value = n; $('seeds').setAttribute('aria-valuetext', `${n} ${n === 1 ? 'seed' : 'seeds'}`);
   $('go').textContent = going ? 'Hold' : n >= MOST ? 'Grow again' : 'Grow';
   const line = gold ? 'Yours is the golden angle too. No simple fraction of a turn comes near it, so no seed ever falls behind another, and the two heads are alike.'
     : exact ? `Exactly ${exact[0]}/${exact[1]} of a turn: every ${nth(exact[1])} seed lands on the same ray. ${exact[1]} spokes of seeds piled on one another, and bare ground between.`
@@ -41,7 +41,7 @@ function tell() {
           : 'No simple fraction is near at this many seeds, and the head packs almost as well as the golden one. Add seeds and see whether it lasts.';
   if (line !== spoken) $('said').textContent = spoken = line;
   $('pinMine').textContent = `yours, ${angle.toFixed(2)}°`;
-  canvas.setAttribute('aria-label', `Two seed heads of ${n} seeds each. On the left, every seed is ${GOLD.toFixed(1)} degrees round from the last, and the head is evenly packed. On the right, every seed is ${angle.toFixed(2)} degrees round from the last${exact ? `, and they lie in ${exact[1]} straight spokes` : near ? `, and they fall into ${near[1]} curling arms` : ', and the head fills fairly evenly'}.`);
+  canvas.setAttribute('aria-label', `Two seed heads of ${n} ${n === 1 ? 'seed' : 'seeds'} each. On the left, every seed is ${GOLD.toFixed(1)} degrees round from the last, and the head is evenly packed. On the right, every seed is ${angle.toFixed(2)} degrees round from the last${exact ? `, and they lie in ${exact[1]} straight spokes` : near ? `, and they fall into ${near[1]} curling arms` : ', and the head fills fairly evenly'}.`);
 }
 function resize() {
   const rail = document.querySelector('.rail').getBoundingClientRect(), side = rail.top < innerHeight * .3, read = $('readout').getBoundingClientRect(), foot = read.top > innerHeight / 2, box = side && rail.bottom < innerHeight * .6;
