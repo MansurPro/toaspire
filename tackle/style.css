@@ -27,6 +27,7 @@ p { margin: 0; }
 /* the load's weight, the mark, the rise, the ring and the rope hauled: page text, pinned by main.js */
 .pin { position: fixed; z-index: 1; font: 700 0.9375rem/1.3 var(--body); font-variant-numeric: tabular-nums; pointer-events: none; white-space: nowrap; }
 #pinLoad, #pinHaul, #pinUp, #pinRope { translate: 0 -50%; }
+#pinLoad { background: var(--g); padding: 0 4px; }      /* the dashed mark passes behind it */
 #pinMark { translate: -100% -50%; }
 #haul { touch-action: none; -webkit-user-select: none; user-select: none; }      /* held down to haul */
 

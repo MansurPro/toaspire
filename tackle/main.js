@@ -115,7 +115,7 @@ function frame(t) {
   const dt = Math.max(0, Math.min(.1, (t - last) / 1000)); last = t;
   if (away) return;
   if (held) {                                                                // the Haul button: hand over hand, an arm's length at a time
-    if (back) { hand = Math.min(REST, hand + dt * 3); back = hand < REST; } else { const took = haul(Math.min(dt * .9, hand - LOW)); hand -= took; back = took > 0 && hand <= LOW + 1e-6; if (!took) held = false; } draw();      // at arm's length the hand goes back up for more
+    if (back) { hand = still.matches ? REST : Math.min(REST, hand + dt * 3); back = hand < REST; } else { const took = haul(Math.min(dt * .9, hand - LOW)); hand -= took; back = took > 0 && hand <= LOW + 1e-6; if (!took) held = false; } draw();      // at arm's length the hand goes back up for more
   } else if (drag === null && hand < REST) { hand = still.matches ? REST : Math.min(REST, hand + dt * 3); draw(); }      // let go, the hand goes back up for another haul
 }
 reset(); resize(); requestAnimationFrame(frame);
