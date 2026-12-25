@@ -130,6 +130,15 @@
         ],
         "createdAt": "2026-12-25T07:31:45.951Z",
         "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as chart paper with cobalt ink and a tomato balloon; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "abacus/index.html"
+        ],
+        "createdAt": "2026-12-25T09:24:57.634Z",
+        "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as the ground for a cobalt abacus; not user confirmed"
       }
     ]
   }

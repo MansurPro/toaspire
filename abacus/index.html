@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abacus: a bill of six numbers, added bead by bead</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231b3ab7' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%231b3ab7'/></svg>">
+<meta name="description" content="A soroban to work with your fingers or the keyboard: six numbers are called one after another, and each is added by pushing beads to the beam, against the clock.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Abacus</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="frame" tabindex="0" role="application" aria-describedby="said" aria-label="A soroban of five rods."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="d0">0</span><span class="pin" id="d1">0</span><span class="pin" id="d2">0</span><span class="pin" id="d3">0</span><span class="pin" id="d4">0</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+<p id="where" class="sr" aria-live="polite"></p>
+
+<form class="panel rail" id="rail" aria-label="The bill">
+  <div class="controls">
+    <button type="submit" class="btn" id="go">Start the bill</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
