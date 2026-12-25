@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trebuchet: a weight, an arm, a sling and a bent pin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23f5cd1c'/></svg>">
+<meta name="description" content="A counterweight trebuchet with a real sling: set the weight and the bend of the pin, loose, and knock down five butts across the field in as few shots as you can.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Trebuchet</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="field" role="img" aria-describedby="said" aria-label="Two drawings of one trebuchet. Enlarged: its trestle, the arm with a weight box at the short end, and a sling running from the long end to the shot. Small: the whole field seen from the side, staked every 25 metres, with a butt to hit and the paths of the shots."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinBig">the engine, enlarged</span><span class="pin" id="pinPin">pin</span><span class="pin" id="m0">50 m</span><span class="pin" id="m1">100</span><span class="pin" id="m2">150</span><span class="pin" id="m3">200</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The engine">
+  <div class="controls">
+    <button type="submit" class="btn" id="loose">Loose</button>
+    <label class="field" for="weight">Weight <output id="weightv" aria-hidden="true"></output>
+      <input type="range" id="weight" min="30" max="80" step="1" value="55"></label>
+    <label class="field" for="pin">Pin <output id="pinv" aria-hidden="true"></output>
+      <input type="range" id="pin" min="5" max="55" step="1" value="28"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
