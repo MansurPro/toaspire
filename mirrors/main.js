@@ -83,7 +83,7 @@ const FULL = 'The sheet is full. Take back a stroke, or clear it.';
 canvas.addEventListener('pointerdown', e => {
   if (!e.isPrimary) return; const [x, y, r] = point(e); if (r > 1.06) return;
   if (laid >= ROOM) return said(FULL);
-  canvas.setPointerCapture(e.pointerId); held = [x, y]; strokes.push(held); wiped = null; at = slice(x, y, n); draw();
+  canvas.setPointerCapture(e.pointerId); held = [x, y]; strokes.push(held); at = slice(x, y, n); draw();
 });
 canvas.addEventListener('pointermove', e => {
   if (!e.isPrimary) return;
@@ -91,7 +91,7 @@ canvas.addEventListener('pointermove', e => {
     const [x, y] = point(ev); if (!held) { at = slice(x, y, n); continue; }
     const px = held[held.length - 2], py = held[held.length - 1]; if (Math.hypot(x - px, y - py) <= .008) continue;
     if (laid >= ROOM) { said(FULL); break; }
-    held.push(x, y); piece(px, py, x, y); if (held.length === 4) tell();
+    held.push(x, y); piece(px, py, x, y); if (held.length === 4) { wiped = null; tell(); }      // a real stroke, not a tap, is what gives up the sheet Clear put aside
   }
   if (held) shown(); draw();
 });
@@ -99,6 +99,7 @@ for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type,
   if (!held) return; if (held.length < 4) strokes.pop(); else said(`${strokes.length} ${strokes.length === 1 ? 'stroke' : 'strokes'}, each seen ${2 * n} times.`);
   held = null; latest(); tell(); draw();
 });
+canvas.addEventListener('pointerleave', () => { if (!held) { latest(); draw(); } });      // with no hand over the sheet, the solid pair rests on the latest stroke
 function add(s) { if (laid + 40 > ROOM) return said(FULL), false; strokes.push(s); wiped = null; for (let i = 0; i + 3 < s.length; i += 2) piece(s[i], s[i + 1], s[i + 2], s[i + 3]); shown(); latest(); tell(); draw(); return true; }
 $('rail').addEventListener('submit', e => e.preventDefault());
 for (const r of document.querySelectorAll('input[name=count]')) r.addEventListener('change', () => { n = +r.value; lay(); latest(); tell(); draw(); said(`${n} mirrors: every stroke is seen ${2 * n} times.`); });
