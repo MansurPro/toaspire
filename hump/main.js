@@ -55,7 +55,10 @@ function tell() {
 }
 const pinAt = (id, x, y, on = true, dx = 0, dy = 0) => { const v = new THREE.Vector3(x, y, 0).project(camera), el = $(id); el.hidden = !on; el.style.left = (v.x + 1) / 2 * innerWidth + dx + 'px'; el.style.top = (1 - v.y) / 2 * innerHeight + dy + 'px'; };
 
+let view = { follow: false, half: 129 };
 function draw() {
+  const mx = view.follow ? Math.max(-30 + view.half, Math.min(222 - view.half, (w ? w.x : -14) + view.half * .55)) : 96;      // in a narrow window the wagon keeps a place a little left of the middle, with the road ahead in view
+  camera.left = mx - view.half; camera.right = mx + view.half; camera.updateProjectionMatrix();
   const arr = lines.geometry.attributes.instanceStart.data.array; let k = 0;
   const seg = (x1, y1, x2, y2) => { if (k >= MAX) return; arr.set([x1, y1, 0, x2, y2, 0], k++ * 6); };
   const Y = x => height(x) * tall;
@@ -83,7 +86,7 @@ function draw() {
     const len = Math.hypot(to - lead, fall - top), dx = (to - lead) / len, dy = (fall - top) / len;      // the energy line: dashed, falling at the wagon's rolling resistance to where it will couple or stop
     for (let d = 0; d < len; d += 4) seg(lead + dx * d, top + dy * d, lead + dx * Math.min(len, d + 2.2), top + dy * Math.min(len, d + 2.2));
     pinAt('pinSpeed', w.x, Math.max(top, centre[1] + BODY / 2), true, 0, -16); $('pinSpeed').textContent = w.v.toFixed(1) + ' m/s';
-    $('pinFate').textContent = f.speed != null ? `couples at ${f.speed.toFixed(1)}` : `stops ${Math.round(f.short)} m short`; pinAt('pinFate', to, fall, true, f.speed != null ? -52 : 0, -16);
+    $('pinFate').textContent = f.speed != null ? `couples at ${f.speed.toFixed(1)}` : `stops ${Math.round(f.short)} m short`; pinAt('pinFate', to, fall, true, f.speed != null ? -52 : 0, -16); { const el = $('pinFate'), half = el.offsetWidth / 2 + 6; el.style.left = Math.max(half, Math.min(innerWidth - half, parseFloat(el.style.left))) + 'px'; }      // the outcome stays readable when the line's end is off the sheet
   } else { piece.visible = false; $('pinSpeed').hidden = $('pinFate').hidden = true; }
   const wide = innerWidth > 760;
   pinAt('pinHump', -14, Y(0), true, 0, 18); pinAt('pinRet', (RET[0] + RET[1]) / 2, 0, true, 0, 30); pinAt('pinGate', end, hi, wide && state !== 'roll', -62, -14); pinAt('pinScale', 150, 0, wide, 0, 30);
@@ -94,11 +97,11 @@ function draw() {
 function resize() {
   const rail = document.querySelector('.rail').getBoundingClientRect(), high = rail.top < innerHeight * .3, read = $('readout').getBoundingClientRect();
   const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, high ? rail.bottom : read.bottom) + 10, bottom = (high ? read.top : rail.top) - 10;
-  const wide = innerWidth, h = Math.max(100, bottom - top), cy = top + h / 2, z = wide / 258;      // pixels to a metre: the whole yard always fits across
+  const wide = innerWidth, h = Math.max(100, bottom - top), cy = top + h / 2, follow = wide <= 760, z = wide / (follow ? 132 : 258);      // pixels to a metre: the whole yard fits across a wide window; a narrow one shows about half of it and follows the wagon
   tall = Math.round(Math.max(8, Math.min(wide > 760 ? 20 : 34, (h / z * .72 - 16) / HIGH))); $('pinScale').textContent = `heights drawn ${tall} times too tall`;      // and the heights take what room the window has
-  const mx = 96, my = (HIGH * tall + 10) / 2 - 5;
+  const my = (HIGH * tall + 10) / 2 - 5; view = { follow, half: wide / 2 / z };
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(wide, innerHeight, false); rule.resolution.set(wide, innerHeight);
-  camera.left = mx - wide / 2 / z; camera.right = mx + wide / 2 / z; camera.top = my + cy / z; camera.bottom = my - (innerHeight - cy) / z; camera.updateProjectionMatrix();
+  camera.top = my + cy / z; camera.bottom = my - (innerHeight - cy) / z;
   draw();
 }
 addEventListener('resize', resize); document.fonts?.ready.then(resize); new ResizeObserver(resize).observe(document.querySelector('.rail'));
