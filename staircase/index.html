@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staircase: two locks, one middle gate, six boats</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5cd1c'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%231b3ab7'/></svg>">
+<meta name="description" content="A staircase of two canal locks seen from the side: work three gates and their paddles to pass six boats, three up and three down, without flooding the towpath.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Staircase</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="cut" role="img" aria-describedby="said" aria-label="A canal seen from the side, climbing two steps: a bottom pound, two lock chambers sharing a middle gate, and a top pound. Each of the three gates has a paddle low in it to let water through."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinA">bottom chamber</span><span class="pin" id="pinB">top chamber</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<div class="panel rail" id="rail">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Start the shift</button>
+    <p id="said" role="status"></p>
+  </div>
+</div>
+<div class="works"><button type="button" id="gate0" aria-pressed="false" aria-label="Bottom gate">Gate</button><button type="button" id="paddle0" aria-pressed="false" aria-label="Bottom paddle">Paddle</button></div>
+<div class="works"><button type="button" id="gate1" aria-pressed="false" aria-label="Middle gate">Gate</button><button type="button" id="paddle1" aria-pressed="false" aria-label="Middle paddle">Paddle</button></div>
+<div class="works"><button type="button" id="gate2" aria-pressed="false" aria-label="Top gate">Gate</button><button type="button" id="paddle2" aria-pressed="false" aria-label="Top paddle">Paddle</button></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
