@@ -105,7 +105,8 @@ addEventListener('resize', resize); document.fonts?.ready.then(resize); new Resi
 
 // ---------- hands ----------
 const grip = on => { braking = on; $('brake').setAttribute('aria-pressed', on); };
-const begin = () => { if (state === 'idle' || state === 'over') start(); };
+let overAt = 0;
+const begin = () => { if (state === 'idle' || (state === 'over' && performance.now() - overAt > 1500)) start(); };      // a brake still held as the shift ends does not wipe its result
 for (const el of [$('brake'), canvas]) {
   el.addEventListener('pointerdown', e => { if (!e.isPrimary) return; try { el.setPointerCapture(e.pointerId); } catch { /* a pointer that cannot be captured still brakes */ } grip(true); begin(); });
   for (const type of ['pointerup', 'pointercancel']) el.addEventListener(type, () => grip(false));
@@ -130,7 +131,7 @@ function frame(now) {
   if (away) return;
   if (state === 'wait' && (wait -= dt) <= 0) {
     if (n >= WAGONS) {
-      state = 'over'; const record = clean > best; if (record) { best = clean; store.set('humpBest', best); }
+      state = 'over'; overAt = performance.now(); const record = clean > best; if (record) { best = clean; store.set('humpBest', best); }
       said(`Shift over: ${clean} clean, ${rough} rough, ${short} short${record ? '. Your best yet' : ''}. Start the shift for another.`); $('go').textContent = 'Start the shift';
     } else { state = 'roll'; n++; send(); }
   }
