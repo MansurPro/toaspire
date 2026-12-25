@@ -16,7 +16,7 @@ export const usual = n => 2.37 / Math.sqrt(n);
 const $ = id => document.getElementById(id), canvas = $('wall'), ctx = canvas.getContext('2d');
 const css = getComputedStyle(document.documentElement), GROUND = css.getPropertyValue('--g').trim(), INK = css.getPropertyValue('--i').trim(), PIECE = css.getPropertyValue('--piece').trim();
 const keep = () => Math.min(1500, Math.round(8 * geo.w * geo.rows) || 1500);      // needles kept to draw: no more than the floor can show without the lines being buried; the tally goes on counting
-let lying = [], dropped = 0, across = 0, why = false, last = null, asked = -Infinity, shown = '', spoken = '', geo = {};
+let lying = [], dropped = 0, across = 0, why = false, last = null, before = 0, asked = -Infinity, shown = '', spoken = '', geo = {};
 
 function tell(line) {
   const e = estimate(dropped, across), text = `<span>${dropped.toLocaleString('en')} dropped</span> <span>${across.toLocaleString('en')} across a line</span> <span>twice the first over the second: ${Number.isFinite(e) ? e.toFixed(4) : '\u2014'}</span>`;
@@ -27,7 +27,7 @@ function tell(line) {
     if (dropped === 0) said = 'Lines one needle apart. Drop a needle: it lies across a line or it does not. Those across show yellow.';
     else if (dropped < 30) said = `${lead}${across} of ${dropped} across. Keep dropping: with so few, the sum says little.`;
     else if (!why) { why = true; said = `${lead}The sum is heading for pi, 3.1416: a needle may point any way, and ways of pointing go round a circle.`; }
-    else said = `${lead}${off < .001 ? 'Less than 0.001' : off.toFixed(3)} off pi with ${n} needles; two times in three that many come within ${usual(dropped).toFixed(3)}.${[100, 1000, 10000].some(k => dropped >= k && dropped - (last === null ? 1000 : 1) < k) ? ' To halve the usual miss takes four times the needles.' : ''}${dropped > lying.length ? ` The last ${lying.length.toLocaleString('en')} are shown.` : ''}`;
+    else said = `${lead}${off < .001 ? 'Less than 0.001' : off.toFixed(3)} off pi with ${n} needles; two times in three that many come within ${usual(dropped).toFixed(3)}.${[100, 1000, 10000].some(k => dropped >= k && before < k) ? ' To halve the usual miss takes four times the needles.' : ''}${dropped > lying.length ? ` The last ${lying.length.toLocaleString('en')} are shown.` : ''}`;
   }
   if (said !== spoken) $('said').textContent = spoken = said;
   canvas.setAttribute('aria-label', `A floor ruled with level lines one needle's length apart, with ${lying.length.toLocaleString('en')} needles lying on it at every angle, those across a line in yellow. ${across.toLocaleString('en')} of the ${n} dropped lie across a line.`);
@@ -47,6 +47,7 @@ function draw() {
   for (const hit of [false, true]) { ctx.strokeStyle = hit ? PIECE : INK; ctx.beginPath(); for (const n of lying) if (n.across === hit) { ctx.moveTo(x0 + n.x1 * k, y0 + n.y1 * k); ctx.lineTo(x0 + n.x2 * k, y0 + n.y2 * k); } ctx.stroke(); }      // needles across a line are the playing pieces, drawn last
 }
 function scatter(n) {
+  before = dropped;      // the tally before this press, to tell when a landmark has just been passed
   for (let i = 0; i < n; i++) { const d = drop(geo.w - 1, geo.rows - 1); d.x1 += .5; d.x2 += .5; d.y1 += .5; d.y2 += .5; d.across = Math.floor(d.y1) !== Math.floor(d.y2); lying.push(d); dropped++; if (d.across) across++; }      // dropped well inside the floor, so every needle lies on it whole
   if (lying.length > keep()) lying = lying.slice(-keep()); asked = -Infinity; last = n === 1 ? lying[lying.length - 1].across : null; tell(); draw();
 }
