@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Letterpress: mind your p's and q's</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/></svg>">
+<meta name="description" content="An apprentice has set a line of metal type and muddled the b's, d's, p's and q's. Read the proof, change the sorts in the forme, and pull a clean one.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Letterpress</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<main id="bench">
+  <section class="slip" aria-labelledby="copyh"><p class="lab" id="copyh">The copy: what it should say</p><p id="copy"></p></section>
+  <section class="slip" aria-labelledby="proofh"><p class="lab" id="proofh">The proof</p><p id="proof" role="img"></p></section>
+  <section class="slip" aria-labelledby="formeh"><p class="lab" id="formeh">The forme: the type itself, read upside down</p><div id="forme"></div></section>
+</main>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The press">
+  <div class="controls">
+    <button type="submit" class="btn" id="pull">Pull a proof</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
