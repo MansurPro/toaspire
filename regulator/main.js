@@ -81,7 +81,7 @@ const nudge = by => { if (running || done) return; turns = Math.max(-40, Math.mi
 $('up').addEventListener('click', () => nudge(STEP)); $('down').addEventListener('click', () => nudge(-STEP));
 $('nut').addEventListener('keydown', e => { if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); nudge(e.key === 'PageUp' ? 1 : -1); } if (e.key === 'Enter') { e.preventDefault(); $('go').click(); } });      // a page key is one whole turn; Enter lets the day pass
 $('go').addEventListener('click', () => { if (running) return; if (done) return fresh(); running = 1e-6; mine = truth = 0; said('A day goes by.'); tell(); });
-$('nut').addEventListener('input', e => { if (running || done) { e.target.value = Math.round(turns * 12); return; }      // not while the day runs, nor once the clock is set turns = +e.target.value / 12; tell(); draw(); });
+$('nut').addEventListener('input', e => { if (running || done) { e.target.value = Math.round(turns * 12); return; } turns = +e.target.value / 12; tell(); draw(); });
 $('nut').addEventListener('change', () => { if (!running && !done) said(`Nut ${turnsWords(turns)}. ${days.length ? 'Let a day pass to see what that did.' : 'Raising the bob quickens the clock.'}`); });
 $('rail').addEventListener('submit', e => e.preventDefault());
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; last = performance.now(); });
