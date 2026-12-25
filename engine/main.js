@@ -101,7 +101,7 @@ $('rail').addEventListener('input', e => {
 $('way').addEventListener('click', () => { dir = -dir; tell(); draw(); });
 $('bar').addEventListener('click', () => { turn += dir * TAU / 72; tell(); draw(); });
 $('rail').addEventListener('submit', e => e.preventDefault());
-addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || e.target.matches('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); turn += d * dir * TAU / 72; tell(); draw(); });      // the arrow keys bar the engine round by hand, a twelfth of a quarter turn at a time
+addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || e.target.matches('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return; e.preventDefault(); turn += d * dir * TAU / 72; tell(); draw(); });      // the arrow keys bar the engine round by hand, five degrees at a time
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; last = performance.now(); });
 addEventListener('resize', resize); document.fonts?.ready.then(resize); new ResizeObserver(resize).observe(document.querySelector('.rail'));
 
