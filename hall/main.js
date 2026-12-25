@@ -40,6 +40,7 @@ export const PAVILIONS = [
   { name: 'Staircase', g: '--yellow', i: '--ink', href: '../staircase/', img: 'staircase', verb: 'Play', ar: 1450 / 693 },
   { name: 'Geodesic', g: '--tomato', i: '--ink', href: '../geodesic/', img: 'geodesic', verb: 'Open', ar: 1450 / 693 },
   { name: 'Trebuchet', g: '--ink', i: '--cream', href: '../trebuchet/', img: 'trebuchet', verb: 'Play', ar: 1450 / 693 },
+  { name: 'Wave', g: '--ink', i: '--tomato', href: '../wave/', img: 'wave', verb: 'Open', ar: 1450 / 693 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider
