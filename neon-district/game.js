@@ -541,7 +541,7 @@ function drawShop() {
 }
 function record() {
   const r = rankAt(rec.earned), next = RANKS[RANKS.indexOf(r) + 1];
-  return `<h2>RECORD</h2><p class="rec"><b>${r[1]}</b> <i>${next ? `${next[1]} at $${next[0].toLocaleString('en')} earned` : 'top of the ladder'}</i> <span>$${rec.earned.toLocaleString('en')}</span></p>` +
+  return `<h2>RECORD</h2><p class="rec"><b>${r[1]}</b> <i>${next ? `next rank ${next[1]} at $${next[0].toLocaleString('en')}` : 'top of the ladder'}</i> <span>earned $${rec.earned.toLocaleString('en')}</span></p>` +
     `<p class="rec"><i>JOBS ${rec.jobs} · BEST DRIFT $${rec.drift} · LONGEST AIR ${rec.air.toFixed(1)}s · TOP ${rec.top} KM/H · BUSTED ${rec.busts}</i></p>`;
 }
 function shopKey(n) {
@@ -968,5 +968,6 @@ if (location.search.includes('test')) {
   console.log('SELFTEST DONE');
 }
 
+addEventListener('gamepadconnected', () => { $('hint').textContent += ' · pad: Y car, START garage'; }, { once: true });      // the pad's buttons are named only once a pad is there
 window.game = { player, cars, peds, job, cam, enterCar, setJob, scene, camera, addHeat, ramps, set weatherT(v) { weatherT = v; }, get wet() { return wet; }, get heat() { return heat; } };
 requestAnimationFrame(frame);
