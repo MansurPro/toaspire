@@ -30,6 +30,7 @@ Each picture opens the live page.
 | [![Trammel](assets/img/trammel.webp)](https://mansurpro.github.io/toaspire/trammel/)<br>**[Trammel](https://mansurpro.github.io/toaspire/trammel/)** | [![Soundings](assets/img/soundings.webp)](https://mansurpro.github.io/toaspire/soundings/)<br>**[Soundings](https://mansurpro.github.io/toaspire/soundings/)** | [![Band](assets/img/band.webp)](https://mansurpro.github.io/toaspire/band/)<br>**[Band](https://mansurpro.github.io/toaspire/band/)** |
 | [![Tesseract](assets/img/tesseract.webp)](https://mansurpro.github.io/toaspire/tesseract/)<br>**[Tesseract](https://mansurpro.github.io/toaspire/tesseract/)** | [![Balance](assets/img/balance.webp)](https://mansurpro.github.io/toaspire/balance/)<br>**[Balance](https://mansurpro.github.io/toaspire/balance/)** | [![Rotor](assets/img/rotor.webp)](https://mansurpro.github.io/toaspire/rotor/)<br>**[Rotor](https://mansurpro.github.io/toaspire/rotor/)** |
 | [![Engine](assets/img/engine.webp)](https://mansurpro.github.io/toaspire/engine/)<br>**[Engine](https://mansurpro.github.io/toaspire/engine/)** | [![Key](assets/img/key.webp)](https://mansurpro.github.io/toaspire/key/)<br>**[Key](https://mansurpro.github.io/toaspire/key/)** | [![Stops](assets/img/stops.webp)](https://mansurpro.github.io/toaspire/stops/)<br>**[Stops](https://mansurpro.github.io/toaspire/stops/)** |
+| [![Moiré](assets/img/moire.webp)](https://mansurpro.github.io/toaspire/moire/)<br>**[Moiré](https://mansurpro.github.io/toaspire/moire/)** | | |
 
 ## Running it
 
@@ -92,7 +93,8 @@ Each picture opens the live page.
 | `engine/` | Engine toy: a steam cylinder in section with its slide valve, and the indicator card drawn under the piston |
 | `key/` | Sending game: a telegraph key and the inker's tape, your Morse read back and your hand measured |
 | `stops/` | Sound toy: organ stops drawn one by one, each stop's wave and their sum on one sheet, with keys to hear them |
-| `hall/` | The hub again as a first-person walk: a yard with fifty-four flat-coloured pavilions, one project framed in each |
+| `moire/` | Optics toy: two fine rulings laid together, and the bands between them that magnify a small slide |
+| `hall/` | The hub again as a first-person walk: a yard with fifty-five flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
