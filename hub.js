@@ -5,8 +5,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)');
 const COUNT = small.matches ? 26000 : 72000;
 const canvas = document.getElementById('plate');
-const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Points and sidings', 'Six mirrors', 'Crane and ship', 'Houndstooth', 'Turned vase', 'Balloon and its winds', 'Six ropes crossing', 'Two locks', 'One face, cut four ways', 'Engine and its throw', 'Pendulum wave', 'Trefoil knot', 'Rings'];
-const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 104, 370, 117, 82, 73, 65, 58, 52, 46, 41, 37, 247, 392];
+const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Points and sidings', 'Six mirrors', 'Crane and ship', 'Houndstooth', 'Turned vase', 'Balloon and its winds', 'Six ropes crossing', 'Two locks', 'One face, cut four ways', 'Engine and its throw', 'Pendulum wave', 'Two scales, one slid', 'Trefoil knot', 'Rings'];
+const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 104, 370, 117, 82, 73, 65, 58, 52, 46, 41, 37, 33, 247, 392];
 
 // ---------- figures (plate spans -1..1 on x and z, y is up) ----------
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -199,6 +199,19 @@ function sundial() {
     if (u < 0.5) { const h = 6 + (i % 13), [dx, dz] = h === 6 ? [-1, 0] : h === 18 ? [1, 0] : line(h), k = rnd(0, reach(dx, dz)); s[i] = 0.6; a.set([O[0] + dx * k, 0, O[1] + dz * k], i * 3); }
     else if (u < 0.72) { let p = Math.random(), q = Math.random(); if (p + q > 1) { p = 1 - p; q = 1 - q; } s[i] = 0.85; a.set([O[0] + q * sh[0] * shLen, 0, O[1] - p * 0.3 + q * sh[1] * shLen], i * 3); }      // the shadow: the triangle between the gnomon's base and where its tip's shadow falls
     else { const k = Math.random(), edge = i % 3; const p = edge === 0 ? [0, k * 0.3, -k * 0.3] : edge === 1 ? [0, 0.3 * (1 - k), -0.3] : [0, 0, -0.3 * k]; s[i] = 0.9; a.set([O[0] + p[0], p[1], O[1] + p[2]], i * 3); }      // the gnomon: a triangle rising toward the pole
+  }
+  return [a, s];
+}
+function scales() {
+  // the Slide Rule laid flat: two matching scales of two decades, their marks crowding as the figures rise, the upper one slid along by the length of 2
+  const a = new Float32Array(COUNT * 3), s = new Float32Array(COUNT), at = [];
+  for (let d = 0; d < 2; d++) for (let m = 1; m < 10; m++) at.push([d + Math.log10(m), m === 1 ? 0.2 : 0.12]); at.push([2, 0.2]);
+  for (let i = 0; i < COUNT; i++) {
+    const u = Math.random(), top = Math.random() < 0.5, shift = top ? Math.log10(2) : 0, X = p => -0.95 + (p + shift) * 0.83; let x, y;
+    if (u < 0.3) { x = X(Math.random() * 2); y = top ? (Math.random() < 0.5 ? 0 : 0.34) : (Math.random() < 0.5 ? 0 : -0.34); }
+    else { const [p, h] = at[Math.floor(Math.random() * at.length)]; x = X(p); y = (top ? 1 : -1) * Math.random() * h; }
+    if (x > 0.97) { i--; continue; }
+    s[i] = 0.85; a.set([x, 0, -y], i * 3);
   }
   return [a, s];
 }
@@ -456,7 +469,7 @@ const INK_GLSL = `
   uniform vec3 uInk[${NSEC}]; uniform float uEdge[${NSEC}];
   vec3 inkHere() { vec3 k = uInk[0]; for (int i = 1; i < ${NSEC}; i++) if (gl_FragCoord.y < uEdge[i]) k = uInk[i]; return k; }`;   // grains take the ink of the panel behind them
 
-const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), fan(), sixfold(), quay(), cloth(), turned(), aloft(), braid(), locks(), facet(), engine(), snake(), knot(), rings()];
+const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), fan(), sixfold(), quay(), cloth(), turned(), aloft(), braid(), locks(), facet(), engine(), snake(), scales(), knot(), rings()];
 // Every figure's grains live in one float texture: a block of rows per figure, one texel per grain (xyz position, w size).
 // The shader looks a grain up by its index, so a new figure costs no vertex attribute (the old one-attribute-per-figure plate stopped linking at fifteen).
 const TW = 256, ROWS = Math.ceil(COUNT / TW), texels = new Float32Array(TW * ROWS * figs.length * 4);
@@ -503,7 +516,7 @@ hall.add(grains, edge);
 // ---------- layout: read colours and section edges from the page ----------
 const secs = [...document.querySelectorAll('.sec')];
 const stops = [document.getElementById('top'), ...document.querySelectorAll('[data-stop]')];
-const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
+const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
 function cssRgb(el, prop) {
   const c = document.createElement('canvas').getContext('2d');
   c.fillStyle = getComputedStyle(el).getPropertyValue(prop); c.fillRect(0, 0, 1, 1);

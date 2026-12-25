@@ -22,6 +22,7 @@ Each picture opens the live page.
 | [![Quay Crane](assets/img/crane.webp)](https://mansurpro.github.io/toaspire/crane/)<br>**[Quay Crane](https://mansurpro.github.io/toaspire/crane/)** | [![Loom](assets/img/loom.webp)](https://mansurpro.github.io/toaspire/loom/)<br>**[Loom](https://mansurpro.github.io/toaspire/loom/)** | [![Lathe](assets/img/lathe.webp)](https://mansurpro.github.io/toaspire/lathe/)<br>**[Lathe](https://mansurpro.github.io/toaspire/lathe/)** |
 | [![Balloon](assets/img/balloon.webp)](https://mansurpro.github.io/toaspire/balloon/)<br>**[Balloon](https://mansurpro.github.io/toaspire/balloon/)** | [![Changes](assets/img/changes.webp)](https://mansurpro.github.io/toaspire/changes/)<br>**[Changes](https://mansurpro.github.io/toaspire/changes/)** | [![Staircase](assets/img/staircase.webp)](https://mansurpro.github.io/toaspire/staircase/)<br>**[Staircase](https://mansurpro.github.io/toaspire/staircase/)** |
 | [![Geodesic](assets/img/geodesic.webp)](https://mansurpro.github.io/toaspire/geodesic/)<br>**[Geodesic](https://mansurpro.github.io/toaspire/geodesic/)** | [![Trebuchet](assets/img/trebuchet.webp)](https://mansurpro.github.io/toaspire/trebuchet/)<br>**[Trebuchet](https://mansurpro.github.io/toaspire/trebuchet/)** | [![Wave](assets/img/wave.webp)](https://mansurpro.github.io/toaspire/wave/)<br>**[Wave](https://mansurpro.github.io/toaspire/wave/)** |
+| [![Slide Rule](assets/img/sliderule.webp)](https://mansurpro.github.io/toaspire/sliderule/)<br>**[Slide Rule](https://mansurpro.github.io/toaspire/sliderule/)** | | |
 
 ## Running it
 
@@ -60,7 +61,8 @@ Each picture opens the live page.
 | `geodesic/` | Geometry toy: a geodesic ball to turn, one icosahedron face cut finer and pushed out to the sphere, with its strut lengths |
 | `trebuchet/` | Five-butt game: a counterweight trebuchet with a simulated sling, aimed by its weight and the bend of its release pin |
 | `wave/` | Pendulum toy: fifteen tuned pendulums seen from the end and from above, over a chart of the whole minute to drag through |
-| `hall/` | The hub again as a first-person walk: a yard with thirty flat-coloured pavilions, one project framed in each |
+| `sliderule/` | Reckoning toy: a slide rule over three decades, with the lengths it adds ruled underneath |
+| `hall/` | The hub again as a first-person walk: a yard with thirty-one flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

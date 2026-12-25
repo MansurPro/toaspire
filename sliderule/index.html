@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide Rule: lengths added, numbers multiplied</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5cd1c'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23231127'/></svg>">
+<meta name="description" content="A slide rule to work with your hands: push the slide, set the hairline, and read off a product, with the three lengths that make it drawn underneath.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Slide Rule</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="rule" role="img" aria-describedby="said" aria-label="A slide rule."></canvas>
+<div id="pins" aria-hidden="true"><div class="scale" id="onSlide"></div><div class="scale" id="onStock"></div><span class="pin" id="pinA"></span><span class="pin" id="pinB"></span><span class="pin" id="pinAB"></span><span class="pin" id="pinSlide">slide</span><span class="pin" id="pinStock">stock</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The rule">
+  <div class="controls">
+    <label class="field" for="slide">Slide: 1 over <output id="slidev" aria-hidden="true"></output>
+      <input type="range" id="slide" min="0" max="2" step="0.001" value="0.362"></label>
+    <label class="field" for="hair">Hairline at <output id="hairv" aria-hidden="true"></output>
+      <input type="range" id="hair" min="0" max="3" step="0.001" value="0.531"></label>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
