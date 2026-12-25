@@ -4,7 +4,22 @@ Original browser 3D projects. Static files, no build step.
 
 **Live: https://mansurpro.github.io/toaspire/** (the hub), or [walk the hall](https://mansurpro.github.io/toaspire/hall/). It is served by GitHub Pages straight from `main`, so a push is a deploy.
 
-To run it locally:
+![The hub: a yellow wall reading "Please touch." beside a plate of sand](assets/img/share.jpg)
+
+## The exhibits
+
+Each picture opens the live page.
+
+| | | |
+|---|---|---|
+| [![Neon District](assets/img/neon-district-speed.webp)](https://mansurpro.github.io/toaspire/neon-district/)<br>**[Neon District](https://mansurpro.github.io/toaspire/neon-district/)** | [![Thermal](assets/img/thermal-ring.webp)](https://mansurpro.github.io/toaspire/thermal/)<br>**[Thermal](https://mansurpro.github.io/toaspire/thermal/)** | [![Tracer 65](assets/img/tracer-cover.webp)](https://mansurpro.github.io/toaspire/tracer-65/)<br>**[Tracer 65](https://mansurpro.github.io/toaspire/tracer-65/)** |
+| [![Murmuration](assets/img/murmuration.webp)](https://mansurpro.github.io/toaspire/murmuration/)<br>**[Murmuration](https://mansurpro.github.io/toaspire/murmuration/)** | [![Sixteen Storeys](assets/img/sixteen-storeys.webp)](https://mansurpro.github.io/toaspire/skyline/)<br>**[Sixteen Storeys](https://mansurpro.github.io/toaspire/skyline/)** | [![Orrery](assets/img/orrery.webp)](https://mansurpro.github.io/toaspire/orrery/)<br>**[Orrery](https://mansurpro.github.io/toaspire/orrery/)** |
+| [![Sundial](assets/img/sundial.webp)](https://mansurpro.github.io/toaspire/sundial/)<br>**[Sundial](https://mansurpro.github.io/toaspire/sundial/)** | [![Marbling](assets/img/marbling.webp)](https://mansurpro.github.io/toaspire/marbling/)<br>**[Marbling](https://mansurpro.github.io/toaspire/marbling/)** | [![Tilt](assets/img/tilt.webp)](https://mansurpro.github.io/toaspire/tilt/)<br>**[Tilt](https://mansurpro.github.io/toaspire/tilt/)** |
+| [![Pinball](assets/img/pinball.webp)](https://mansurpro.github.io/toaspire/pinball/)<br>**[Pinball](https://mansurpro.github.io/toaspire/pinball/)** | [![Drape](assets/img/drape.webp)](https://mansurpro.github.io/toaspire/drape/)<br>**[Drape](https://mansurpro.github.io/toaspire/drape/)** | [![Strider](assets/img/strider.webp)](https://mansurpro.github.io/toaspire/strider/)<br>**[Strider](https://mansurpro.github.io/toaspire/strider/)** |
+| [![Ripple Tank](assets/img/ripple.webp)](https://mansurpro.github.io/toaspire/ripple/)<br>**[Ripple Tank](https://mansurpro.github.io/toaspire/ripple/)** | [![Harmonograph](assets/img/harmonograph.webp)](https://mansurpro.github.io/toaspire/harmonograph/)<br>**[Harmonograph](https://mansurpro.github.io/toaspire/harmonograph/)** | [![Zoetrope](assets/img/zoetrope.webp)](https://mansurpro.github.io/toaspire/zoetrope/)<br>**[Zoetrope](https://mansurpro.github.io/toaspire/zoetrope/)** |
+| [![Ferry](assets/img/ferry.webp)](https://mansurpro.github.io/toaspire/ferry/)<br>**[Ferry](https://mansurpro.github.io/toaspire/ferry/)** | [![Stool](assets/img/stool.webp)](https://mansurpro.github.io/toaspire/stool/)<br>**[Stool](https://mansurpro.github.io/toaspire/stool/)** | [![Hump Yard](assets/img/hump.webp)](https://mansurpro.github.io/toaspire/hump/)<br>**[Hump Yard](https://mansurpro.github.io/toaspire/hump/)** |
+
+## Running it
 
     python3 -m http.server 8765      # then open http://127.0.0.1:8765/
 

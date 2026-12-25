@@ -461,6 +461,7 @@ addEventListener('click', e => { if (!e.target.closest('.menu')) menu.open = fal
 
 // ---------- loop ----------
 const readout = document.getElementById('readout');
+const navLinks = document.querySelector('.nav > ul');
 const at = new URLSearchParams(location.search).get('at');      // ?at=0..1 or ?at=<section id> opens the page part-way down, for captures
 if (at) {
   document.documentElement.style.scrollBehavior = 'auto';
@@ -485,6 +486,7 @@ function frame(now) {
   hall.scale.setScalar(now3.s);
   uni.uSize.value = baseSize * Math.pow(now3.s, 0.8);
   if (!small.matches) readout.style.left = now3.cx + 'px';                     // the readout rides above the plate, clear of the placard
+  { const links = navLinks.getBoundingClientRect(); readout.style.top = !small.matches && now3.cx + readout.offsetWidth / 2 > links.left - 12 ? links.bottom + 12 + 'px' : ''; }      // and steps down under the links when the plate stands beneath them
   hall.rotation.y = t * 0.42 + (reduce ? 0 : Math.sin(uni.uTime.value * 0.15) * 0.06);
   secs.forEach((s, n) => ink.uEdge.value[n] = (innerHeight - s.getBoundingClientRect().top) * dpr);
   const ry = readout.getBoundingClientRect().top + 16, under = secs.findLast(s => s.getBoundingClientRect().top <= ry) || secs[0];
