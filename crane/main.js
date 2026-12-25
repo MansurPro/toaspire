@@ -132,7 +132,7 @@ function frame(now) {
     if (floor > sy + .3) { Object.assign(c, before, { v: 0, w: -.3 * before.w }); nag(sea ? 'That is the ship\'s side. Lift it clear.' : 'Lift it clear.'); continue; }      // met side-on: it stops and knocks back, it does not climb
     c.l = Math.max(ROPE[0], c.l - (floor - sy) / Math.cos(c.a)); c.w = 0;   // resting on what is under it: the rope goes no slacker and the swing is over
     if (down) continue; down = true;                                     // judged once, at the moment it touches down
-    const calm = Math.abs(before.l * before.w) < .5 && Math.abs(before.a) < .04;
+    const calm = Math.abs(before.l * before.w) < .8 && Math.abs(before.a) < .06;
     if (!carrying) {
       if (!sea && floor === BOX[1] && Math.abs(x - PAD) < .6) { carrying = true; down = false; said('Locked on. Carry it over the ship and set it down in a bay once it hangs still under the trolley.'); }
       else if (!sea && floor === BOX[1]) nag('Not square on the box.');
