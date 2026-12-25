@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lathe: turn a square stick down to a pattern</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="A wood lathe: a square stick turns between two centres, and a gouge held against it takes it down to round. Cut to the dashed pattern, and no further.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Lathe</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="bed" tabindex="0" role="application" aria-label="A wood lathe seen from the front."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinHead">headstock</span><span class="pin" id="pinTail">tailstock</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The lathe">
+  <div class="controls">
+    <fieldset class="count"><legend>Pattern</legend>
+      <label><input type="radio" name="pattern" value="none"><span>None</span></label>
+      <label><input type="radio" name="pattern" value="taper"><span>Taper</span></label>
+      <label><input type="radio" name="pattern" value="vase" checked><span>Vase</span></label>
+      <label><input type="radio" name="pattern" value="beads"><span>Beads</span></label>
+    </fieldset>
+    <fieldset class="count"><legend>Tool</legend>
+      <label><input type="radio" name="tool" value="gouge" checked><span>Gouge</span></label>
+      <label><input type="radio" name="tool" value="parting"><span>Parting tool</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="fresh">New blank</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This lathe needs WebGL</h1>
+  <p>Your browser did not offer it, so the wood cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
