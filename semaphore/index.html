@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semaphore: a message in flags, read a letter at a time</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23231127'/></svg>">
+<meta name="description" content="A signaller sends a four-word message in flag semaphore, a letter at a time. Answer each letter back, with the whole alphabet of flag positions to hand, against the clock.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Semaphore</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="field" role="img" aria-describedby="said" aria-label="Two signallers with a flag in each hand."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinThem">they send</span><span class="pin" id="pinYou">you answer</span><span id="msg"></span></div>
+<p id="call" class="sr" aria-live="polite"></p>
+<ul id="abc" class="sr" aria-label="The semaphore alphabet in words"></ul>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The exchange">
+  <div class="controls">
+    <button type="submit" class="btn" id="go">Start</button>
+    <button type="button" class="btn ghost small" id="key" aria-pressed="true">Key</button>
+    <p id="said" role="status"></p>
+    <div id="letters" role="group" aria-label="Answer with a letter"></div>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
