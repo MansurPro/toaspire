@@ -62,7 +62,7 @@ function draw() {
   const half = spot(hole, depth) * WIDE * k / 2;                               // half of one point's spot, as much too wide as the hole is
   for (const [y, dash] of [[by - ch, []], [by + ch, [5, 6]]]) {            // a pencil from the top of the card and one, dashed, from its foot: each through both lips of the hole, and on to the two edges of its spot on the back
     const land = by + (by - y) * (back - bx) / (bx - cx); ctx.setLineDash(dash);
-    [[by - gap, land + half], [by + gap, land - half]].forEach(([e, end]) => { line(cx, y, mid - 9, y + (e - y) * (mid - 9 - cx) / (bx - cx)); line(mid + 9, y + (e - y) * (mid + 9 - cx) / (bx - cx), bx, e); line(bx, e, back, end); });
+    [[by - gap, land - half], [by + gap, land + half]].forEach(([e, end]) => { line(cx, y, mid - 9, y + (e - y) * (mid - 9 - cx) / (bx - cx)); line(mid + 9, y + (e - y) * (mid + 9 - cx) / (bx - cx), bx, e); line(bx, e, back, end); });
     ctx.setLineDash([]); line(back + 7, land - half, back + 7, land + half); line(back + 3, land - half, back + 11, land - half); line(back + 3, land + half, back + 11, land + half);      // the spot, bracketed just behind the back
   }
   const pin = (id, x, y) => { $(id).style.left = `${x}px`; $(id).style.top = `${y}px`; };
