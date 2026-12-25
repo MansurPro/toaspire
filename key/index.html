@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Key: your own hand on a telegraph tape</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/></svg>">
+<meta name="description" content="A telegraph key and the inker's paper tape. Hold the key short for a dot and long for a dash, send the word, and see your own hand read back and measured.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Key</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A telegraph key and a paper tape running from the inker."></canvas>
+<div id="tapepins" aria-hidden="true"><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span><span class="tp" hidden></span></div>
+<div id="words"><span id="copy"></span><span id="code" aria-hidden="true"></span><dl><dt>read back</dt><dd id="heard" aria-live="off">—</dd></dl></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The telegraph">
+  <div class="controls">
+    <button type="button" class="btn" id="tap" aria-label="The key: hold it short for a dot, long for a dash">Key</button>
+    <fieldset class="count"><legend>Pace</legend>
+      <label><input type="radio" name="pace" value="8" checked aria-label="8 words a minute"><span>8</span></label>
+      <label><input type="radio" name="pace" value="12" aria-label="12 words a minute"><span>12</span></label>
+      <label><input type="radio" name="pace" value="18" aria-label="18 words a minute"><span>18</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="hint" aria-pressed="true">Code</button>
+    <button type="button" class="btn ghost" id="sound" aria-pressed="true">Sound</button>
+    <button type="button" class="btn ghost" id="next">Skip this word</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
