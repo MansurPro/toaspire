@@ -5,8 +5,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 760px)');
 const COUNT = small.matches ? 26000 : 72000;
 const canvas = document.getElementById('plate');
-const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Trefoil knot', 'Rings'];
-const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 247, 392];
+const FIGURES = ['1 × 4 nodal figure', '3 × 5 nodal figure', 'City blocks', 'Island', 'Sixty-eight keys', 'Flock', 'Sixteen towers', 'Orrery', 'Sundial', 'Marbled sheet', 'Maze', 'Pinball table', 'Hanging sheet', 'Walking leg', 'Ripples', 'Pendulum figure', 'Turntable', 'River crossing', 'String and its harmonics', 'Stool', 'Hump and wagons', 'Points and sidings', 'Trefoil knot', 'Rings'];
+const NOTES = [196, 330, 147, 220, 175, 262, 294, 110, 277, 349, 165, 440, 131, 233, 208, 311, 185, 156, 98, 139, 123, 104, 247, 392];
 
 // ---------- figures (plate spans -1..1 on x and z, y is up) ----------
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -202,6 +202,13 @@ function sundial() {
   }
   return [a, s];
 }
+function fan() {
+  // the Signal Box's diagram laid flat: one line in, three sets of points, four sidings with their buffer stops
+  const a = new Float32Array(COUNT * 3), s = new Float32Array(COUNT), run = [[-0.9, 0, -0.45, 0]];
+  for (const u of [1, -1]) { run.push([-0.45, 0, -0.1, u * 0.3]); for (const v of [1, -1]) { const z = u * 0.3 + v * 0.15; run.push([-0.1, u * 0.3, 0.22, z], [0.22, z, 0.9, z], [0.9, z - 0.05, 0.9, z + 0.05]); } }
+  for (let i = 0; i < COUNT; i++) { const [x0, z0, x1, z1] = run[Math.floor(Math.random() * run.length)], t = Math.random(); s[i] = 1.1; a.set([x0 + (x1 - x0) * t + (Math.random() - 0.5) * 0.012, 0, z0 + (z1 - z0) * t + (Math.random() - 0.5) * 0.012], i * 3); }
+  return [a, s];
+}
 function modes() {
   // the Monochord laid flat: the string drawn aside at a fifth of its length, and its first five modes beneath it
   const a = new Float32Array(COUNT * 3), s = new Float32Array(COUNT);
@@ -341,7 +348,7 @@ const INK_GLSL = `
   uniform vec3 uInk[${NSEC}]; uniform float uEdge[${NSEC}];
   vec3 inkHere() { vec3 k = uInk[0]; for (int i = 1; i < ${NSEC}; i++) if (gl_FragCoord.y < uEdge[i]) k = uInk[i]; return k; }`;   // grains take the ink of the panel behind them
 
-const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), knot(), rings()];
+const figs = [chladni(1, 4), chladni(3, 5), city(), island(), keys(), flockShape(), towers(), orrery(), sundial(), marbled(), maze(), table(), sheet(), strider(), ripples(), pendulums(), turntable(), river(), modes(), stool(), yard(), fan(), knot(), rings()];
 // Every figure's grains live in one float texture: a block of rows per figure, one texel per grain (xyz position, w size).
 // The shader looks a grain up by its index, so a new figure costs no vertex attribute (the old one-attribute-per-figure plate stopped linking at fifteen).
 const TW = 256, ROWS = Math.ceil(COUNT / TW), texels = new Float32Array(TW * ROWS * figs.length * 4);
@@ -388,7 +395,7 @@ hall.add(grains, edge);
 // ---------- layout: read colours and section edges from the page ----------
 const secs = [...document.querySelectorAll('.sec')];
 const stops = [document.getElementById('top'), ...document.querySelectorAll('[data-stop]')];
-const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
+const FIG_TOP = [0, 0, 0.95, 0.5, 0.08, 0.95, 0.72, 0.85, 0.32, 0.02, 0.1, 0.1, 1, 1, 0.02, 0.02, 0.8, 0.05, 0.02, 1.05, 0.02, 0.02, 1.05, 0];      // how tall each figure stands above the plate, so the fit leaves room for it
 function cssRgb(el, prop) {
   const c = document.createElement('canvas').getContext('2d');
   c.fillStyle = getComputedStyle(el).getPropertyValue(prop); c.fillRect(0, 0, 1, 1);

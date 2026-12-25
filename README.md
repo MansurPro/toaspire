@@ -18,7 +18,7 @@ Each picture opens the live page.
 | [![Pinball](assets/img/pinball.webp)](https://mansurpro.github.io/toaspire/pinball/)<br>**[Pinball](https://mansurpro.github.io/toaspire/pinball/)** | [![Drape](assets/img/drape.webp)](https://mansurpro.github.io/toaspire/drape/)<br>**[Drape](https://mansurpro.github.io/toaspire/drape/)** | [![Strider](assets/img/strider.webp)](https://mansurpro.github.io/toaspire/strider/)<br>**[Strider](https://mansurpro.github.io/toaspire/strider/)** |
 | [![Ripple Tank](assets/img/ripple.webp)](https://mansurpro.github.io/toaspire/ripple/)<br>**[Ripple Tank](https://mansurpro.github.io/toaspire/ripple/)** | [![Harmonograph](assets/img/harmonograph.webp)](https://mansurpro.github.io/toaspire/harmonograph/)<br>**[Harmonograph](https://mansurpro.github.io/toaspire/harmonograph/)** | [![Zoetrope](assets/img/zoetrope.webp)](https://mansurpro.github.io/toaspire/zoetrope/)<br>**[Zoetrope](https://mansurpro.github.io/toaspire/zoetrope/)** |
 | [![Ferry](assets/img/ferry.webp)](https://mansurpro.github.io/toaspire/ferry/)<br>**[Ferry](https://mansurpro.github.io/toaspire/ferry/)** | [![Stool](assets/img/stool.webp)](https://mansurpro.github.io/toaspire/stool/)<br>**[Stool](https://mansurpro.github.io/toaspire/stool/)** | [![Hump Yard](assets/img/hump.webp)](https://mansurpro.github.io/toaspire/hump/)<br>**[Hump Yard](https://mansurpro.github.io/toaspire/hump/)** |
-| [![Monochord](assets/img/monochord.webp)](https://mansurpro.github.io/toaspire/monochord/)<br>**[Monochord](https://mansurpro.github.io/toaspire/monochord/)** | | |
+| [![Monochord](assets/img/monochord.webp)](https://mansurpro.github.io/toaspire/monochord/)<br>**[Monochord](https://mansurpro.github.io/toaspire/monochord/)** | [![Signal Box](assets/img/signal.webp)](https://mansurpro.github.io/toaspire/signal/)<br>**[Signal Box](https://mansurpro.github.io/toaspire/signal/)** | |
 
 ## Running it
 
@@ -46,7 +46,8 @@ Each picture opens the live page.
 | `monochord/` | One string to pluck and hear, shown as its shape and as the eight harmonics that add up to it |
 | `stool/` | Drafting sheet: one stool in plan, front, side and a turning view, with a cut list that follows your changes |
 | `hump/` | Ten-wagon game: brake wagons rolling off a railway hump so each couples gently; an energy line shows how far each will run |
-| `hall/` | The hub again as a first-person walk: a yard with nineteen flat-coloured pavilions, one project framed in each |
+| `signal/` | Sorting game on a track diagram: stroke a road across the points so each lettered wagon reaches its siding |
+| `hall/` | The hub again as a first-person walk: a yard with twenty flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

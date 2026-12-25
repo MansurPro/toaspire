@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal Box: lay the road for every wagon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="A signalman's diagram you draw on: stroke a road across the points so each lettered wagon runs into its own siding, as they come faster and closer together.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Signal Box</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="box" role="img" aria-describedby="said" aria-label="A track diagram: one line comes in and divides at three sets of points into four sidings lettered A to D. Wagons carrying letters run in along it. Each wagon's letter is announced as it comes in; late in a shift they arrive faster than speech can follow."></canvas>
+<p id="call" class="sr" aria-live="assertive"></p>
+<div id="sidings" role="group" aria-label="Set the road to a siding">
+  <button type="button" class="siding" aria-pressed="false" aria-label="Siding A">A</button>
+  <button type="button" class="siding" aria-pressed="false" aria-label="Siding B">B</button>
+  <button type="button" class="siding" aria-pressed="false" aria-label="Siding C">C</button>
+  <button type="button" class="siding" aria-pressed="false" aria-label="Siding D">D</button>
+</div>
+<div id="tags" aria-hidden="true"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<div class="panel rail" id="rail">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Start the shift</button>
+    <p id="said" role="status"></p>
+  </div>
+</div>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This diagram needs WebGL</h1>
+  <p>Your browser did not offer it, so the lines cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
