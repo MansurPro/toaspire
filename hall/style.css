@@ -24,6 +24,7 @@ body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body)
 :focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
 p { margin: 0; text-wrap: pretty; }
+body { -webkit-user-select: none; user-select: none; } p, table, dd { -webkit-user-select: text; user-select: text; }      /* a drag that starts on the wall marks no words; what is worth copying still can be */
 
 #hall { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
 #hall:focus-visible { outline-offset: -8px; border-radius: 0; box-shadow: inset 0 0 0 11px var(--g); }      /* the ring falls inside the canvas, on a band of ground so it holds over any pavilion */
@@ -38,6 +39,10 @@ h1 { font: 800 clamp(2.25rem, 5vw, 3.75rem)/0.95 var(--display); letter-spacing:
 
 .plan { left: var(--pad); bottom: var(--pad); }
 .plan ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; max-width: 27rem; font-size: 0.9375rem; }      /* narrow enough to leave the lettering on the ground in view */
+/* The list has outgrown the wall, so it folds away and opens over the yard, scrolling inside itself. */
+.plan summary { font-weight: 700; cursor: pointer; padding: 0.2rem 0; }
+.plan details[open] summary { margin-bottom: 0.4rem; }
+.plan details[open] ol { max-height: max(8rem, calc(100vh - 30rem)); max-height: max(8rem, calc(100dvh - 30rem)); overflow-y: auto; overscroll-behavior: contain; }
 .plan a, .plan button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-bottom: var(--rule) solid transparent; border-radius: 0; text-decoration: none; padding: 0.2rem 0; display: inline-flex; align-items: center; cursor: pointer; }
 .plan a:hover, .plan button:hover, .plan [aria-current] { border-color: currentColor; }
 .status { font-size: 0.9375rem; min-height: 1.5em; margin-top: 0.5rem; }

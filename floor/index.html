@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor: a chequered floor in perspective, by ruler alone</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><path d='M3 27h26L20 11h-8zM16 11v16M9.5 19h13M7 23h18' fill='none' stroke='%23231127' stroke-width='2' stroke-linejoin='round'/><circle cx='16' cy='7' r='3' fill='%23fbf4da' stroke='%23231127' stroke-width='1.5'/></svg>">
+<meta name="description" content="A tiled floor drawn in true perspective with a ruler alone: every side to one point level with the eye, and one slanting line that cuts off each row. Move the eye, step back, and watch the floor follow.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Floor</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="A chequered floor drawn in perspective."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinEye">level with the eye</span><span class="pin" id="pinBack">as far aside as you stand back</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The drawing">
+  <div class="controls">
+    <label class="field" for="back">Stand back <output id="bv" aria-hidden="true"></output>
+      <input type="range" id="back" min="1.5" max="12" step="0.1" value="5"></label>
+    <label class="field" for="eye">Eye level <output id="ev" aria-hidden="true"></output>
+      <input type="range" id="eye" min="1" max="5.5" step="0.1" value="4.2"></label>
+    <label class="field" for="rows">Rows <output id="rv" aria-hidden="true"></output>
+      <input type="range" id="rows" min="3" max="14" step="1" value="8"></label>
+    <label class="check"><input type="checkbox" name="ruled" checked><span>Ruler lines</span></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
