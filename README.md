@@ -33,7 +33,7 @@ Each picture opens the live page.
 | [![Moiré](assets/img/moire.webp)](https://mansurpro.github.io/toaspire/moire/)<br>**[Moiré](https://mansurpro.github.io/toaspire/moire/)** | [![Cup](assets/img/cup.webp)](https://mansurpro.github.io/toaspire/cup/)<br>**[Cup](https://mansurpro.github.io/toaspire/cup/)** | [![Sunflower](assets/img/sunflower.webp)](https://mansurpro.github.io/toaspire/sunflower/)<br>**[Sunflower](https://mansurpro.github.io/toaspire/sunflower/)** |
 | [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | [![Roads](assets/img/roads.webp)](https://mansurpro.github.io/toaspire/roads/)<br>**[Roads](https://mansurpro.github.io/toaspire/roads/)** | [![Nim](assets/img/nim.webp)](https://mansurpro.github.io/toaspire/nim/)<br>**[Nim](https://mansurpro.github.io/toaspire/nim/)** |
 | [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | [![Tower](assets/img/tower.webp)](https://mansurpro.github.io/toaspire/tower/)<br>**[Tower](https://mansurpro.github.io/toaspire/tower/)** | [![Curve](assets/img/curve.webp)](https://mansurpro.github.io/toaspire/curve/)<br>**[Curve](https://mansurpro.github.io/toaspire/curve/)** |
-| [![Life](assets/img/life.webp)](https://mansurpro.github.io/toaspire/life/)<br>**[Life](https://mansurpro.github.io/toaspire/life/)** | | |
+| [![Life](assets/img/life.webp)](https://mansurpro.github.io/toaspire/life/)<br>**[Life](https://mansurpro.github.io/toaspire/life/)** | [![Wells](assets/img/wells.webp)](https://mansurpro.github.io/toaspire/wells/)<br>**[Wells](https://mansurpro.github.io/toaspire/wells/)** | |
 
 ## Running it
 
@@ -106,7 +106,8 @@ Each picture opens the live page.
 | `tower/` | Peg puzzle: carry a stack of discs across three pegs, by hand or by the two-beat rule that needs no planning |
 | `curve/` | Drawing toy: the smooth curve between four points, built from straight lines cut at one fraction |
 | `life/` | Board toy: one rule about neighbours, and a page that says whether your pattern sits, blinks or walks |
-| `hall/` | The hub again as a first-person walk: a yard with sixty-four flat-coloured pavilions, one project framed in each |
+| `wells/` | Map toy: wells on a common, the parishes that going to the nearest makes, and a drift that evens them |
+| `hall/` | The hub again as a first-person walk: a yard with sixty-five flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

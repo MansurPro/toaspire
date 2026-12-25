@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wells: everyone goes to the nearest, and the map draws itself</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><path d='M16 4v12L4 24M16 16l12 8' fill='none' stroke='%23231127' stroke-width='2.5'/><circle cx='8' cy='11' r='3' fill='%23fbf4da'/><circle cx='24' cy='11' r='3' fill='%23fbf4da'/><circle cx='16' cy='25' r='3' fill='%23fbf4da'/></svg>">
+<meta name="description" content="Wells on a common, and everyone draws water at the nearest. Drag a well and the parish boundaries swing; let the wells drift to the middles of their parishes and see what that does to the shares.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Wells</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="application" tabindex="0" aria-describedby="said" aria-label="A common with wells on it, cut into parishes."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The common">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Let them drift</button>
+    <label class="field" for="n">Wells <output id="nv" aria-hidden="true"></output>
+      <input type="range" id="n" min="2" max="12" step="1" value="6"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
