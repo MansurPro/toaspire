@@ -26,7 +26,7 @@ Each picture opens the live page.
 | [![Gears](assets/img/gears.webp)](https://mansurpro.github.io/toaspire/gears/)<br>**[Gears](https://mansurpro.github.io/toaspire/gears/)** | [![Landfall](assets/img/landfall.webp)](https://mansurpro.github.io/toaspire/landfall/)<br>**[Landfall](https://mansurpro.github.io/toaspire/landfall/)** | [![Abacus](assets/img/abacus.webp)](https://mansurpro.github.io/toaspire/abacus/)<br>**[Abacus](https://mansurpro.github.io/toaspire/abacus/)** |
 | [![Semaphore](assets/img/semaphore.webp)](https://mansurpro.github.io/toaspire/semaphore/)<br>**[Semaphore](https://mansurpro.github.io/toaspire/semaphore/)** | [![Tide](assets/img/tide.webp)](https://mansurpro.github.io/toaspire/tide/)<br>**[Tide](https://mansurpro.github.io/toaspire/tide/)** | [![Pantograph](assets/img/pantograph.webp)](https://mansurpro.github.io/toaspire/pantograph/)<br>**[Pantograph](https://mansurpro.github.io/toaspire/pantograph/)** |
 | [![Galton](assets/img/galton.webp)](https://mansurpro.github.io/toaspire/galton/)<br>**[Galton](https://mansurpro.github.io/toaspire/galton/)** | [![Tackle](assets/img/tackle.webp)](https://mansurpro.github.io/toaspire/tackle/)<br>**[Tackle](https://mansurpro.github.io/toaspire/tackle/)** | [![Sextant](assets/img/sextant.webp)](https://mansurpro.github.io/toaspire/sextant/)<br>**[Sextant](https://mansurpro.github.io/toaspire/sextant/)** |
-| [![Letterpress](assets/img/letterpress.webp)](https://mansurpro.github.io/toaspire/letterpress/)<br>**[Letterpress](https://mansurpro.github.io/toaspire/letterpress/)** | [![Pinhole](assets/img/pinhole.webp)](https://mansurpro.github.io/toaspire/pinhole/)<br>**[Pinhole](https://mansurpro.github.io/toaspire/pinhole/)** | |
+| [![Letterpress](assets/img/letterpress.webp)](https://mansurpro.github.io/toaspire/letterpress/)<br>**[Letterpress](https://mansurpro.github.io/toaspire/letterpress/)** | [![Pinhole](assets/img/pinhole.webp)](https://mansurpro.github.io/toaspire/pinhole/)<br>**[Pinhole](https://mansurpro.github.io/toaspire/pinhole/)** | [![Knot](assets/img/knot.webp)](https://mansurpro.github.io/toaspire/knot/)<br>**[Knot](https://mansurpro.github.io/toaspire/knot/)** |
 
 ## Running it
 
@@ -79,7 +79,8 @@ Each picture opens the live page.
 | `sextant/` | Navigation game: a star sight at dusk, Polaris brought down to a fading horizon to find the latitude |
 | `letterpress/` | Proof-reading game: a line of metal type with its b, d, p and q muddled, corrected by its proof |
 | `pinhole/` | Optics toy: a pinhole camera whose picture, seen through a loupe, softens when the hole is too wide and again when it is too narrow |
-| `hall/` | The hub again as a first-person walk: a yard with forty-four flat-coloured pavilions, one project framed in each |
+| `knot/` | Knot toy: torus knots and links wound from two numbers, drawn as a hidden-line rope to turn in the hand |
+| `hall/` | The hub again as a first-person walk: a yard with forty-five flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

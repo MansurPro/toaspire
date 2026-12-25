@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knot: a rope wound on a doughnut</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231b3ab7' stroke-width='4'/></svg>">
+<meta name="description" content="Wind a rope round a doughnut and through its hole and join the ends: two and three make the trefoil, a one makes no knot at all, and numbers that share a factor fall into linked rings.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Knot</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="rope" tabindex="0" role="application" aria-describedby="said" aria-label="A rope wound on a doughnut and joined into a knot."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The winding">
+  <div class="controls">
+    <fieldset class="count"><legend>Round</legend>
+      <label><input type="radio" name="round" value="1" aria-label="1: once round the axis"><span>1</span></label>
+      <label><input type="radio" name="round" value="2" aria-label="2: twice round the axis"><span>2</span></label>
+      <label><input type="radio" name="round" value="3" aria-label="3: three times round the axis"><span>3</span></label>
+      <label><input type="radio" name="round" value="4" aria-label="4: four times round the axis"><span>4</span></label>
+      <label><input type="radio" name="round" value="5" aria-label="5: five times round the axis"><span>5</span></label>
+    </fieldset>
+    <fieldset class="count"><legend>Through</legend>
+      <label><input type="radio" name="through" value="1" aria-label="1: once through the hole"><span>1</span></label>
+      <label><input type="radio" name="through" value="2" aria-label="2: twice through the hole"><span>2</span></label>
+      <label><input type="radio" name="through" value="3" aria-label="3: three times through the hole"><span>3</span></label>
+      <label><input type="radio" name="through" value="4" aria-label="4: four times through the hole"><span>4</span></label>
+      <label><input type="radio" name="through" value="5" aria-label="5: five times through the hole"><span>5</span></label>
+      <label><input type="radio" name="through" value="6" aria-label="6: six times through the hole"><span>6</span></label>
+      <label><input type="radio" name="through" value="7" aria-label="7: seven times through the hole"><span>7</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="form" aria-pressed="false">Doughnut</button>
+    <button type="button" class="btn ghost" id="spin" aria-pressed="true">Turning</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This rope needs WebGL</h1>
+  <p>Your browser did not offer it, so it cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
