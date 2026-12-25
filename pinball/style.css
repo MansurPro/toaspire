@@ -1,0 +1,68 @@
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2"); }
+
+/* The hall's cobalt wall ruled in cream, and one yellow ball (main.js reads all three). */
+:root {
+  --g: oklch(0.42 0.2 266);
+  --i: oklch(0.965 0.035 95);
+  --ball: oklch(0.87 0.175 92);
+  --band: oklch(0.21 0.06 318);
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Atkinson Hyperlegible", sans-serif;
+  --pad: clamp(1rem, 2.4vw, 2rem);
+  --rule: 2px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--i); color: var(--g); }
+:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
+p { margin: 0; }
+
+#table { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; -webkit-user-select: none; user-select: none; }
+#table:focus-visible { outline-offset: -8px; border-radius: 0; }
+
+.panel { position: fixed; z-index: 2; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; pointer-events: none; }      /* a press on a placard still reaches the table underneath */
+.panel a, .panel button { pointer-events: auto; }
+/* The backglass: the table's name, and the score as the biggest thing on the wall. */
+.glass { top: var(--pad); left: var(--pad); width: min(23rem, calc(100% - var(--pad) * 2)); padding: clamp(0.9rem, 1.6vw, 1.4rem); }
+h1 { font: 800 1.375rem/1.1 var(--display); letter-spacing: -0.015em; margin: 0; }
+#score { display: block; font: 800 clamp(3.25rem, 7vw, 6rem)/0.95 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0.3rem 0 0.4rem; white-space: nowrap; }
+#score.long { font-size: clamp(2.25rem, 5vw, 3.75rem); }                  /* six figures step down a size and stay on one line */
+#line { font-weight: 700; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.glass p + p { margin-top: 0.5rem; font-size: 0.9375rem; }
+
+.rail { left: var(--pad); bottom: var(--pad); width: min(23rem, calc(100% - var(--pad) * 2)); padding: 0.8rem 0.9rem; }
+#status { font-size: 0.9375rem; line-height: 1.4; min-height: 2.8em; margin-top: 0.6rem; }
+.btn { font: 800 1.125rem/1 var(--display); letter-spacing: -0.01em; background: var(--i); color: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.8rem 1.1rem; cursor: pointer; transition: background-color 0.25s var(--out), color 0.25s var(--out), transform 0.12s var(--out); }
+.btn:active { transform: translateY(2px); }
+.btn.ghost { background: var(--g); color: var(--i); }
+@media (hover: hover) { .btn:hover { background: var(--g); color: var(--i); } .btn.ghost:hover { background: var(--i); color: var(--g); } }      /* a tap must not leave a button looking switched on */
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+/* A short, wide window: a smaller score and a tighter rail. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .glass { padding: 0.6rem 0.8rem; width: min(17rem, 40%); }
+  #score { font-size: 3.25rem; margin: 0.1rem 0 0.2rem; }
+  .glass p + p { margin-top: 0.2rem; }
+  .rail { width: min(17rem, 40%); padding: 0.5rem 0.6rem; }
+  .btn { padding: 0.6rem 0.9rem; }
+  #status { min-height: 0; margin-top: 0.3rem; }
+}
+#nogl { inset: 50% auto auto 50%; translate: -50% -50%; width: min(27rem, calc(100% - var(--pad) * 2)); padding: 1.2rem; }
+#nogl p { margin-top: 0.6rem; }
+
+/* A tall window: the backglass becomes a strip across the top and the rail a strip across the bottom, with the table between. */
+@media (max-aspect-ratio: 1/1) {
+  .glass { width: auto; right: var(--pad); display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; padding: 0.55rem 0.9rem 0.6rem; }
+  #score { grid-row: 1; grid-column: 2; font-size: clamp(2.25rem, 12vw, 3.75rem); margin: 0; align-self: center; text-align: right; }
+  #score.long { font-size: clamp(1.375rem, 9vw, 2.25rem); }
+  .glass p + p { margin-top: 0; grid-column: 1 / -1; }
+  #line { grid-column: 1 / -1; }
+  .rail { width: auto; right: var(--pad); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding: 0.6rem; }
+  #status { margin-top: 0; min-height: 2.8em; flex-basis: 100%; }      /* its own row, two lines reserved, so a longer message never moves the table */
+  .btn { padding: 0.8rem 0.9rem; flex: none; }
+}

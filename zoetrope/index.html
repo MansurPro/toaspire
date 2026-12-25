@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoetrope: a turntable, twelve balls and a flashing lamp</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23231127'/></svg>">
+<meta name="description" content="A turntable zoetrope: twelve balls caught at twelve moments of a bounce, and a lamp whose flashes make them bounce on the spot or creep backwards.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Zoetrope</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wheel" role="img" aria-describedby="readout" aria-label="A turntable seen from above at an angle. Twelve balls stand on it in a ring, each at a different height of one bounce, and thirteen pegs stand round its rim."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The lamp and the table">
+  <p class="striplabel" id="striplabel"></p>
+  <svg class="strip" id="strip" viewBox="0 0 1000 52" aria-hidden="true"></svg>
+  <div class="controls">
+    <fieldset class="ratios"><legend>Lamp flashes a turn</legend>
+      <label><input type="radio" name="lamp" value="0" aria-label="None: steady light"><span>None</span></label>
+      <label><input type="radio" name="lamp" value="11"><span>11</span></label>
+      <label><input type="radio" name="lamp" value="12" checked><span>12</span></label>
+      <label><input type="radio" name="lamp" value="13"><span>13</span></label>
+    </fieldset>
+    <label class="field" for="speed">Turns a second <output id="speedv" aria-hidden="true"></output>
+      <input type="range" id="speed" min="0.25" max="1.25" step="0.05" value="1"></label>
+    <button type="button" class="btn" id="run">Stop</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This wheel needs WebGL</h1>
+  <p>Your browser did not offer it, so the table cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

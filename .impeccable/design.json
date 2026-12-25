@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T03:30:40Z",
+  "title": "Design System: toaspire",
+  "extensions": {
+    "colorMeta": {
+      "sunflower-yellow": {
+        "role": "primary",
+        "displayName": "Sunflower Yellow",
+        "canonical": "oklch(0.87 0.175 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 92)",
+          "oklch(0.28 0.06 92)",
+          "oklch(0.42 0.09 92)",
+          "oklch(0.56 0.12 92)",
+          "oklch(0.7 0.15 92)",
+          "oklch(0.87 0.175 92)",
+          "oklch(0.92 0.1 92)",
+          "oklch(0.96 0.05 92)"
+        ]
+      },
+      "cobalt-enamel": {
+        "role": "secondary",
+        "displayName": "Cobalt Enamel",
+        "canonical": "oklch(0.42 0.2 266)",
+        "tonalRamp": [
+          "oklch(0.15 0.07 266)",
+          "oklch(0.28 0.14 266)",
+          "oklch(0.42 0.2 266)",
+          "oklch(0.54 0.19 266)",
+          "oklch(0.66 0.15 266)",
+          "oklch(0.77 0.11 266)",
+          "oklch(0.87 0.06 266)",
+          "oklch(0.95 0.025 266)"
+        ]
+      },
+      "tomato-enamel": {
+        "role": "tertiary",
+        "displayName": "Tomato Enamel",
+        "canonical": "oklch(0.69 0.19 34)",
+        "tonalRamp": [
+          "oklch(0.15 0.05 34)",
+          "oklch(0.28 0.1 34)",
+          "oklch(0.42 0.15 34)",
+          "oklch(0.56 0.19 34)",
+          "oklch(0.69 0.19 34)",
+          "oklch(0.79 0.13 34)",
+          "oklch(0.88 0.07 34)",
+          "oklch(0.95 0.03 34)"
+        ]
+      },
+      "aubergine-ink": {
+        "role": "neutral",
+        "displayName": "Aubergine Ink",
+        "canonical": "oklch(0.21 0.06 318)",
+        "tonalRamp": [
+          "oklch(0.15 0.04 318)",
+          "oklch(0.21 0.06 318)",
+          "oklch(0.32 0.07 318)",
+          "oklch(0.45 0.07 318)",
+          "oklch(0.58 0.06 318)",
+          "oklch(0.71 0.05 318)",
+          "oklch(0.84 0.03 318)",
+          "oklch(0.95 0.012 318)"
+        ]
+      },
+      "placard-cream": {
+        "role": "neutral",
+        "displayName": "Placard Cream",
+        "canonical": "oklch(0.965 0.035 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 95)",
+          "oklch(0.28 0.02 95)",
+          "oklch(0.42 0.028 95)",
+          "oklch(0.56 0.035 95)",
+          "oklch(0.7 0.04 95)",
+          "oklch(0.82 0.04 95)",
+          "oklch(0.9 0.038 95)",
+          "oklch(0.965 0.035 95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single entrance headline, held to about 7ch and run on one line in a short desktop window. The score on Pinball's backglass is set in the same face and weight and over the same range, as the largest type on that wall."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per placard: the exhibit name or the wall's claim. Also the tall title placard (Sixteen Storeys, Marbling, the hall on foot), dropping to Title on phones. A score of six figures on Pinball's backglass steps down to this range."
+      },
+      "wall-title": {
+        "displayName": "Wall Title",
+        "purpose": "The name on a short title placard (Tilt, Drape, Orrery, Strider, Sundial, Harmonograph, Ripple Tank, Zoetrope, Ferry); drops to the Title size on phones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Item headings inside a ruled list, the heading of a placard that holds a diagram (the Sky Strip's \"From Earth\"), the name on Pinball's backglass, and Sundial's Hour Numerals (1.125rem on phones), the one place the display face is pinned to a drawing."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text, on a hall placard and on every rail; the wordmark is the same face at 1.5rem."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one-paragraph description under an exhibit name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text, capped at 62ch. Every page in the hall sets its body at this size, the instrument walls included. The answer sentence on the Orrery's \"From Earth\" placard is this size at 700."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions, the footer, the status line of a control rail, and on an instrument wall the link back, a short title placard's one line of instruction, the Orrery's source line, Strider's credit, the four lines under Sundial's controls, two of them at 700, and the caption above Zoetrope's Turn Strip."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Gesture labels, the readout (tabular numerals), navigation links on phones, slider labels, the legend of a swatch group, the Ratio Chips on Harmonograph and Zoetrope and their legends, the words pinned to a drawing (row names, the names of the Sun and planets, the end labels of the Sky Strip, the letters on Strider's Letter Chips, the North or South mark on Sundial, the four words on Ferry's river), the line of ball count, multiplier and best score on Pinball's backglass, and the list of places on the plan in the hall on foot."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for every interface transition (--out)."
+      },
+      {
+        "name": "state",
+        "value": "0.25s",
+        "purpose": "Button colour swap and navigation underline."
+      },
+      {
+        "name": "press",
+        "value": "0.12s",
+        "purpose": "Button moving down 2px on press."
+      },
+      {
+        "name": "sand-follow",
+        "value": "1 - exp(-3.2 * dt)",
+        "purpose": "Per-frame damping of the sand figure and plate position toward the scroll target."
+      },
+      {
+        "name": "sand-pulse-decay",
+        "value": "exp(-2.6 * dt)",
+        "purpose": "Decay of the shake after a press on the plate."
+      },
+      {
+        "name": "sand-pointer",
+        "value": "1 - exp(-9 * dt)",
+        "purpose": "How quickly the pushed-aside region follows the pointer."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "snap",
+        "purpose": "Figure snaps to scroll position; shake, lift, idle sway and smooth scrolling are off."
+      },
+      {
+        "name": "sand-stagger",
+        "value": "smoothstep((f - rnd * 0.45) / 0.55)",
+        "purpose": "Each grain leaves for the next figure at its own moment within a stop-to-stop transition."
+      },
+      {
+        "name": "tower-spring",
+        "value": "vel += (-kick * 90 - vel * 9) * dt",
+        "purpose": "A struck or resized tower in an instrument drawing: a sprung mass that overshoots and comes to rest. Off under reduced motion."
+      },
+      {
+        "name": "beat-inversion",
+        "value": "instant",
+        "purpose": "The sounding tower and its drum tiles swap ink and ground on the beat, without a fade."
+      },
+      {
+        "name": "plate-glide",
+        "value": "smoothstep(f) between fitted {scale, offset}",
+        "purpose": "The plate moves from one stop's fitted position and size to the next, eased over the stop-to-stop scroll."
+      },
+      {
+        "name": "drop-spread",
+        "value": "r += (want - r) * min(1, 9 * dt)",
+        "purpose": "A dropped ink in a tray drawing spreads to its size and settles without overshoot; it keeps feeding while the press is held. Under reduced motion it appears at full size."
+      },
+      {
+        "name": "board-tilt",
+        "value": "tilt += (want - tilt) * (1 - exp(-9 * dt))",
+        "purpose": "Tilt's board eases toward the hand. Under reduced motion the board does not tip; the ball still rolls."
+      },
+      {
+        "name": "plan-zoom",
+        "value": "span *= exp(log(goal / span) * (1 - exp(-5 * dt)))",
+        "purpose": "The Orrery's view eases by ratio between the inner planets and all eight; it snaps under reduced motion."
+      },
+      {
+        "name": "bumper-swell",
+        "value": "scale 1 + hit * 1.2, hit decays from 0.12s",
+        "purpose": "A struck bumper on Pinball's table swells for an instant and returns."
+      },
+      {
+        "name": "sling-kick",
+        "value": "thickness 1 + kicked * 30, kicked decays from 0.1s",
+        "purpose": "A slingshot's throwing edge fattens for a tenth of a second when it kicks."
+      },
+      {
+        "name": "run-reduced",
+        "value": "one notch (15 degrees) every 0.5s",
+        "purpose": "Under reduced motion Strider's Run switch steps the crank instead of turning it."
+      },
+      {
+        "name": "figure-draw",
+        "value": "shown += dt / 20s, linear",
+        "purpose": "Harmonograph's line is laid down over twenty seconds while the bobs and the nib swing; a changed control shows the whole figure at once. Under reduced motion Swing draws it whole and the bobs stay at rest."
+      },
+      {
+        "name": "water-run",
+        "value": "phase += 2π * 48 / wavelength * dt",
+        "purpose": "Ripple Tank's rings spread at 48px a second, so at the shortest wavelength (24px) no point flashes more than twice a second. Nothing else on that wall moves; under reduced motion the water starts stopped."
+      },
+      {
+        "name": "held-lamp",
+        "value": "angle = floor(turn * flashes) / flashes; turn += speed * dt, speed 0.25 to 1.25 turns a second",
+        "purpose": "Zoetrope's table is shown where the last flash caught it and held until the next: nothing goes dark and nothing is tweened. Under the steady lamp it turns smoothly. The recorded exception to the twice-a-second limit, bounded by the 640px cap on the drawing, the 1.25 turns-a-second maximum, the Stop button and a stopped start under reduced motion."
+      },
+      {
+        "name": "flow-drift",
+        "value": "mark.x += current(y) * dt",
+        "purpose": "Ferry's flow marks drift at the water's own speed, fastest in midstream; the boat moves only as it is steered and carried. Under reduced motion the marks hold still until a shift is under way."
+      },
+      {
+        "name": "come-round",
+        "value": "turn toward the dragged course at 2.6 radians a second at most",
+        "purpose": "On Ferry a press held on the water runs the engine full and the boat comes round to the course the drag rules, no faster than it can turn; letting go stops the engine."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "hub-short-window",
+        "value": "(min-width: 761px) and (max-height: 760px)"
+      },
+      {
+        "name": "hub-short-placard",
+        "value": "(min-width: 761px) and (max-height: 860px)"
+      },
+      {
+        "name": "short-wide",
+        "value": "(max-height: 560px) and (min-width: 700px)"
+      },
+      {
+        "name": "pinball-tall",
+        "value": "(max-aspect-ratio: 1/1)"
+      },
+      {
+        "name": "pinball-short-wide",
+        "value": "(max-height: 480px) and (min-aspect-ratio: 1/1)"
+      },
+      {
+        "name": "strider-side-by-side",
+        "value": "innerWidth > innerHeight * 1.1"
+      },
+      {
+        "name": "ripple-readout-right",
+        "value": "(max-width: 1100px)"
+      },
+      {
+        "name": "zoetrope-readout-right",
+        "value": "(max-width: 1100px)"
+      },
+      {
+        "name": "zoetrope-strip-hidden",
+        "value": "(max-height: 640px)"
+      },
+      {
+        "name": "ferry-readout-right",
+        "value": "(max-width: 1100px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Opens an exhibit; one per exhibit placard, one per exhibit on the closing placard. Ink fill that swaps to an outlined chip on hover and sinks 2px on press.",
+      "html": "<div class=\"ds-wall-y\" style=\"padding:1.5rem\"><a class=\"ds-btn\" href=\"#\">Play Neon District</a></div>",
+      "css": ".ds-wall-y { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-btn { display: inline-block; font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; text-decoration: none; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--g); color: var(--i); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible, .ds-link:focus-visible, .ds-nav a:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Primary Button on Cobalt",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The same button reading the cobalt wall's pair: cream fill, cobalt text.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><a class=\"ds-btn\" href=\"#\">Play Neon District</a></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-btn { display: inline-block; font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; text-decoration: none; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--g); color: var(--i); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible, .ds-link:focus-visible, .ds-nav a:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "description": "Secondary action beside the button: bold body text with a 2px underline.",
+      "html": "<div class=\"ds-wall-y\" style=\"padding:1.5rem\"><a class=\"ds-link\" href=\"#\">See the exhibits</a></div>",
+      "css": ".ds-wall-y { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-link { color: inherit; font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Readout Chip",
+      "kind": "chip",
+      "refersTo": "readout",
+      "description": "Fixed outlined chip naming the current sand figure in the hall, the state of play on an instrument wall (step and note, a count of moves, board and clock, threads, the date, stride and lift, sun time against clock time, beats with off true and phase, wavelengths apart and quiet lines, flashes a turn with what the balls and pegs seem to do in a short signed form, crossings with the time left and the best shift), or the place the visitor stands in on the hall on foot. No colour of its own: it takes the pair of the wall under it. In the hall on desktop it rides above the plate at the centre of the plate's band; top centre on an instrument wall; top right at every width in the hall on foot; top right on phones. Harmonograph's is a band under the title on phones and hidden in a short wide window; Ripple Tank's is centred above 1100px, top right below that, and a band under the title on phones, and Zoetrope's and Ferry's do the same; in a short wide window Ferry's goes to the foot of the wall, centred. Pinball has none: its score and counts are on the Backglass.",
+      "html": "<div class=\"ds-wall-t\" style=\"padding:1.5rem\"><output class=\"ds-readout\">Sixty-eight keys</output></div>",
+      "css": ".ds-wall-t { --g: var(--tomato, oklch(0.69 0.19 34)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-readout { display: inline-block; white-space: nowrap; font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); font-variant-numeric: tabular-nums; background: var(--g); color: var(--i); border: 2px solid var(--i); border-radius: 6px; padding: 0.6rem 0.8rem; }"
+    },
+    {
+      "name": "Placard",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Outlined panel in the wall's own ground, shown on the aubergine-and-tomato wall; holds one headline, text and one button.",
+      "html": "<div class=\"ds-wall-f\" style=\"padding:1.5rem\"><div class=\"ds-panel\"><h2>Murmuration</h2><p>Up to eight thousand starlings at dusk. Your pointer is the falcon.</p><p><a class=\"ds-btn\" href=\"#\">Open Murmuration</a></p></div></div>",
+      "css": ".ds-wall-f { --g: var(--ink, oklch(0.21 0.06 318)); --i: var(--tomato, oklch(0.69 0.19 34)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-panel { background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: clamp(1.1rem, 2.2vw, 2rem); max-width: 44rem; } .ds-panel h2 { font: 800 clamp(2.25rem, 5vw, 3.75rem)/0.95 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.03em; margin: 0; text-wrap: balance; } .ds-panel p { margin: 1rem 0 0; max-width: 62ch; } .ds-btn { display: inline-block; font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; text-decoration: none; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--g); color: var(--i); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible, .ds-link:focus-visible, .ds-nav a:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Wordmark left; at the right the Exhibits menu, How it is made and On foot, bold, directly on the entrance wall. Hover draws a 2px underline. The menu is a native details element: a CSS-drawn chevron beside its summary, and a list that opens as a ruled two-column placard. The page closes it on a followed link, Escape or an outside click. On phones the items drop to a row of their own at Label size.",
+      "html": "<div class=\"ds-wall-y\" style=\"padding:1.5rem 1.5rem 9rem\"><nav class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">toaspire</a><ul><li><details class=\"ds-menu\"><summary>Exhibits</summary><ul><li><a href=\"#\">Neon District</a></li><li><a href=\"#\">Thermal</a></li><li><a href=\"#\">Tracer 65</a></li><li><a href=\"#\">Murmuration</a></li><li><a href=\"#\">Sixteen Storeys</a></li><li><a href=\"#\">Orrery</a></li><li><a href=\"#\">Sundial</a></li><li><a href=\"#\">Marbling</a></li><li><a href=\"#\">Tilt</a></li><li><a href=\"#\">Pinball</a></li><li><a href=\"#\">Drape</a></li><li><a href=\"#\">Strider</a></li><li><a href=\"#\">Ripple Tank</a></li><li><a href=\"#\">Harmonograph</a></li><li><a href=\"#\">Zoetrope</a></li></ul></details></li><li><a href=\"#\">How it is made</a></li><li><a href=\"#\">On foot</a></li></ul></nav></div>",
+      "css": ".ds-wall-y { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; } .ds-nav ul { list-style: none; margin: 0; padding: 0; } .ds-nav > ul { display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 2.5rem); } .ds-nav a { color: inherit; text-decoration: none; font-weight: 700; padding: 0.4rem 0; border-bottom: 2px solid transparent; transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { border-color: currentColor; } .ds-nav .ds-mark { font: 800 1.5rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.03em; } .ds-menu { position: relative; } .ds-menu summary { list-style: none; cursor: pointer; font-weight: 700; padding: 0.4rem 0; display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid transparent; } .ds-menu summary::-webkit-details-marker { display: none; } .ds-menu summary::after { content: \"\"; width: 0.45rem; height: 0.45rem; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; translate: 0 -0.15rem; } .ds-menu[open] summary { border-color: currentColor; } .ds-menu[open] summary::after { rotate: -135deg; translate: 0 0.1rem; } .ds-menu > ul { position: absolute; right: 0; top: calc(100% + 0.5rem); display: grid; grid-template-columns: repeat(2, max-content); gap: 0 1.75rem; background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.6rem 1.1rem 0.7rem; } .ds-menu > ul a { display: block; white-space: nowrap; } .ds-nav a:focus-visible, .ds-menu summary:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; } @media (max-width: 760px) { .ds-nav { flex-wrap: wrap; row-gap: 0.25rem; } .ds-nav > ul { flex-basis: 100%; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.9375rem; } .ds-menu > ul { right: auto; left: 0; } .ds-menu > ul a { padding: 0.55rem 0; } }"
+    },
+    {
+      "name": "Spec Grid",
+      "kind": "custom",
+      "description": "Ruled definition list, three or four rows per exhibit: bold term at 5.25rem, plain value, 2px ink rule between every row.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><dl class=\"ds-spec\"><div><dt>Kind</dt><dd>Open-city driving game</dd></div><div><dt>Plays on</dt><dd>Desktop browser, keyboard and mouse</dd></div><div><dt>Made of</dt><dd>One page, one script, three.js</dd></div></dl></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-spec { margin: 0; border-top: 2px solid var(--i); max-width: 40rem; } .ds-spec div { display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 2px solid var(--i); } .ds-spec dt { font-weight: 700; } .ds-spec dd { margin: 0; }"
+    },
+    {
+      "name": "Ruled List",
+      "kind": "custom",
+      "description": "Statement items under 2px top rules: a Title heading and one paragraph each.",
+      "html": "<div class=\"ds-wall-t\" style=\"padding:1.5rem\"><ul class=\"ds-facts\"><li><h3>Drawn in code</h3><p>Every tower, window, car and street lamp is geometry built when the page loads.</p></li><li><h3>Scored in code</h3><p>The engine is one oscillator that follows your speed.</p></li></ul></div>",
+      "css": ".ds-wall-t { --g: var(--tomato, oklch(0.69 0.19 34)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-facts { list-style: none; margin: 0; padding: 0; max-width: 34rem; } .ds-facts li { padding: 1.1rem 0; border-top: 2px solid var(--i); } .ds-facts h3 { font: 800 1.375rem/1.1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.015em; margin: 0; } .ds-facts p { margin: 0.4rem 0 0; }"
+    },
+    {
+      "name": "Gesture Pictograms",
+      "kind": "custom",
+      "description": "Three 3rem outline pictograms, each above a short bold label. One component, used on the intro placard and on every exhibit played by gesture (fourteen of the sixteen), where it replaces a prose row of things to try. A thing that is solid on its wall is drawn solid: the dropper in \"Drag a dropper\" is a disc with no ring.",
+      "html": "<div class=\"ds-wall-y\" style=\"padding:1.5rem\"><ul class=\"ds-gestures\"><li><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 8v22l6-5 5 11 5-2.5-5-10.5h8Z\"/><path d=\"M6 20h6M8 32l5-3M9 9l4 4\"/></svg>Push</li><li><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"24\" r=\"11\"/><path d=\"M8.5 13a20 20 0 0 0 0 22M39.5 13a20 20 0 0 1 0 22\"/></svg>Click</li><li><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"15\" y=\"5\" width=\"18\" height=\"28\" rx=\"9\"/><path d=\"M24 11v6M24 38v6m-5-4 5 5 5-5\"/></svg>Scroll</li></ul></div>",
+      "css": ".ds-wall-y { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-gestures { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 0.9375rem; } .ds-gestures li { display: grid; justify-items: start; gap: 0.3rem; } .ds-gestures svg { width: 3rem; height: 3rem; }"
+    },
+    {
+      "name": "Keycaps",
+      "kind": "custom",
+      "description": "Only on exhibits played with keys (two of the sixteen): outlined rounded keys with Bricolage 800 legends, arrows for direction, short captions for the rest. A placard carries keycaps or pictograms, never both.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><svg class=\"ds-keys\" viewBox=\"-24 0 244 190\" role=\"img\" aria-label=\"W accelerates, S brakes, A and D steer.\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"76\" y=\"34\" width=\"52\" height=\"52\" rx=\"8\"/><rect x=\"16\" y=\"94\" width=\"52\" height=\"52\" rx=\"8\"/><rect x=\"76\" y=\"94\" width=\"52\" height=\"52\" rx=\"8\"/><rect x=\"136\" y=\"94\" width=\"52\" height=\"52\" rx=\"8\"/><path d=\"M102 26V6m-8 8 8-8 8 8M102 154v20m-8-8 8 8 8-8\"/><path d=\"M10 120h-24m7-7-7 7 7 7M194 120h24m-7-7 7 7-7 7\"/></g><g fill=\"currentColor\" font-weight=\"800\" font-size=\"24\" text-anchor=\"middle\"><text x=\"102\" y=\"69\">W</text><text x=\"42\" y=\"129\">A</text><text x=\"102\" y=\"129\">S</text><text x=\"162\" y=\"129\">D</text></g></svg></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-keys { width: 13rem; height: auto; overflow: visible; font-family: var(--display, \"Bricolage Grotesque\", sans-serif); }"
+    },
+    {
+      "name": "Primary Button on Cream",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The same button reading the cream wall's pair: cobalt fill, cream text.",
+      "html": "<div class=\"ds-wall-k\" style=\"padding:1.5rem\"><a class=\"ds-btn\" href=\"#\">Play Thermal</a></div>",
+      "css": ".ds-wall-k { --g: var(--cream, oklch(0.965 0.035 95)); --i: var(--cobalt, oklch(0.42 0.2 266)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-btn { display: inline-block; font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; text-decoration: none; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--g); color: var(--i); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible, .ds-link:focus-visible, .ds-nav a:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on a control rail: ground fill, ink text, 2px ink border; hover swaps it to the ink fill. Only on a rail, beside the rail's primary if it has one (Save print beside Swing on Harmonograph; Quiet lines beside Stop on Ripple Tank; Zoetrope's rail has a primary, Stop, and no ghost, and Ferry's has only its primary, Cast off); Tilt's, the Orrery's, Pinball's, Strider's and Sundial's rails are all ghosts. Shown at the first walls' padding (0.95rem 1.4rem); the ten newer walls keep the 1.125rem text and use 0.8rem 1.1rem, with the hover swap only where the pointer can hover.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><button type=\"button\" class=\"ds-rbtn ds-ghost\">Shuffle</button></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-rbtn { font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-rbtn:hover { background: var(--g); color: var(--i); } .ds-rbtn:active { transform: translateY(2px); } .ds-rbtn.ds-ghost { background: var(--g); color: var(--i); } .ds-rbtn.ds-ghost:hover { background: var(--i); color: var(--g); } .ds-rbtn:focus-visible, .ds-field input:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Range Field",
+      "kind": "input",
+      "refersTo": "range-field",
+      "description": "One of the three kinds of field (Tempo on Sixteen Storeys, Wind on Drape, Length of bar on Strider, Latitude and Longitude on Sundial, Off true and Phase on Harmonograph, Wavelength on Ripple Tank, Turns a second on Zoetrope): label and tabular value on one line, a 2px ink track and a solid round ink thumb beneath. 11rem wide; 13rem on Strider, where a 2px tick on the track marks Jansen's own length and the range stops a notch past where the leg locks; 10rem on Sundial. On Harmonograph the visible value is hidden from assistive technology and the slider speaks a value text in words; Ripple Tank's Wavelength does the same and adds the count of quiet lines (\"56 pixels, 6 quiet lines\"); Zoetrope's Turns a second speaks its value with its unit (\"1.00 turns a second\").",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><label class=\"ds-field\">Tempo <output>104</output><input type=\"range\" min=\"60\" max=\"160\" step=\"1\" value=\"104\"></label></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-field { display: grid; grid-template-columns: 1fr auto; width: 11rem; align-items: baseline; font-weight: 700; font-size: 0.9375rem; } .ds-field output { font-variant-numeric: tabular-nums; } .ds-field input { grid-column: 1 / -1; width: 100%; height: 1.25rem; margin: 0.2rem 0 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; } .ds-field input::-webkit-slider-runnable-track { height: 2px; background: var(--i); } .ds-field input::-moz-range-track { height: 2px; background: var(--i); } .ds-field input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: calc(-0.55rem + 1px); border-radius: 50%; background: var(--i); border: none; } .ds-field input::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--i); border: none; }"
+    },
+    {
+      "name": "Control Rail",
+      "kind": "custom",
+      "refersTo": "panel-instrument",
+      "description": "The placard at the bottom left of an instrument wall: at most one primary button, fields, ghost buttons and switches, and a status line in Caption that announces changes and never sets the rail's width. On a wall whose title placard carries no instruction the status line carries it first and the news after. The Orrery's rail has no status line; its answer sentence sits on the \"From Earth\" placard. Strider's ends with its credit line; Harmonograph's holds the Ratio Chips, two Range fields, the ghost Save print and the primary Swing; Ripple Tank's holds one Range field (Wavelength), the switch Quiet lines and the primary Stop, which reads Run while the water is still; Zoetrope's spans the wall (80rem at most, centred) and holds a caption, the Turn Strip, the Ratio Chips for the lamp, one Range field (Turns a second) and the primary Stop, which reads Run while the table is stopped, with the status line beside the controls where there is room; Ferry's is a bar of fixed width (up to 40rem), a plain group and not a form, holding only the primary, Cast off, which reads Start again during a shift and asks twice once the clock is running, with the status line beside it, and in a short wide window it goes up beside the title; Sundial's has four lines under the controls: a bold spoken line, the causes, a bold almanac line and a caption for what is still a guess, each with reserved height.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><form class=\"ds-rail\" aria-label=\"Transport\"><button type=\"button\" class=\"ds-rbtn\" style=\"min-width:6.5rem\">Play</button><label class=\"ds-field\">Tempo <output>104</output><input type=\"range\" min=\"60\" max=\"160\" step=\"1\" value=\"104\"></label><button type=\"button\" class=\"ds-rbtn ds-ghost\">Shuffle</button><button type=\"button\" class=\"ds-rbtn ds-ghost\">Clear</button><button type=\"button\" class=\"ds-rbtn ds-ghost\">Copy link</button><p class=\"ds-said\" role=\"status\">Empty street. Tap a plot to raise a tower.</p></form></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-rail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; max-width: 100%; background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: clamp(0.9rem, 1.6vw, 1.4rem); } .ds-said { margin: 0; font-size: 0.9375rem; min-height: 1.5em; max-width: 34ch; } .ds-rbtn { font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-rbtn:hover { background: var(--g); color: var(--i); } .ds-rbtn:active { transform: translateY(2px); } .ds-rbtn.ds-ghost { background: var(--g); color: var(--i); } .ds-rbtn.ds-ghost:hover { background: var(--i); color: var(--g); } .ds-rbtn:focus-visible, .ds-field input:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; } .ds-field { display: grid; grid-template-columns: 1fr auto; width: 11rem; align-items: baseline; font-weight: 700; font-size: 0.9375rem; } .ds-field output { font-variant-numeric: tabular-nums; } .ds-field input { grid-column: 1 / -1; width: 100%; height: 1.25rem; margin: 0.2rem 0 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; } .ds-field input::-webkit-slider-runnable-track { height: 2px; background: var(--i); } .ds-field input::-moz-range-track { height: 2px; background: var(--i); } .ds-field input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: calc(-0.55rem + 1px); border-radius: 50%; background: var(--i); border: none; } .ds-field input::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--i); border: none; }"
+    },
+    {
+      "name": "Instrument Drawing",
+      "kind": "custom",
+      "description": "How objects are drawn on the first instrument wall, Sixteen Storeys, shown as a flat stand-in for the WebGL scene: ground faces with 2px ink edges, ink fill for a laid tile or a roof, and full inversion (ink faces, ground lines) for the sounding tower. The Tray, Maze, Table, Thread, Plan, Bench, Walker, Dial, Figure, Water, Silhouette, River and Pavilion drawings are variants that keep its two colours and flat unlit faces.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><svg class=\"ds-draw\" viewBox=\"0 0 240 150\" role=\"img\" aria-label=\"Three towers drawn in outline, the middle one inverted because it is sounding, above a row of tiles, one of them filled.\"><g stroke-width=\"2\" stroke-linejoin=\"round\"><g class=\"ds-rest\"><path d=\"M20 100V60l24-12 24 12v40l-24 12Z\"/><path d=\"M20 60l24 12 24-12M44 72v40M20 80l24 12 24-12\" fill=\"none\"/><path class=\"ds-roof\" d=\"M20 60l24-12 24 12-24 12Z\"/></g><g class=\"ds-sounding\"><path d=\"M92 100V30l24-12 24 12v70l-24 12Z\"/><path d=\"M116 42v70M92 53l24 12 24-12M92 76l24 12 24-12\" fill=\"none\"/></g><g class=\"ds-rest\"><path d=\"M164 100V80l24-12 24 12v20l-24 12Z\"/><path d=\"M164 80l24 12 24-12M188 92v20\" fill=\"none\"/><path class=\"ds-roof\" d=\"M164 80l24-12 24 12-24 12Z\"/></g><path class=\"ds-tile\" d=\"M20 128l24-12 24 12-24 12Z\"/><path class=\"ds-tile ds-on\" d=\"M92 128l24-12 24 12-24 12Z\"/><path class=\"ds-tile\" d=\"M164 128l24-12 24 12-24 12Z\"/></g></svg></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-draw { width: 15rem; height: auto; display: block; } .ds-rest path, .ds-tile { fill: var(--g); stroke: var(--i); } .ds-rest .ds-roof, .ds-tile.ds-on { fill: var(--i); } .ds-sounding path { fill: var(--i); stroke: var(--g); } .ds-sounding path:first-child { stroke: var(--i); }"
+    },
+    {
+      "name": "Ink Swatches",
+      "kind": "input",
+      "refersTo": "ink-swatch",
+      "description": "Radio choices drawn as round swatches on a tray wall: pigment fill, 2px border in the wall's ink, and a second ink ring on the chosen one. The only place outside the tray where pigment appears.",
+      "html": "<div class=\"ds-wall-k\" style=\"padding:1.5rem\"><fieldset class=\"ds-inks\"><legend>Ink</legend><label><input type=\"radio\" name=\"ds-ink\" checked><span style=\"--c:var(--ink, oklch(0.21 0.06 318))\" title=\"Aubergine\"></span><b>Aubergine</b></label><label><input type=\"radio\" name=\"ds-ink\"><span style=\"--c:var(--cobalt, oklch(0.42 0.2 266))\" title=\"Cobalt\"></span><b>Cobalt</b></label><label><input type=\"radio\" name=\"ds-ink\"><span style=\"--c:var(--tomato, oklch(0.69 0.19 34))\" title=\"Tomato\"></span><b>Tomato</b></label><label><input type=\"radio\" name=\"ds-ink\"><span style=\"--c:var(--yellow, oklch(0.87 0.175 92))\" title=\"Yellow\"></span><b>Yellow</b></label><label><input type=\"radio\" name=\"ds-ink\"><span style=\"--c:var(--cream, oklch(0.965 0.035 95))\" title=\"Clear water\"></span><b>Clear water</b></label></fieldset></div>",
+      "css": ".ds-wall-k { --g: var(--cream, oklch(0.965 0.035 95)); --i: var(--cobalt, oklch(0.42 0.2 266)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-inks { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.5rem; } .ds-inks legend { float: left; margin-right: 0.6rem; padding: 0; font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-inks input { position: absolute; opacity: 0; pointer-events: none; } .ds-inks label { display: grid; cursor: pointer; } .ds-inks span { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c); border: 2px solid var(--i); } .ds-inks input:checked + span { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); } .ds-inks input:focus-visible + span { outline: 3px solid var(--i); outline-offset: 4px; } .ds-inks b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }"
+    },
+    {
+      "name": "Switch Button",
+      "kind": "button",
+      "description": "A ghost button that stays on (Comb on Marbling, Scissors on Drape, Run time and All eight planets on the Orrery, Run on Strider, Now on Sundial, Quiet lines on Ripple Tank, Phone tilt on Tilt). On, it keeps its ground fill and gains the same second ring as a chosen swatch; it is never filled, so the rail never gains a second filled button (a primary is shown beside it).",
+      "html": "<div class=\"ds-wall-k\" style=\"padding:1.5rem\"><div style=\"display:flex;gap:1.25rem\"><button type=\"button\" class=\"ds-rbtn ds-ghost ds-switch\" aria-pressed=\"true\">Comb</button><button type=\"button\" class=\"ds-rbtn\">Save print</button></div></div>",
+      "css": ".ds-wall-k { --g: var(--cream, oklch(0.965 0.035 95)); --i: var(--cobalt, oklch(0.42 0.2 266)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-rbtn { font: 800 1.125rem/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.01em; background: var(--i); color: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.12s cubic-bezier(0.16, 1, 0.3, 1); } .ds-rbtn:hover { background: var(--g); color: var(--i); } .ds-rbtn:active { transform: translateY(2px); } .ds-rbtn.ds-ghost { background: var(--g); color: var(--i); } .ds-rbtn.ds-ghost:hover { background: var(--i); color: var(--g); } .ds-rbtn:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; } .ds-switch[aria-pressed=\"true\"] { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); }"
+    },
+    {
+      "name": "Keyboard Marker",
+      "kind": "custom",
+      "description": "Shows where the keys will act on a full-viewport drawing while it has keyboard focus: four corner ticks, 2px in the wall's ink over a 6px ground backing so they read over any pigment or a dense mesh of ink lines (Marbling, Drape). Shown here over pigment in the ink colour.",
+      "html": "<div class=\"ds-wall-k\" style=\"padding:1.5rem\"><div class=\"ds-pigment\"><svg class=\"ds-mark\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><path class=\"ds-back\" d=\"M1 8V1h7M20 1h7v7M27 20v7h-7M8 27H1v-7\" fill=\"none\"/><path d=\"M1 8V1h7M20 1h7v7M27 20v7h-7M8 27H1v-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></div></div>",
+      "css": ".ds-wall-k { --g: var(--cream, oklch(0.965 0.035 95)); --i: var(--cobalt, oklch(0.42 0.2 266)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-pigment { display: grid; place-items: center; width: 9rem; height: 5rem; background: linear-gradient(90deg, var(--i) 50%, var(--tomato, oklch(0.69 0.19 34)) 50%); } .ds-mark { width: 1.75rem; height: 1.75rem; overflow: visible; } .ds-mark .ds-back { stroke: var(--g); stroke-width: 6; stroke-linecap: square; }"
+    },
+    {
+      "name": "Short Title Placard",
+      "kind": "card",
+      "refersTo": "panel-instrument",
+      "description": "The title placard of the newer instrument walls (Tilt, Drape, Orrery, Strider, Sundial, Harmonograph, Ripple Tank, Zoetrope, Ferry), shown on Drape's aubergine-and-cream wall: the name in the Wall Title role and the link back on one row. On Tilt, Drape, Strider, Harmonograph, Ripple Tank, Zoetrope and Ferry the instruction lives in the rail's status line; the Orrery and Sundial add one line of instruction at Caption size on desktop.",
+      "html": "<div class=\"ds-wall-d\" style=\"padding:1.5rem\"><header class=\"ds-short\"><h1>Drape</h1><p><a href=\"#\">Back to the hall</a></p></header></div>",
+      "css": ".ds-wall-d { --g: var(--ink, oklch(0.21 0.06 318)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-short { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0.1rem 1rem; background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.55rem 1rem 0.65rem; } .ds-short h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.03em; margin: 0; } .ds-short p { margin: 0; font-size: 0.9375rem; } .ds-short a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; } .ds-short a:focus-visible, .ds-glass a:focus-visible, .ds-date input:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Playing Piece",
+      "kind": "custom",
+      "description": "One playing piece per game wall, in one pigment chosen to hold against both the ground and the ink: cream on Tilt, yellow on Pinball, each ball with one aubergine band, and yellow on Ferry, whose boat is one flat hull, pointed at the bow, with no band. Shown as a flat stand-in for Tilt's board: walls, a hole and the target are flat ink solids, and the single ball is cream with one ink band so it is never lost against them.",
+      "html": "<div class=\"ds-wall-t\" style=\"padding:1.5rem\"><svg class=\"ds-maze\" viewBox=\"0 0 240 120\" role=\"img\" aria-label=\"A maze of flat ink walls on tomato, with an ink hole, a ringed ink target and one cream ball with an ink band.\"><g class=\"ds-inkfill\"><path d=\"M4 4h232v8H4zM4 108h232v8H4zM4 4h8v112H4zM228 4h8v112h-8zM60 12h8v60h-8zM116 48h8v60h-8zM172 12h8v60h-8z\"/><circle cx=\"92\" cy=\"84\" r=\"13\"/><circle cx=\"204\" cy=\"88\" r=\"3\"/></g><g class=\"ds-inkline\"><circle cx=\"204\" cy=\"88\" r=\"15\"/><circle cx=\"204\" cy=\"88\" r=\"8\"/></g><circle class=\"ds-ball\" cx=\"34\" cy=\"36\" r=\"12\"/><path class=\"ds-inkfill\" d=\"M22.400 33h23.200v6H22.400z\"/></svg></div>",
+      "css": ".ds-wall-t { --g: var(--tomato, oklch(0.69 0.19 34)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-maze { width: 15rem; height: auto; display: block; } .ds-inkfill { fill: var(--i); } .ds-inkline { fill: none; stroke: var(--i); stroke-width: 4; } .ds-ball { fill: var(--cream, oklch(0.965 0.035 95)); }"
+    },
+    {
+      "name": "Sky Strip",
+      "kind": "custom",
+      "description": "A diagram on the Orrery, inside the \"From Earth\" placard: the heading, the bold answer sentence (the wall's status region), then a ruled band with the Sun centred on the rule, quarter ticks either side, a bracket for the Sun's glare, and every planet a dot on the rule whose name climbs a leader to the lowest free row (three rows, four on phones). Uranus and Neptune are outline dots; the picked mark wears the second ring. Five bold end labels beneath.",
+      "html": "<div class=\"ds-wall-o\" style=\"padding:1.5rem\"><section class=\"ds-sky\"><h2>From Earth</h2><p class=\"ds-said\" role=\"status\">After sunset: Venus and Mars. Before sunrise: Jupiter. Uranus and Neptune need binoculars or a telescope.</p><div class=\"ds-strip\"><span class=\"ds-glare\"></span><span class=\"ds-sun\"></span><span class=\"ds-tick\" style=\"left:25%\"></span><span class=\"ds-tick\" style=\"left:75%\"></span><button type=\"button\" class=\"ds-skymark\" style=\"left:22%;--stem:0.85rem\"><i></i><span>Jupiter</span></button><button type=\"button\" class=\"ds-skymark\" style=\"left:58%;--stem:0.85rem\"><i></i><span>Venus</span></button><button type=\"button\" class=\"ds-skymark ds-picked\" style=\"left:68%;--stem:2.25rem\"><i></i><span>Mars</span></button><button type=\"button\" class=\"ds-skymark ds-faint\" style=\"left:86%;--stem:0.85rem\"><i></i><span>Uranus</span></button></div><p class=\"ds-ends\"><span>Opposite the Sun</span><span>Before sunrise</span><span>Sun's glare</span><span>After sunset</span><span>Opposite the Sun</span></p></section></div>",
+      "css": ".ds-wall-o { --g: var(--ink, oklch(0.21 0.06 318)); --i: var(--yellow, oklch(0.87 0.175 92)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-sky { background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.7rem 1rem 0.6rem; max-width: 44rem; } .ds-sky h2 { font: 800 1.375rem/1.1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.015em; margin: 0 0 0.2rem; } .ds-said { margin: 0; font-weight: 700; line-height: 1.35; min-height: 2.7em; } .ds-strip { position: relative; height: 5.2rem; border-bottom: 2px solid var(--i); margin-top: 0.2rem; } .ds-sun { position: absolute; left: 50%; bottom: -0.55rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; border-radius: 50%; background: var(--i); } .ds-glare { position: absolute; left: calc(50% - 100% * 15 / 360); width: calc(100% * 30 / 360); bottom: 0; height: 0.8rem; border: 2px solid var(--i); border-bottom: 0; border-radius: 4px 4px 0 0; } .ds-tick { position: absolute; bottom: -0.45rem; width: 2px; height: 0.45rem; background: var(--i); margin-left: -1px; } .ds-skymark { position: absolute; bottom: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: inherit; font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); cursor: pointer; white-space: nowrap; } .ds-skymark i { position: absolute; left: -0.35rem; bottom: -0.4rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--i); } .ds-skymark::before { content: \"\"; position: absolute; left: -1px; bottom: 0.3rem; width: 2px; height: calc(var(--stem, 1rem) - 0.3rem); background: var(--i); } .ds-skymark span { position: absolute; left: var(--dx, 0px); bottom: var(--stem, 1rem); translate: -50% 0; background: var(--g); padding: 0.15rem 0.2rem; border-radius: 4px; } .ds-skymark.ds-faint i { background: var(--g); border: 2px solid var(--i); } .ds-skymark.ds-picked i { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); } .ds-skymark:focus-visible { outline: none; } .ds-skymark:focus-visible span { outline: 3px solid var(--i); outline-offset: 2px; } .ds-ends { display: flex; justify-content: space-between; margin: 0; padding-top: 0.6rem; font-size: 0.9375rem; font-weight: 700; } .ds-ends span { flex: 1; text-align: center; } .ds-ends span:first-child { text-align: left; } .ds-ends span:last-child { text-align: right; }"
+    },
+    {
+      "name": "Date Field",
+      "kind": "input",
+      "description": "The third field, on the Orrery's rail and on Sundial's: the browser's own date input behind a bold label, drawn as an outlined chip in the wall's two colours, its calendar glyph tinted to the wall's ink in place of the browser's own.",
+      "html": "<div class=\"ds-wall-o\" style=\"padding:1.5rem\"><label class=\"ds-date\">Date <input type=\"date\" value=\"2026-12-24\" min=\"1800-01-01\" max=\"2050-12-31\"></label></div>",
+      "css": ".ds-wall-o { --g: var(--ink, oklch(0.21 0.06 318)); --i: var(--yellow, oklch(0.87 0.175 92)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-date { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.9375rem; } .ds-date input { font: 700 1rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); color: var(--i); background: var(--g); border: 2px solid var(--i); border-radius: 6px; padding: 0.6rem 0.7rem; color-scheme: dark; } .ds-date input::-webkit-calendar-picker-indicator { background: var(--i); -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 1v2H2v12h12V3h-2V1h-2v2H6V1zm-.5 5h9v7.500h-9z'/%3E%3C/svg%3E\") center / contain no-repeat; cursor: pointer; } .ds-short a:focus-visible, .ds-glass a:focus-visible, .ds-date input:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Backglass",
+      "kind": "card",
+      "refersTo": "panel-instrument",
+      "description": "Pinball's title placard, which merges the name and the readout: the name at Title size, the score in the display face as the largest type on the wall, one Label line for ball count, multiplier and best, and the link back. A score of six figures steps down to the Headline's range and stays on one line. It lets a press through to the table everywhere but on its link.",
+      "html": "<div class=\"ds-wall-c\" style=\"padding:1.5rem\"><header class=\"ds-glass\"><h1>Pinball</h1><output class=\"ds-score\">1,440</output><p class=\"ds-line\">Ball 2 of 3 · ×2 · best 3,120</p><p><a href=\"#\">Back to the hall</a></p></header></div>",
+      "css": ".ds-wall-c { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-glass { background: var(--g); border: 2px solid var(--i); border-radius: 6px; width: min(23rem, 100%); padding: clamp(0.9rem, 1.6vw, 1.4rem); } .ds-glass h1 { font: 800 1.375rem/1.1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.015em; margin: 0; } .ds-score { display: block; font: 800 clamp(3.25rem, 7vw, 6rem)/0.95 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0.3rem 0 0.4rem; white-space: nowrap; } .ds-score.ds-long { font-size: clamp(2.25rem, 5vw, 3.75rem); } .ds-glass p { margin: 0; } .ds-line { font-weight: 700; font-size: 0.9375rem; font-variant-numeric: tabular-nums; } .ds-glass p + p { margin-top: 0.5rem; font-size: 0.9375rem; } .ds-glass a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; } .ds-short a:focus-visible, .ds-glass a:focus-visible, .ds-date input:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }"
+    },
+    {
+      "name": "Letter Chip",
+      "kind": "chip",
+      "refersTo": "letter-chip",
+      "description": "On Strider, a round lettered button pinned to each bar of the Bench drawing. Ground fill, 2px ink border, the letter in Label type; hover inverts it. The chosen chip is filled and takes the second ring; a chip whose bar is off Jansen's length has its letter underlined.",
+      "html": "<div class=\"ds-wall-m\" style=\"padding:1.5rem; display:flex; gap:1.25rem\"><button type=\"button\" class=\"ds-letter\" aria-pressed=\"false\" aria-label=\"Bar g\">g</button><button type=\"button\" class=\"ds-letter\" aria-pressed=\"true\" aria-label=\"Bar h\">h</button><button type=\"button\" class=\"ds-letter ds-changed\" aria-pressed=\"false\" aria-label=\"Bar c\">c</button></div>",
+      "css": ".ds-wall-m { --g: var(--cream, oklch(0.965 0.035 95)); --i: var(--cobalt, oklch(0.42 0.2 266)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-letter { width: 1.5rem; height: 1.5rem; padding: 0; display: grid; place-items: center; border: 2px solid var(--i); border-radius: 50%; background: var(--g); color: var(--i); font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); cursor: pointer; } .ds-letter[aria-pressed=\"true\"] { background: var(--i); color: var(--g); box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); } .ds-letter.ds-changed { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; } @media (hover: hover) { .ds-letter:hover { background: var(--i); color: var(--g); } } .ds-letter:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; }"
+    },
+    {
+      "name": "Ratio Chips",
+      "kind": "chip",
+      "refersTo": "ratio-chip",
+      "description": "On Harmonograph's rail, a radio group drawn as outlined chips, one per pair of beats, and reused on Zoetrope's for the lamp (Lamp flashes a turn: None, 11, 12, 13; at least 2.75rem square on a coarse pointer): ground showing through, 2px ink border, the ratio in Label type with tabular numerals. The chosen chip wears the second ring and is never filled; focus rings it 6px out, clear of that ring. The chips wrap on phones and in a short wide window. Each carries an accessible name in words, such as \"3 beats across to 4 up\".",
+      "html": "<div class=\"ds-wall-h\" style=\"padding:1.5rem\"><fieldset class=\"ds-ratios\"><legend>Beats</legend><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"1 beats across to 1 up\"><span>1 : 1</span></label><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"1 beats across to 2 up\"><span>1 : 2</span></label><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"2 beats across to 3 up\"><span>2 : 3</span></label><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"3 beats across to 4 up\" checked><span>3 : 4</span></label><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"3 beats across to 5 up\"><span>3 : 5</span></label><label><input type=\"radio\" name=\"ds-ratio\" aria-label=\"4 beats across to 5 up\"><span>4 : 5</span></label></fieldset></div>",
+      "css": ".ds-wall-h { --g: var(--cobalt, oklch(0.42 0.2 266)); --i: var(--cream, oklch(0.965 0.035 95)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-ratios { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.6rem; } .ds-ratios legend { float: left; margin-right: 0.6rem; padding: 0; font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-ratios input { position: absolute; opacity: 0; pointer-events: none; } .ds-ratios span { display: block; font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); font-variant-numeric: tabular-nums; border: 2px solid var(--i); border-radius: 6px; padding: 0.55rem 0.6rem; cursor: pointer; } .ds-ratios input:checked + span { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); } .ds-ratios input:focus-visible + span { outline: 3px solid var(--i); outline-offset: 6px; }"
+    },
+    {
+      "name": "Hour Numeral",
+      "kind": "custom",
+      "refersTo": "hour-numeral",
+      "description": "On Sundial, the hours pinned where each hour line meets the margin of the free wall: the display face at the Title size with tabular numerals, on a small backing of ground. The one sanctioned exception to setting words pinned to a drawing in Label, because the numbers are the dial's face. The North or South mark beside them stays in Label. Shown on a flat stand-in for the dial's lines.",
+      "html": "<div class=\"ds-wall-y ds-dial\"><span class=\"ds-hour\" style=\"left:12%;top:30%\">9</span><span class=\"ds-hour\" style=\"left:50%;top:14%\">12</span><span class=\"ds-hour\" style=\"left:88%;top:30%\">15</span><span class=\"ds-hour ds-north\" style=\"left:66%;top:16%\">North</span></div>",
+      "css": ".ds-wall-y { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-dial { position: relative; height: 9rem; } .ds-dial::before, .ds-dial::after { content: \"\"; position: absolute; background: var(--i); } .ds-dial::before { left: 50%; top: 14%; width: 2px; height: 70%; } .ds-dial::after { left: 12%; top: 84%; width: 76%; height: 2px; } .ds-hour { position: absolute; translate: -50% -50%; min-width: 1.9rem; text-align: center; font: 800 1.375rem/1.1 var(--display, \"Bricolage Grotesque\", sans-serif); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; background: var(--g); padding: 0.05rem 0.25rem; border-radius: 4px; } .ds-hour.ds-north { font: 700 0.9375rem/1 var(--body, \"Atkinson Hyperlegible\", sans-serif); padding: 0.2rem 0.3rem; }"
+    },
+    {
+      "name": "Dropper",
+      "kind": "custom",
+      "refersTo": "dropper",
+      "description": "One of the two sources on Ripple Tank's wall, a page element laid over the water: a 1.75rem ink disc in a 0.5rem moat of ground, with no ring at rest. The second ring appears on hover, in hand and on focus; on focus the 3px ink ring stands on an 11px band of ground. Dragged, moved with the arrow keys, or fetched by a press on the water; kept in the window and out from under every placard. Shown on a flat stand-in for the water's crests.",
+      "html": "<div class=\"ds-wall-r\"><div role=\"application\" aria-label=\"The two droppers\"><button type=\"button\" class=\"ds-drop\" aria-label=\"First dropper. Drag it, or move it with the arrow keys; hold Shift for fine steps.\"></button><button type=\"button\" class=\"ds-drop\" aria-label=\"Second dropper. Drag it, or move it with the arrow keys; hold Shift for fine steps.\"></button></div></div>",
+      "css": ".ds-wall-r { --g: var(--yellow, oklch(0.87 0.175 92)); --i: var(--ink, oklch(0.21 0.06 318)); background: repeating-linear-gradient(90deg, var(--i) 0 14px, var(--g) 14px 56px); padding: 2rem; } .ds-wall-r > div { display: flex; gap: 6.5rem; justify-content: center; } .ds-drop { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0.5rem solid var(--g); background: var(--i); background-clip: padding-box; padding: 0; cursor: grab; } .ds-drop:active { cursor: grabbing; box-shadow: 0 0 0 2px var(--i); } @media (hover: hover) { .ds-drop:hover { box-shadow: 0 0 0 2px var(--i); } } .ds-drop:focus-visible { outline: 3px solid var(--i); outline-offset: 5px; box-shadow: 0 0 0 2px var(--i), 0 0 0 11px var(--g); }"
+    },
+    {
+      "name": "Turn Strip",
+      "kind": "custom",
+      "description": "On Zoetrope, inside the rail above the controls: one turn of the table laid flat. Twelve ball ticks above a 2px rule, thirteen peg ticks below, the closing tick of each set at half height, a solid dot on the rule for each flash and an open dot for the latest, which is the inversion for the current step. A caption above gives the reason in a sentence or two for each choice of lamp. The drawn strip is hidden in a window 640px tall or less; the caption stays. Shown under twelve flashes a turn.",
+      "html": "<div class=\"ds-wall-z\" style=\"padding:1.5rem\"><p class=\"ds-striplabel\">One turn laid flat: ball ticks above, peg ticks below, a dot for each flash. Every flash lands on a ball tick, so each ball is caught where the one before stood. The peg ticks sit closer, so each flash finds the pegs a little further on.</p><svg class=\"ds-strip\" viewBox=\"0 0 614 52\" aria-hidden=\"true\"><line x1=\"7\" y1=\"26\" x2=\"607\" y2=\"26\"/><line x1=\"7.0\" y1=\"4\" x2=\"7.0\" y2=\"26\"/><line x1=\"57.0\" y1=\"4\" x2=\"57.0\" y2=\"26\"/><line x1=\"107.0\" y1=\"4\" x2=\"107.0\" y2=\"26\"/><line x1=\"157.0\" y1=\"4\" x2=\"157.0\" y2=\"26\"/><line x1=\"207.0\" y1=\"4\" x2=\"207.0\" y2=\"26\"/><line x1=\"257.0\" y1=\"4\" x2=\"257.0\" y2=\"26\"/><line x1=\"307.0\" y1=\"4\" x2=\"307.0\" y2=\"26\"/><line x1=\"357.0\" y1=\"4\" x2=\"357.0\" y2=\"26\"/><line x1=\"407.0\" y1=\"4\" x2=\"407.0\" y2=\"26\"/><line x1=\"457.0\" y1=\"4\" x2=\"457.0\" y2=\"26\"/><line x1=\"507.0\" y1=\"4\" x2=\"507.0\" y2=\"26\"/><line x1=\"557.0\" y1=\"4\" x2=\"557.0\" y2=\"26\"/><line x1=\"607.0\" y1=\"16\" x2=\"607.0\" y2=\"26\"/><line x1=\"7.0\" y1=\"26\" x2=\"7.0\" y2=\"48\"/><line x1=\"53.2\" y1=\"26\" x2=\"53.2\" y2=\"48\"/><line x1=\"99.3\" y1=\"26\" x2=\"99.3\" y2=\"48\"/><line x1=\"145.5\" y1=\"26\" x2=\"145.5\" y2=\"48\"/><line x1=\"191.6\" y1=\"26\" x2=\"191.6\" y2=\"48\"/><line x1=\"237.8\" y1=\"26\" x2=\"237.8\" y2=\"48\"/><line x1=\"283.9\" y1=\"26\" x2=\"283.9\" y2=\"48\"/><line x1=\"330.1\" y1=\"26\" x2=\"330.1\" y2=\"48\"/><line x1=\"376.2\" y1=\"26\" x2=\"376.2\" y2=\"48\"/><line x1=\"422.4\" y1=\"26\" x2=\"422.4\" y2=\"48\"/><line x1=\"468.5\" y1=\"26\" x2=\"468.5\" y2=\"48\"/><line x1=\"514.7\" y1=\"26\" x2=\"514.7\" y2=\"48\"/><line x1=\"560.8\" y1=\"26\" x2=\"560.8\" y2=\"48\"/><line x1=\"607.0\" y1=\"26\" x2=\"607.0\" y2=\"36\"/><circle cx=\"7.0\" cy=\"26\" r=\"6\"/><circle cx=\"57.0\" cy=\"26\" r=\"6\"/><circle cx=\"107.0\" cy=\"26\" r=\"6\"/><circle cx=\"157.0\" cy=\"26\" r=\"6\" class=\"ds-now\"/><circle cx=\"207.0\" cy=\"26\" r=\"6\"/><circle cx=\"257.0\" cy=\"26\" r=\"6\"/><circle cx=\"307.0\" cy=\"26\" r=\"6\"/><circle cx=\"357.0\" cy=\"26\" r=\"6\"/><circle cx=\"407.0\" cy=\"26\" r=\"6\"/><circle cx=\"457.0\" cy=\"26\" r=\"6\"/><circle cx=\"507.0\" cy=\"26\" r=\"6\"/><circle cx=\"557.0\" cy=\"26\" r=\"6\"/></svg></div>",
+      "css": ".ds-wall-z { --g: var(--tomato, oklch(0.69 0.19 34)); --i: var(--ink, oklch(0.21 0.06 318)); background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body, \"Atkinson Hyperlegible\", sans-serif); } .ds-striplabel { font-size: 0.9375rem; margin: 0 0 0.4rem; max-width: 62rem; } .ds-strip { display: block; width: 100%; max-width: 614px; height: 3.25rem; overflow: visible; } .ds-strip line { stroke: var(--i); stroke-width: 2px; } .ds-strip circle { fill: var(--i); stroke: var(--i); stroke-width: 2px; } .ds-strip circle.ds-now { fill: var(--g); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Please-Touch Hall",
+    "overview": "The hub is a hands-on science-museum exhibit hall. Each screen-tall section is a flat enamel wall in two colours, and a single plate of sand stays fixed in the viewport while the walls scroll past behind it. The sand re-forms into a new figure at each of twenty stops and takes the ink colour of whichever wall is behind it. Text lives on ruled placards that sit to one side so the plate always has room.\n\nThe personality is friendly, loud and plain-spoken: heavy grotesque headlines, a legibility face for everything else, drawn diagrams with arrows where another site would write instructions. Density is low. One placard per stop, one button per exhibit. Nothing glows, nothing floats, nothing fades in tints; a thing is either the wall colour or the ink colour.\n\nThis system covers the hub and every surface built inside the hall. `skyline/` (Sixteen Storeys) is the first: an instrument wall, one cobalt wall with cream ink that fills the viewport with a playable line drawing where the hub has its sand plate. `marbling/` (Marbling) is the second: the same instrument wall in cream with cobalt ink, its drawing a tray of flat pigment. Three more instrument walls follow and share a shorter chrome: `orrery/` (Orrery), aubergine with yellow ink, a ruled plan of the planets over a strip of the sky; `tilt/` (Tilt), tomato with aubergine ink, a maze cut to the window; and `drape/` (Drape), aubergine with cream ink, a sheet of cloth drawn thread by thread. `pinball/` (Pinball) is cobalt with cream ink, a table drawn as a flat plan under a backglass that merges the title and the readout. The six newest keep the short chrome: `strider/` (Strider), cream with cobalt ink, a workbench for one leg of a walking linkage beside a small walker built from the same numbers; `sundial/` (Sundial), yellow with aubergine ink, where the wall itself is the dial; `harmonograph/` (Harmonograph), cobalt with cream ink, where the wall is the paper for a figure drawn by two pendulums; `ripple/` (Ripple Tank), yellow with aubergine ink, where the whole wall is the water, seen from straight above; `zoetrope/` (Zoetrope), tomato with aubergine ink, a turntable in flat silhouette under a lamp that flashes, with one turn of it ruled out flat in the rail; and `ferry/` (Ferry), cobalt with cream ink, a two-minute game played on a navigator's diagram of a river seen from above, with one yellow boat. `hall/` (The hall, on foot) is the same hall stood up and walked in first person: a yellow yard with one open-fronted pavilion per project, sixteen as shipped, each in its wall's two colours. The sibling folders (`neon-district/`, `thermal/`, `murmuration/`, `tracer-65/`) are separate worlds with their own looks and are not governed by it; `tracer-65/` keeps its own DESIGN.md, and the `thermal/` and `murmuration/` HUDs borrow the two typefaces and the bordered chip from here.",
+    "keyCharacteristics": [
+      "Flat enamel walls, two colours each: one ground, one ink.",
+      "One fixed sand plate that changes figure and ink as the hall scrolls.",
+      "Outlined placards (2px ink rule, 6px corners) held to one side of the plate.",
+      "Extra-bold grotesque headlines over an 18px legibility face.",
+      "Controls taught by drawn pictograms, keycaps and arrows, each with a plain label.",
+      "State shown by swapping the wall's two colours, never by a third; a lasting choice takes a second ink ring.",
+      "An exhibit inside the hall is one wall: a full-viewport drawing under a title placard, a readout and a control rail.",
+      "Pigment, the hall's own enamels used as paint, only inside a tray drawing and on the swatches that choose it.",
+      "One playing piece per game wall may wear a pigment of its own, chosen to hold against both the ground and the ink, so it is never lost in its drawing; nothing else may.",
+      "The hall can also be walked: pavilions in perspective, every edge ruled in the pavilion's ink.",
+      "Motion has mass: staggered, damped, and off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Enamel Rule",
+        "body": "Every wall owns exactly one ground and one ink. Text, rules, borders, button fills, slider tracks, focus rings, selection, the readout, the sand and anything drawn on that wall are one of those two colours and nothing else: no third accent, no tint, no opacity step, no gradient. There are three named exceptions and no others: a captured screenshot of an exhibit, which keeps its own colours inside an ink-ruled frame; pigment, under the Pigment Rule; and the one playing piece of a game wall, under the Playing Piece Rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pigment Rule",
+        "body": "On a wall whose drawing is a tray of paint, the hall's enamels may appear as pigment. This is its own exception, separate from the screenshot one. Pigment appears in two places only: inside the tray canvas, and on the swatches that choose it (five on the Marbling wall: aubergine, cobalt, tomato, yellow, and cream as clear water). It is flat and comes from the five colour tokens: never a new colour, a gradient, a glow or a blur. Every other mark on the wall stays the wall's ground and ink, including each swatch's border, the title, the rail, the readout, the focus ring and the keyboard marker. Which pigment is chosen is shown by a second ring in the wall's ink, never by a third colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Playing Piece Rule",
+        "body": "On a wall whose drawing is a game with one piece the visitor plays, that piece alone may take a pigment from outside the wall's pair: one playing piece per game wall, in one pigment chosen to hold against both the ground and the ink. Three are shipped. Tilt's ball is Placard Cream on the tomato wall, whose ink is aubergine. Pinball's ball is Sunflower Yellow on the cobalt wall, because cream is that wall's ink and a cream ball would be one more cream solid among the table's. Ferry's boat is Sunflower Yellow on the same pairing and for the same reason: every other mark on its river is a cream line. Each ball carries one band in Aubergine Ink so its roll can be seen; on Tilt that is the wall's ink, and on Pinball it belongs to the piece. The boat does not roll and carries no band: it is one flat hull, pointed at the bow, so its heading reads from its shape. The fixed things in such a drawing are flat ink solids, or on Ferry ink lines, so a piece in the ink would vanish against every one of them and a piece in the ground could not be seen at all; the pigment is there so the piece is never lost. It comes from the five colour tokens, it is flat, there is one of it, and it stays inside the canvas: no control, placard, readout, ring or marker takes its colour, and nothing else in the drawing does. A wall with no such piece has no claim on this exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shipped Pairings Rule",
+        "body": "Seven pairings are in use across the hub's nineteen walls, written ground with ink: yellow with aubergine on four (the entrance wall, Sundial, Ripple Tank, and the wall on how the exhibits are made), cobalt with cream on five (Neon District, Sixteen Storeys, Pinball, Harmonograph and Ferry), cream with cobalt on three (Thermal, Marbling and Strider), tomato with aubergine on three (Tracer 65, Tilt and Zoetrope), aubergine with tomato on one (Murmuration), aubergine with yellow on two (Orrery and the close), and aubergine with cream on one (Drape). Yellow with aubergine is the entrance's pairing, and Sundial and Ripple Tank are the two exhibit walls that take it. Each instrument wall is a single wall in the same pair as its stop in the hall: Sixteen Storeys cobalt with cream, Marbling cream with cobalt, Orrery aubergine with yellow, Sundial yellow with aubergine, Tilt tomato with aubergine, Pinball cobalt with cream, Drape aubergine with cream, Strider cream with cobalt, Harmonograph cobalt with cream, Ripple Tank yellow with aubergine, Zoetrope tomato with aubergine, Ferry cobalt with cream. In the hall on foot every pavilion is built in the pair of its project's wall, the yard is yellow with aubergine, and the page's own chrome takes the pair of wherever the visitor is standing. Neighbouring exhibit walls are often the same two enamels swapped. A component never hard-codes a colour; it reads the ground and ink of the wall it sits on, so it inverts correctly on every wall. A canvas drawing reads the same two values from the page when it loads.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inversion Rule",
+        "body": "State is shown by swapping the wall's two colours and by nothing else. A hovered button, a selected run of text, a laid drum tile, a sounding tower and the latest flash on Zoetrope's Turn Strip are the same move: what was ground becomes ink, and what was ink becomes ground. Nothing is marked active with a third colour, a tint or an opacity step. A choice that stays set on a control of a rail (a chosen swatch, a chosen ratio chip, a switch that is on) is not a filled state either; it takes the second ring described under Components. A mark on a drawing that is chosen may take both: Strider's chosen Letter Chip is filled, as a laid tile is, and ringed. A Dropper on Ripple Tank is the one control that answers the hand without inverting: it stays ink and takes a ring (see Droppers).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "Bricolage Grotesque at 800 for headings, buttons and the wordmark; Atkinson Hyperlegible for everything else. No third face, no italics, no light display weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight-Not-Colour Rule",
+        "body": "With only two colours on a wall, emphasis is carried by size and by 700 against 400: navigation links, inline links, spec-grid terms and labels are bold body text. Capitals appear only as literal key legends in the keycap diagram.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plate Gets Room Rule",
+        "body": "A placard never spans the wall. Text sits on one side or below, and the sand stays visible beside or above it at every stop. In the hall this is kept by measuring: the plate is fitted to the band each placard leaves free, so a placard that grows moves the plate instead of covering it. On an instrument wall the drawing is the plate: the title placard and the rail keep to their corners and the drawing's subject is framed clear of both; a drawing that is a field with no single subject runs edge to edge beneath them, and a piece the visitor moves over such a field is kept out from under the placards, as Ripple Tank's Droppers are. On a wall with the short chrome the subject is fitted, by measuring, to the band between the top row of chrome and the bottom one, or to the space beside the chrome where it stands in a column at one side. Where a canvas holds two views, as Strider's does, that band is divided between them.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "Nothing in the interface casts a shadow or glows. Separation is an outline and an opaque ground. A shadow that is the subject of a drawing, as the gnomon's is on Sundial, is a flat ink solid with a hard edge and answers to the drawing's rules, not to this one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Rule Weight Rule",
+        "body": "Every ruled line in the interface is 2px solid ink. Lists and spec grids are separated by full-width rules, never by tinted rows or boxes inside boxes. A slider track and the edges of a drawn object are the same weight. Two thinner lines are sanctioned, each because its drawing is too dense to hold 2px. The threads of Drape's cloth are 1.25px, because the sheet is a mesh of thousands of threads and at 2px it would close up into a solid. The rail, its pin ticks and the floor outline on that same wall stay at 2px. Harmonograph's figure is one line ruled at 1.5px, because a pen trace this dense clots at 2px; its two tracks and their end ticks stay at 2px. There are no others: the Orrery's orbits and its dashed sight lines are ruled at 2px like everything else. Nor is a line ever made heavier to pick it out: the chosen bar on Strider is ruled double, two 2px lines, and the tick that marks Jansen's length on its slider track is 2px wide.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Opaque Grain Rule",
+        "body": "Sand is opaque dots in the wall's ink. No additive blending, bloom, trails or glow, and no colour of its own.",
+        "section": "components"
+      },
+      {
+        "name": "The Second Ring Rule",
+        "body": "A control that stays chosen (the selected ink swatch, the chosen ratio chip, a switch that is on) is marked by a second ring: 2px of the wall's ink standing 3px outside the control's own border, with ground showing between. The same ring marks a body in a drawing that is picked, and only that: on the Orrery, the picked planet and its mark on the Sky Strip. Earth, which is read from and not picked, is drawn as a thick ring of its own. On a rail it is never a fill, so a rail never gains a second filled button; Strider's chosen Letter Chip, a mark on the drawing, is filled and ringed, and it is not a colour, so it holds on any wall and beside any pigment. Ripple Tank's Droppers borrow the ring for a second use: a Dropper wears it only while it is under the hand (on hover, in hand, on focus), 0.5rem out on the piece's moat. A Dropper has no chosen state, so the two uses never meet on one control.",
+        "section": "components"
+      },
+      {
+        "name": "The Mass Rule",
+        "body": "Movement settles, and nothing in the interface bounces. The sand is damped and staggered, interface transitions ease out over 0.25s, and only colour, border colour and a 2px press are animated in the interface. A struck object in a drawing may spring: it overshoots, comes to rest, and stays still under reduced motion. A dropped ink spreads and settles without overshoot. A tipped board eases toward the hand, a view that changes scale eases by ratio, a struck bumper swells for an instant and returns, and a slingshot's edge fattens for a tenth of a second when it kicks. An inversion that marks a beat switches on the beat, without a fade. A picture held under a flashing lamp is replaced whole at each flash, never tweened and never darkened, as on Zoetrope. Marks on a river drift at the water's own speed, and the boat among them moves only as it is steered and carried, as on Ferry.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do give every new wall one ground and one ink, and let every component on it read those two values.",
+      "Do keep hall placards narrow (27rem to 44rem) and on one side, so the plate is visible at every stop.",
+      "Do fit the plate to the band its placard leaves free, by measuring the placard, and take the fit again when the placards can have moved.",
+      "Do build an exhibit inside the hall as one wall: a full-viewport drawing, a title placard (on a new wall the short form, name and link back on one row), the readout, and a control rail. Where a game's score is the headline, the title and the readout may be one backglass.",
+      "Do put the instruction first in the rail's status line on a wall whose title placard carries none, and let the news replace it.",
+      "Do fit a wall's drawing to the band its chrome leaves free, by measuring the chrome.",
+      "Do show state by swapping the wall's two colours: outline for unset, ink fill for set, inverted for sounding.",
+      "Do give a control rail at most one primary button, the action the wall exists for, and make every other action a ghost.",
+      "Do mark a chosen swatch or ratio chip, a switch that is on or a picked body in a drawing with the second ring (2px ink, 3px out, ground between), and draw a body that is only read from in a form of its own, as Earth is a thick ring.",
+      "Do keep pigment inside the tray canvas and on its swatches, and rule every swatch in the wall's ink.",
+      "Do let the controls size a rail and give the status line the rail's width without letting it set that width.",
+      "Do draw objects as 2px ink edges on flat ground-coloured faces, or as flat ink solids, with both colours read from the page.",
+      "Do pick out a chosen line in a drawing by ruling it double at 2px, and dash at 2px what is traced rather than built: a path, a sight line, a predicted track, an empty plot.",
+      "Do draw a push or a flow on a drawing as a 2px ink arrow with a barbed head, as long as it is strong, and set arrows tip to tail where one adds to another (Ferry).",
+      "Do pin the words of a drawing as page text in Label type. Sundial's Hour Numerals, in the display face at the Title size, are the one exception.",
+      "Do give a game wall's one playing piece a pigment from the five tokens that holds against both the wall's ground and its ink (cream on Tilt, yellow on Pinball and on Ferry), and keep it flat, single and inside the canvas.",
+      "Do announce changes through the rail's status line, and leave a readout that changes on every beat unannounced.",
+      "Do start a game's clock with the visitor's first move, hold it while the window is not in use, and make a press that would throw the game away ask twice (Pinball, Ferry).",
+      "Do draw the focus ring inside the edge of a full-viewport canvas (8px in, square corners), on an 11px band of ground where the drawing carries colour.",
+      "Do keep a piece the visitor moves over a field drawing inside the window and out from under the placards, and give it a moat of ground and a band of ground under its focus ring (Ripple Tank's Droppers).",
+      "Do hold a picture lit by a flashing lamp still between flashes and replace it whole at each one; keep the drawing small (640px tall at most), cap its speed, give its rail a Stop and start it stopped under reduced motion (Zoetrope).",
+      "Do mark the current step of a ruled diagram with an open dot among solid ones, as the Turn Strip marks the latest flash.",
+      "Do back a keyboard marker with the ground colour on any drawing that carries pigment or a dense mesh of ink lines.",
+      "Do separate with 2px ink rules and outlines, and use 6px corners on placards, buttons and chips, 4px on images.",
+      "Do set headings, buttons and the wordmark in Bricolage Grotesque 800 and everything else in Atkinson Hyperlegible at 400 or 700.",
+      "Do teach controls with drawn outline diagrams that carry a label and a text alternative: keycaps for an exhibit played with keys, three pictograms for one played by gesture.",
+      "Do show an exhibit with real captures from the running build, framed in the wall's ink.",
+      "Do give a new stop its own sand figure, its own readout name and its own note.",
+      "Do keep every navigation link reachable on phones by dropping the list to a row of its own.",
+      "Do honour reduced motion by snapping the figure and removing shake, sway and spring."
+    ],
+    "donts": [
+      "Don't add a third colour, a tint, an opacity step or a gradient to a wall. Screenshots, pigment under the Pigment Rule, and one playing piece under the Playing Piece Rule are the only exceptions.",
+      "Don't give the readout, the sand or the plate frame a fixed colour; each takes the pair of the wall under it.",
+      "Don't use shadows, blurs, glows or additive particles anywhere in the hall. A cast shadow that is the subject of a drawing, as on Sundial, is a flat ink solid and is not one of these.",
+      "Don't use pure black or pure white; the darkest value is Aubergine Ink and the lightest is Placard Cream.",
+      "Don't nest placards or box items inside a placard; use ruled rows.",
+      "Don't let a placard span the full wall on desktop or cover the plate or the subject of an instrument's drawing.",
+      "Don't place the plate by fixed fractions of the viewport; a placard that grows would cover it.",
+      "Don't show a selection or an on state with a third colour, or with a second filled button on a rail.",
+      "Don't put pigment on a title, a rail, a readout, a border, a focus ring or a marker, or use it on a wall that has no tray. A playing piece is not pigment and answers to its own rule.",
+      "Don't give a wall a second playing piece, or let the playing piece's colour reach a control, a placard, the readout or any other mark in the drawing.",
+      "Don't rule a line thinner than 2px, except the threads of a mesh or a pen trace too dense to hold that weight (Drape's 1.25px, Harmonograph's 1.5px); orbits and sight lines are not such lines. Don't rule one heavier than 2px to mark a choice either.",
+      "Don't let a point on a wall flash more than twice a second. Zoetrope's turntable, inside the bounds recorded with its drawing, is the one exception.",
+      "Don't light, shade or texture a drawn object; its faces are the ground and its edges are the ink, or it is a flat ink solid.",
+      "Don't carry the sibling worlds' looks (`neon-district/`, `thermal/`, `murmuration/`, `tracer-65/`) into the hall, or apply these rules to their canvases."
+    ]
+  }
+}

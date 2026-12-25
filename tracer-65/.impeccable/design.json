@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T22:39:48+00:00",
+  "title": "Design System: Tracer 65",
+  "extensions": {
+    "colorMeta": {
+      "safety-orange": {
+        "role": "primary",
+        "displayName": "Safety Orange",
+        "canonical": "oklch(0.74 0.185 52)",
+        "tonalRamp": [
+          "oklch(0.15 0.074 52)",
+          "oklch(0.27 0.13 52)",
+          "oklch(0.39 0.167 52)",
+          "oklch(0.51 0.185 52)",
+          "oklch(0.63 0.185 52)",
+          "oklch(0.75 0.167 52)",
+          "oklch(0.87 0.092 52)",
+          "oklch(0.95 0.037 52)"
+        ]
+      },
+      "plotting-pen": {
+        "role": "secondary",
+        "displayName": "Plotting Pen Blue",
+        "canonical": "oklch(0.45 0.2 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.08 262)",
+          "oklch(0.27 0.14 262)",
+          "oklch(0.39 0.18 262)",
+          "oklch(0.51 0.2 262)",
+          "oklch(0.63 0.2 262)",
+          "oklch(0.75 0.18 262)",
+          "oklch(0.87 0.1 262)",
+          "oklch(0.95 0.04 262)"
+        ]
+      },
+      "drafting-ink": {
+        "role": "neutral",
+        "displayName": "Drafting Ink",
+        "canonical": "oklch(0.2 0.025 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.01 60)",
+          "oklch(0.27 0.017 60)",
+          "oklch(0.39 0.023 60)",
+          "oklch(0.51 0.025 60)",
+          "oklch(0.63 0.025 60)",
+          "oklch(0.75 0.023 60)",
+          "oklch(0.87 0.013 60)",
+          "oklch(0.95 0.005 60)"
+        ]
+      },
+      "datasheet-page": {
+        "role": "neutral",
+        "displayName": "Datasheet Page",
+        "canonical": "oklch(0.985 0.003 90)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 90)",
+          "oklch(0.27 0.002 90)",
+          "oklch(0.39 0.003 90)",
+          "oklch(0.51 0.003 90)",
+          "oklch(0.63 0.003 90)",
+          "oklch(0.75 0.003 90)",
+          "oklch(0.87 0.002 90)",
+          "oklch(0.95 0.001 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The product name on the cover, once per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on the cover field and each sheet."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Callout names and button labels."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Cover sentence, scrolling asides, sheet openers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and table descriptions, 60ch maximum."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions and hints."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Row headers, readout names, title block field names."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Figures with units, tabular, right-aligned in tables."
+      },
+      "data-small": {
+        "displayName": "Data small",
+        "purpose": "Callout specs and drawing dimensions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve for every state transition."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Button colour inversion."
+      },
+      {
+        "name": "press",
+        "value": "0.1s",
+        "purpose": "Hold button 4px drop."
+      },
+      {
+        "name": "reveal",
+        "value": "0.3s",
+        "purpose": "Callouts, leaders and the dimension label fading in or out."
+      },
+      {
+        "name": "explode",
+        "value": "scroll-linked, smoothstep, 0.09 stagger per layer",
+        "purpose": "Layers separate on the vertical axis only, top layer first."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cover Button",
+      "kind": "button",
+      "refersTo": "button-cover",
+      "description": "The primary action on the orange cover.",
+      "html": "<div class=\"ds-cover\"><a class=\"ds-btn-cover\" href=\"#\">Test the switch</a></div>",
+      "css": ".ds-cover{background:var(--orange);padding:1.5rem}.ds-btn-cover{display:inline-block;color:var(--orange);padding:.7rem 1.2rem .6rem;background:var(--ink);border:3px solid var(--ink);border-radius:0;font:800 1.5rem/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),transform .1s cubic-bezier(.16,1,.3,1);}.ds-btn-cover:hover{background:var(--orange);color:var(--ink)}.ds-btn-cover:focus-visible{outline:3px solid var(--ink);outline-offset:4px}"
+    },
+    {
+      "name": "Hold Button",
+      "kind": "button",
+      "refersTo": "button-press",
+      "description": "The instrument button on a sheet; turns pen blue while held.",
+      "html": "<button class=\"ds-btn-press\" type=\"button\">Press and hold</button>",
+      "css": ".ds-btn-press{color:var(--page);padding:1.1rem 1.6rem .95rem;background:var(--ink);border:3px solid var(--ink);border-radius:0;font:800 1.5rem/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),color .2s cubic-bezier(.16,1,.3,1),transform .1s cubic-bezier(.16,1,.3,1);font-size:2rem}.ds-btn-press:hover{background:var(--page);color:var(--ink)}.ds-btn-press:active{transform:translateY(4px);background:var(--pen);border-color:var(--pen);color:var(--page)}.ds-btn-press:focus-visible{outline:3px solid var(--ink);outline-offset:4px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Cover navigation row; hover draws a fine rule.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">toaspire</a><ul><li><a href=\"#\">Layers</a></li><li><a href=\"#\">Force curve</a></li><li><a href=\"#\">Specification</a></li></ul></nav>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;background:var(--orange);color:var(--ink);padding:1.25rem;font:700 1.125rem/1.5 'Sofia Sans',sans-serif}.ds-nav ul{display:flex;gap:2.25rem;list-style:none;margin:0;padding:0}.ds-nav a{color:inherit;text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:.2rem;transition:border-color .25s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover{border-color:currentColor}.ds-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}"
+    },
+    {
+      "name": "Datasheet Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "White page inset in the orange ground by a heavy ink border.",
+      "html": "<div class=\"ds-sheet-wrap\"><div class=\"ds-sheet\"><h2>Concept specification</h2><p>Every figure below describes the drawing on this page.</p></div></div>",
+      "css": ".ds-sheet-wrap{background:var(--orange);padding:1.5rem}.ds-sheet{background:var(--page);color:var(--ink);border:3px solid var(--ink);padding:2rem;font:400 1.25rem/1.4 'Sofia Sans',sans-serif}.ds-sheet h2{font:800 3.5rem/.86 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;margin:0}.ds-sheet p{margin:1rem 0 0;max-width:60ch}"
+    },
+    {
+      "name": "Numbered Callout",
+      "kind": "custom",
+      "refersTo": "callout",
+      "description": "Margin callout for one layer of the exploded drawing.",
+      "html": "<div class=\"ds-callout\"><i>3</i><b>Plate</b><span>drop-in, 1.5 mm</span></div>",
+      "css": ".ds-callout{background:var(--orange);color:var(--ink);width:13.6rem;padding:.2rem 0 .2rem .6rem;border-left:3px solid var(--ink);line-height:1.2}.ds-callout b{display:block;font:800 1.5rem/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase}.ds-callout i{float:left;width:1.5rem;height:1.5rem;margin-right:.45rem;border:1.5px solid var(--ink);border-radius:50%;font:400 .6875rem/1.4rem 'Martian Mono',monospace;text-align:center}.ds-callout span{font:400 .75rem/1.35 'Martian Mono',monospace}"
+    },
+    {
+      "name": "Readout",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Live values beside the hold button: bold label, blue mono value, ink unit.",
+      "html": "<dl class=\"ds-readout\"><div><dt>Travel</dt><dd><output>1.20</output> mm</dd></div><div><dt>Force</dt><dd><output>63</output> gf</dd></div><div><dt>Contact</dt><dd><output>open</output></dd></div></dl>",
+      "css": ".ds-readout{display:grid;grid-template-columns:repeat(3,8.5rem);margin:0;background:var(--page);color:var(--ink);padding:1.25rem 0 0;border-top:3px solid var(--ink)}.ds-readout dt{font:700 .875rem/1.2 'Sofia Sans',sans-serif}.ds-readout dd{margin:.15rem 0 0;font:400 1rem/1.2 'Martian Mono',monospace;font-variant-numeric:tabular-nums}.ds-readout output{color:var(--pen)}"
+    },
+    {
+      "name": "Specification Table",
+      "kind": "custom",
+      "refersTo": "table-row",
+      "description": "Label, description, right-aligned mono figure; heavy top rule, fine row rules.",
+      "html": "<table class=\"ds-spec\"><tbody><tr><th scope=\"row\">Key pitch</th><td>Standard</td><td class=\"ds-num\">19.05 mm</td></tr><tr><th scope=\"row\">Plate</th><td>Aluminium, drops into the tray</td><td class=\"ds-num\">1.5 mm</td></tr></tbody></table>",
+      "css": ".ds-spec{width:100%;border-collapse:collapse;border-top:3px solid var(--ink);background:var(--page);color:var(--ink);font:400 1.125rem/1.5 'Sofia Sans',sans-serif}.ds-spec th,.ds-spec td{text-align:left;padding:.7rem 1rem .7rem 0;border-bottom:1.5px solid var(--ink);vertical-align:baseline}.ds-spec th{width:8.5rem;font:700 .875rem/1.2 'Sofia Sans',sans-serif}.ds-spec .ds-num{font:400 .9375rem/1.3 'Martian Mono',monospace;text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "titleblock-cell",
+      "description": "Drafting title block used as the page footer.",
+      "html": "<dl class=\"ds-tb\"><div class=\"ds-wide\"><dt>Title</dt><dd>Tracer 65, general arrangement and switch curve</dd></div><div><dt>Unit</dt><dd class=\"ds-fig\">1 u = 19.05 mm</dd></div><div><dt>Sheet</dt><dd class=\"ds-fig\">1 of 1</dd></div></dl>",
+      "css": ".ds-tb{display:grid;grid-template-columns:1fr 1fr;margin:0;border:3px solid var(--ink);background:var(--orange);color:var(--ink)}.ds-tb div{padding:.6rem .8rem .7rem;border-right:1.5px solid var(--ink)}.ds-tb div:last-child{border-right:0}.ds-tb .ds-wide{grid-column:1/-1;border-right:0;border-bottom:1.5px solid var(--ink)}.ds-tb dt{font:700 .875rem/1.2 'Sofia Sans',sans-serif}.ds-tb dd{margin:.2rem 0 0;font:400 .9375rem/1.35 'Sofia Sans',sans-serif}.ds-tb dd.ds-fig{font:400 .875rem/1.35 'Martian Mono',monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Component Data Book",
+    "overview": "The page is the kind of book a parts maker prints for engineers: a loud single-colour cover, a general-arrangement drawing, white datasheet pages with a measured curve and a specification table, and a drawing title block at the back. The cover and the exploded view sit directly on safety orange. The keyboard is drawn live in black line with hidden lines removed; faces exist only to hide the lines behind them, so nothing is lit, shaded or textured.\n\nDensity follows the book. The cover is one title, one sentence, one action and a drawing. The exploded view gives the drawing the whole screen and pushes text to a narrow left column and a ruled margin of numbered callouts. The datasheet pages are denser: ruled tables, a plotted grid, monospace figures. There are four colours in total and each has one job.\n\nMotion is mechanical. Layers separate on the vertical axis only, top layer first, driven by scroll position. Keys travel straight down. The pen moves at the speed of the press. State changes use one ease-out curve over 0.2 to 0.3 seconds.",
+    "keyCharacteristics": [
+      "Four colours: orange ground, ink line, white page, one blue pen.",
+      "Two line weights everywhere: heavy (3px) for outlines and section rules, fine (1.5px) for detail and row rules.",
+      "Condensed capitals for titles, a plain grotesque for reading, monospace only for figures.",
+      "Square boxes with ink borders. No shadows, gradients or shading.",
+      "Every table, readout and callout snaps to one 8.5rem column."
+    ],
+    "rules": [
+      {
+        "name": "The One Pen Rule",
+        "body": "Blue appears only where a value is being measured or has just been measured. Static figures in the specification table are ink. If nothing on screen is live, nothing is blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Faces Hide Lines Rule",
+        "body": "A filled surface in the drawing takes the colour of the ground behind it (orange, or page white for the key under test). Fill is occlusion, never tone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures Only Rule",
+        "body": "Martian Mono is used for numbers with units and for values an instrument would print. Sentences, labels and navigation are never set in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Capitals Are Titles Rule",
+        "body": "Uppercase belongs to the condensed face. Labels and field names in Sofia Sans stay sentence case at weight 700.",
+        "section": "typography"
+      },
+      {
+        "name": "The Occlusion Rule",
+        "body": "Text placed over the drawing carries a patch of the ground colour behind it (the layer heading and its paragraph, the dimension label), so it hides the lines like any other face.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep to the four colours and give blue only to live measurement.",
+      "**Do** draw every border and rule in ink at one of two weights: 3px heavy or 1.5px fine.",
+      "**Do** set titles in Sofia Sans Extra Condensed 800, uppercase, line-height 0.86, letter-spacing 0.",
+      "**Do** set numbers with units in Martian Mono with tabular figures, right-aligned in tables.",
+      "**Do** size table label columns, readouts and callouts from the 8.5rem column.",
+      "**Do** move parts on one axis only, staggered from the top layer down, and tie the motion to the visitor's scroll or press.",
+      "**Do** say on the page that figures and the curve are authored for a concept, wherever they appear."
+    ],
+    "donts": [
+      "**Don't** shade, light, texture or gradient the drawing. Fill is only for hiding lines.",
+      "**Don't** add shadows or blur to any surface. A sheet is set into the page by its border.",
+      "**Don't** round interface boxes. Circles are for balloons, the pen dot and the contact.",
+      "**Don't** set sentences, labels or navigation in the monospace face.",
+      "**Don't** put one sheet inside another, or place a white sheet over the live drawing.",
+      "**Don't** use blue for links, decoration or static figures."
+    ]
+  }
+}

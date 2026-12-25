@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tilt</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fb6340'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23220e29' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23220e29'/></svg>">
+<meta name="description" content="Tip the wall and roll the ball through a maze cut to fit your window. Skirt the holes, reach the rings, and the next board is larger.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="board" tabindex="0" role="application" aria-label="A tilting maze. Move the pointer, or press the arrow keys or W, A, S, D, to tip the board and roll the ball to the rings. Holes send the ball back to the start. R restarts the board."></canvas>
+
+<header class="panel intro">
+  <h1>Tilt</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<output class="readout" id="readout" aria-live="off">Board 1</output>
+<div class="panel rail">
+  <div class="controls">
+    <button class="btn ghost" id="restart" type="button">Restart board</button>
+    <button class="btn ghost switch" id="phone" type="button" aria-pressed="false" hidden>Phone tilt</button>
+  </div>
+  <p id="status" role="status">Tip the wall, and roll the ball to the rings.</p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

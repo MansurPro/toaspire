@@ -1,0 +1,69 @@
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2"); }
+
+/* The hall's five enamels; the page takes the two colours of whichever room you are standing in (set from main.js). */
+:root {
+  --yellow: oklch(0.87 0.175 92);
+  --ink: oklch(0.21 0.06 318);
+  --cobalt: oklch(0.42 0.2 266);
+  --cream: oklch(0.965 0.035 95);
+  --tomato: oklch(0.69 0.19 34);
+  --g: var(--yellow);
+  --i: var(--ink);
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Atkinson Hyperlegible", sans-serif;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --rule: 2px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--i); color: var(--g); }
+:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+
+#hall { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+#hall:focus-visible { outline-offset: -8px; border-radius: 0; box-shadow: inset 0 0 0 11px var(--g); }      /* the ring falls inside the canvas, on a band of ground so it holds over any pavilion */
+#stick { display: none; }
+
+.panel { position: fixed; z-index: 2; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: clamp(0.9rem, 1.6vw, 1.4rem); }
+.intro { top: var(--pad); left: var(--pad); width: min(23rem, calc(100% - var(--pad) * 2)); }
+h1 { font: 800 clamp(2.25rem, 5vw, 3.75rem)/0.95 var(--display); letter-spacing: -0.03em; margin: 0 0 0.6rem; text-wrap: balance; }
+.intro p + p { margin-top: 0.6rem; font-size: 0.9375rem; }
+
+.readout { position: fixed; z-index: 3; top: var(--pad); right: var(--pad); white-space: nowrap; min-width: 8.5rem; text-align: center; font: 700 0.9375rem/1 var(--body); background: var(--g); color: var(--i); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.6rem 0.8rem; }
+
+.plan { left: var(--pad); bottom: var(--pad); }
+.plan ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; max-width: 34rem; font-size: 0.9375rem; }
+.plan a, .plan button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-bottom: var(--rule) solid transparent; border-radius: 0; text-decoration: none; padding: 0.2rem 0; display: inline-flex; align-items: center; cursor: pointer; }
+.plan a:hover, .plan button:hover, .plan [aria-current] { border-color: currentColor; }
+.status { font-size: 0.9375rem; min-height: 1.5em; margin-top: 0.5rem; }
+/* Once you have walked off, the placard steps back to its name and the way out, so it stops covering the pictures. */
+.moved #how { display: none; }
+.moved .intro { width: auto; padding: 0.7rem 1rem; }
+.moved h1 { font-size: 1.375rem; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 0.2rem; }
+
+/* A short window: the title goes on one line so the placard stays clear of the pavilions on the horizon. */
+@media (max-height: 760px) and (min-width: 761px) {
+  h1 { font-size: 2.25rem; margin-bottom: 0.4rem; }
+  .intro { width: min(27rem, calc(100% - var(--pad) * 2)); padding: 0.9rem 1.1rem; }
+  .intro p + p { margin-top: 0.3rem; }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  #how { display: none; }                                                /* on a phone the status line under the list carries the instruction */
+  .intro { padding: 0.7rem 0.9rem; width: auto; right: auto; max-width: calc(100% - var(--pad) * 2 - 8.5rem - 0.75rem); }
+  h1 { font-size: 1.375rem; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 0.25rem; }
+  .intro p + p { margin-top: 0; }
+  .plan { right: var(--pad); padding: 0.6rem 0.8rem; }
+}
+@media (pointer: coarse) {
+  #stick { display: block; position: fixed; inset: 0; z-index: 1; touch-action: none; }
+  /* two ruled rings show where the thumbs go, until the first touch */
+  #stick::before, #stick::after { content: ""; position: absolute; bottom: 34%; width: 4.5rem; height: 4.5rem; border: var(--rule) solid var(--i); border-radius: 50%; }
+  #stick::before { left: 12%; } #stick::after { right: 12%; }
+  #stick.used::before, #stick.used::after { display: none; }
+  .plan a, .plan button { min-height: 44px; }
+}

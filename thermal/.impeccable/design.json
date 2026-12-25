@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T02:23:31+00:00",
+  "title": "Design System: Thermal",
+  "extensions": {
+    "colorMeta": {
+      "ring-amber": {
+        "role": "primary",
+        "displayName": "Ring Amber",
+        "canonical": "#ffb21a",
+        "tonalRamp": [
+          "oklch(0.15 0.067 77)",
+          "oklch(0.27 0.117 77)",
+          "oklch(0.39 0.15 77)",
+          "oklch(0.51 0.167 77)",
+          "oklch(0.63 0.167 77)",
+          "oklch(0.75 0.15 77)",
+          "oklch(0.87 0.083 77)",
+          "oklch(0.95 0.033 77)"
+        ]
+      },
+      "wingtip-orange": {
+        "role": "secondary",
+        "displayName": "Wingtip Orange",
+        "canonical": "#ff6a3d",
+        "tonalRamp": [
+          "oklch(0.15 0.077 37)",
+          "oklch(0.27 0.134 37)",
+          "oklch(0.39 0.172 37)",
+          "oklch(0.51 0.192 37)",
+          "oklch(0.63 0.192 37)",
+          "oklch(0.75 0.172 37)",
+          "oklch(0.87 0.096 37)",
+          "oklch(0.95 0.038 37)"
+        ]
+      },
+      "ring-cream": {
+        "role": "tertiary",
+        "displayName": "Ring Cream",
+        "canonical": "#fff1cf",
+        "tonalRamp": [
+          "oklch(0.15 0.019 88)",
+          "oklch(0.27 0.033 88)",
+          "oklch(0.39 0.042 88)",
+          "oklch(0.51 0.047 88)",
+          "oklch(0.63 0.047 88)",
+          "oklch(0.75 0.042 88)",
+          "oklch(0.87 0.023 88)",
+          "oklch(0.95 0.009 88)"
+        ]
+      },
+      "golden-horizon": {
+        "role": "tertiary",
+        "displayName": "Golden Hour Horizon",
+        "canonical": "#ffdcb0",
+        "tonalRamp": [
+          "oklch(0.15 0.028 73)",
+          "oklch(0.27 0.048 73)",
+          "oklch(0.39 0.062 73)",
+          "oklch(0.51 0.069 73)",
+          "oklch(0.63 0.069 73)",
+          "oklch(0.75 0.062 73)",
+          "oklch(0.87 0.035 73)",
+          "oklch(0.95 0.014 73)"
+        ]
+      },
+      "golden-mid": {
+        "role": "tertiary",
+        "displayName": "Golden Hour Mid Sky",
+        "canonical": "#8cc4ec",
+        "tonalRamp": [
+          "oklch(0.15 0.033 240)",
+          "oklch(0.27 0.057 240)",
+          "oklch(0.39 0.073 240)",
+          "oklch(0.51 0.081 240)",
+          "oklch(0.63 0.081 240)",
+          "oklch(0.75 0.073 240)",
+          "oklch(0.87 0.041 240)",
+          "oklch(0.95 0.016 240)"
+        ]
+      },
+      "golden-zenith": {
+        "role": "tertiary",
+        "displayName": "Golden Hour Zenith",
+        "canonical": "#2c6cb8",
+        "tonalRamp": [
+          "oklch(0.15 0.054 255)",
+          "oklch(0.27 0.095 255)",
+          "oklch(0.39 0.123 255)",
+          "oklch(0.51 0.136 255)",
+          "oklch(0.63 0.136 255)",
+          "oklch(0.75 0.123 255)",
+          "oklch(0.87 0.068 255)",
+          "oklch(0.95 0.027 255)"
+        ]
+      },
+      "dusk-horizon": {
+        "role": "tertiary",
+        "displayName": "Dusk Horizon",
+        "canonical": "#ff9a7a",
+        "tonalRamp": [
+          "oklch(0.15 0.052 38)",
+          "oklch(0.27 0.091 38)",
+          "oklch(0.39 0.117 38)",
+          "oklch(0.51 0.13 38)",
+          "oklch(0.63 0.13 38)",
+          "oklch(0.75 0.117 38)",
+          "oklch(0.87 0.065 38)",
+          "oklch(0.95 0.026 38)"
+        ]
+      },
+      "dusk-mid": {
+        "role": "tertiary",
+        "displayName": "Dusk Mid Sky",
+        "canonical": "#9a6aa8",
+        "tonalRamp": [
+          "oklch(0.15 0.043 318)",
+          "oklch(0.27 0.074 318)",
+          "oklch(0.39 0.096 318)",
+          "oklch(0.51 0.106 318)",
+          "oklch(0.63 0.106 318)",
+          "oklch(0.75 0.096 318)",
+          "oklch(0.87 0.053 318)",
+          "oklch(0.95 0.021 318)"
+        ]
+      },
+      "dusk-zenith": {
+        "role": "tertiary",
+        "displayName": "Dusk Zenith",
+        "canonical": "#2a2f6e",
+        "tonalRamp": [
+          "oklch(0.15 0.043 276)",
+          "oklch(0.27 0.075 276)",
+          "oklch(0.39 0.097 276)",
+          "oklch(0.51 0.108 276)",
+          "oklch(0.63 0.108 276)",
+          "oklch(0.75 0.097 276)",
+          "oklch(0.87 0.054 276)",
+          "oklch(0.95 0.022 276)"
+        ]
+      },
+      "night-horizon": {
+        "role": "tertiary",
+        "displayName": "Night Horizon",
+        "canonical": "#2c3c68",
+        "tonalRamp": [
+          "oklch(0.15 0.032 267)",
+          "oklch(0.27 0.055 267)",
+          "oklch(0.39 0.071 267)",
+          "oklch(0.51 0.079 267)",
+          "oklch(0.63 0.079 267)",
+          "oklch(0.75 0.071 267)",
+          "oklch(0.87 0.039 267)",
+          "oklch(0.95 0.016 267)"
+        ]
+      },
+      "night-mid": {
+        "role": "tertiary",
+        "displayName": "Night Mid Sky",
+        "canonical": "#151d46",
+        "tonalRamp": [
+          "oklch(0.15 0.031 271)",
+          "oklch(0.27 0.054 271)",
+          "oklch(0.39 0.07 271)",
+          "oklch(0.51 0.077 271)",
+          "oklch(0.63 0.077 271)",
+          "oklch(0.75 0.07 271)",
+          "oklch(0.87 0.039 271)",
+          "oklch(0.95 0.015 271)"
+        ]
+      },
+      "night-zenith": {
+        "role": "tertiary",
+        "displayName": "Night Zenith",
+        "canonical": "#070a20",
+        "tonalRamp": [
+          "oklch(0.15 0.019 273)",
+          "oklch(0.27 0.032 273)",
+          "oklch(0.39 0.042 273)",
+          "oklch(0.51 0.046 273)",
+          "oklch(0.63 0.046 273)",
+          "oklch(0.75 0.042 273)",
+          "oklch(0.87 0.023 273)",
+          "oklch(0.95 0.009 273)"
+        ]
+      },
+      "dawn-horizon": {
+        "role": "tertiary",
+        "displayName": "Dawn Horizon",
+        "canonical": "#ffc6a0",
+        "tonalRamp": [
+          "oklch(0.15 0.033 55)",
+          "oklch(0.27 0.058 55)",
+          "oklch(0.39 0.074 55)",
+          "oklch(0.51 0.082 55)",
+          "oklch(0.63 0.082 55)",
+          "oklch(0.75 0.074 55)",
+          "oklch(0.87 0.041 55)",
+          "oklch(0.95 0.016 55)"
+        ]
+      },
+      "dawn-mid": {
+        "role": "tertiary",
+        "displayName": "Dawn Mid Sky",
+        "canonical": "#9fb8e0",
+        "tonalRamp": [
+          "oklch(0.15 0.025 260)",
+          "oklch(0.27 0.045 260)",
+          "oklch(0.39 0.057 260)",
+          "oklch(0.51 0.064 260)",
+          "oklch(0.63 0.064 260)",
+          "oklch(0.75 0.057 260)",
+          "oklch(0.87 0.032 260)",
+          "oklch(0.95 0.013 260)"
+        ]
+      },
+      "dawn-zenith": {
+        "role": "tertiary",
+        "displayName": "Dawn Zenith",
+        "canonical": "#3a5fa8",
+        "tonalRamp": [
+          "oklch(0.15 0.05 263)",
+          "oklch(0.27 0.087 263)",
+          "oklch(0.39 0.112 263)",
+          "oklch(0.51 0.124 263)",
+          "oklch(0.63 0.124 263)",
+          "oklch(0.75 0.112 263)",
+          "oklch(0.87 0.062 263)",
+          "oklch(0.95 0.025 263)"
+        ]
+      },
+      "sunlight": {
+        "role": "tertiary",
+        "displayName": "Sunlight",
+        "canonical": "#ffe2b0",
+        "tonalRamp": [
+          "oklch(0.15 0.029 81)",
+          "oklch(0.27 0.05 81)",
+          "oklch(0.39 0.065 81)",
+          "oklch(0.51 0.072 81)",
+          "oklch(0.63 0.072 81)",
+          "oklch(0.75 0.065 81)",
+          "oklch(0.87 0.036 81)",
+          "oklch(0.95 0.014 81)"
+        ]
+      },
+      "moonlight": {
+        "role": "tertiary",
+        "displayName": "Moonlight",
+        "canonical": "#9fb4ff",
+        "tonalRamp": [
+          "oklch(0.15 0.044 272)",
+          "oklch(0.27 0.077 272)",
+          "oklch(0.39 0.099 272)",
+          "oklch(0.51 0.11 272)",
+          "oklch(0.63 0.11 272)",
+          "oklch(0.75 0.099 272)",
+          "oklch(0.87 0.055 272)",
+          "oklch(0.95 0.022 272)"
+        ]
+      },
+      "sand": {
+        "role": "tertiary",
+        "displayName": "Sand",
+        "canonical": "#ead9a0",
+        "tonalRamp": [
+          "oklch(0.15 0.03 93)",
+          "oklch(0.27 0.053 93)",
+          "oklch(0.39 0.068 93)",
+          "oklch(0.51 0.076 93)",
+          "oklch(0.63 0.076 93)",
+          "oklch(0.75 0.068 93)",
+          "oklch(0.87 0.038 93)",
+          "oklch(0.95 0.015 93)"
+        ]
+      },
+      "grass-light": {
+        "role": "tertiary",
+        "displayName": "Light Grass",
+        "canonical": "#86b96a",
+        "tonalRamp": [
+          "oklch(0.15 0.048 135)",
+          "oklch(0.27 0.085 135)",
+          "oklch(0.39 0.109 135)",
+          "oklch(0.51 0.121 135)",
+          "oklch(0.63 0.121 135)",
+          "oklch(0.75 0.109 135)",
+          "oklch(0.87 0.06 135)",
+          "oklch(0.95 0.024 135)"
+        ]
+      },
+      "grass-dark": {
+        "role": "tertiary",
+        "displayName": "Dark Grass",
+        "canonical": "#64a258",
+        "tonalRamp": [
+          "oklch(0.15 0.049 140)",
+          "oklch(0.27 0.086 140)",
+          "oklch(0.39 0.111 140)",
+          "oklch(0.51 0.123 140)",
+          "oklch(0.63 0.123 140)",
+          "oklch(0.75 0.111 140)",
+          "oklch(0.87 0.062 140)",
+          "oklch(0.95 0.025 140)"
+        ]
+      },
+      "rock": {
+        "role": "tertiary",
+        "displayName": "Rock",
+        "canonical": "#928a7c",
+        "tonalRamp": [
+          "oklch(0.15 0.009 82)",
+          "oklch(0.27 0.016 82)",
+          "oklch(0.39 0.02 82)",
+          "oklch(0.51 0.023 82)",
+          "oklch(0.63 0.023 82)",
+          "oklch(0.75 0.02 82)",
+          "oklch(0.87 0.011 82)",
+          "oklch(0.95 0.005 82)"
+        ]
+      },
+      "snow": {
+        "role": "tertiary",
+        "displayName": "Snow",
+        "canonical": "#f8f5ee",
+        "tonalRamp": [
+          "oklch(0.15 0.004 87)",
+          "oklch(0.27 0.007 87)",
+          "oklch(0.39 0.009 87)",
+          "oklch(0.51 0.01 87)",
+          "oklch(0.63 0.01 87)",
+          "oklch(0.75 0.009 87)",
+          "oklch(0.87 0.005 87)",
+          "oklch(0.95 0.002 87)"
+        ]
+      },
+      "sea-floor": {
+        "role": "tertiary",
+        "displayName": "Sea Floor",
+        "canonical": "#3f9c9a",
+        "tonalRamp": [
+          "oklch(0.15 0.035 193)",
+          "oklch(0.27 0.061 193)",
+          "oklch(0.39 0.078 193)",
+          "oklch(0.51 0.087 193)",
+          "oklch(0.63 0.087 193)",
+          "oklch(0.75 0.078 193)",
+          "oklch(0.87 0.044 193)",
+          "oklch(0.95 0.017 193)"
+        ]
+      },
+      "sea": {
+        "role": "tertiary",
+        "displayName": "Sea",
+        "canonical": "#2a93a4",
+        "tonalRamp": [
+          "oklch(0.15 0.038 211)",
+          "oklch(0.27 0.066 211)",
+          "oklch(0.39 0.085 211)",
+          "oklch(0.51 0.095 211)",
+          "oklch(0.63 0.095 211)",
+          "oklch(0.75 0.085 211)",
+          "oklch(0.87 0.047 211)",
+          "oklch(0.95 0.019 211)"
+        ]
+      },
+      "tree": {
+        "role": "tertiary",
+        "displayName": "Tree",
+        "canonical": "#3f7d4a",
+        "tonalRamp": [
+          "oklch(0.15 0.041 148)",
+          "oklch(0.27 0.071 148)",
+          "oklch(0.39 0.092 148)",
+          "oklch(0.51 0.102 148)",
+          "oklch(0.63 0.102 148)",
+          "oklch(0.75 0.092 148)",
+          "oklch(0.87 0.051 148)",
+          "oklch(0.95 0.02 148)"
+        ]
+      },
+      "bird": {
+        "role": "tertiary",
+        "displayName": "Bird",
+        "canonical": "#1d2b3a",
+        "tonalRamp": [
+          "oklch(0.15 0.013 251)",
+          "oklch(0.27 0.024 251)",
+          "oklch(0.39 0.03 251)",
+          "oklch(0.51 0.034 251)",
+          "oklch(0.63 0.034 251)",
+          "oklch(0.75 0.03 251)",
+          "oklch(0.87 0.017 251)",
+          "oklch(0.95 0.007 251)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.24 0.05 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.02 250)",
+          "oklch(0.27 0.035 250)",
+          "oklch(0.39 0.045 250)",
+          "oklch(0.51 0.05 250)",
+          "oklch(0.63 0.05 250)",
+          "oklch(0.75 0.045 250)",
+          "oklch(0.87 0.025 250)",
+          "oklch(0.95 0.01 250)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.97 0.03 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 85)",
+          "oklch(0.27 0.021 85)",
+          "oklch(0.39 0.027 85)",
+          "oklch(0.51 0.03 85)",
+          "oklch(0.63 0.03 85)",
+          "oklch(0.75 0.027 85)",
+          "oklch(0.87 0.015 85)",
+          "oklch(0.95 0.006 85)"
+        ]
+      },
+      "sky-veil": {
+        "role": "neutral",
+        "displayName": "Sky Veil",
+        "canonical": "oklch(0.78 0.08 235)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 235)",
+          "oklch(0.27 0.056 235)",
+          "oklch(0.39 0.072 235)",
+          "oklch(0.51 0.08 235)",
+          "oklch(0.63 0.08 235)",
+          "oklch(0.75 0.072 235)",
+          "oklch(0.87 0.04 235)",
+          "oklch(0.95 0.016 235)"
+        ]
+      },
+      "glider-white": {
+        "role": "neutral",
+        "displayName": "Glider White",
+        "canonical": "#fdfbf5",
+        "tonalRamp": [
+          "oklch(0.15 0.003 91)",
+          "oklch(0.27 0.006 91)",
+          "oklch(0.39 0.007 91)",
+          "oklch(0.51 0.008 91)",
+          "oklch(0.63 0.008 91)",
+          "oklch(0.75 0.007 91)",
+          "oklch(0.87 0.004 91)",
+          "oklch(0.95 0.002 91)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The game name on the start card."
+      },
+      "toast": {
+        "displayName": "Toast",
+        "purpose": "The floating event line."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every number in a chip, tabular."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "The start button."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Start card paragraphs and link; the chain note."
+      },
+      "legend": {
+        "displayName": "Legend",
+        "purpose": "The key legend chip."
+      },
+      "unit": {
+        "displayName": "Unit",
+        "purpose": "The word after each figure."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-invert",
+        "value": "background-color 0.2s, color 0.2s",
+        "purpose": "Start button hover."
+      },
+      {
+        "name": "toast-fade",
+        "value": "opacity 0.35s",
+        "purpose": "The toast fading out; it appears at once."
+      },
+      {
+        "name": "toast-hold",
+        "value": "2.4s",
+        "purpose": "How long a toast stays before fading."
+      },
+      {
+        "name": "day-part",
+        "value": "420s per phase, held for 55% then smoothstep to the next",
+        "purpose": "The sky turning through golden hour, dusk, night and dawn."
+      },
+      {
+        "name": "ring-pulse",
+        "value": "scale 1 +/- 0.04, sin(time * 5)",
+        "purpose": "Marks the next ring."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "720px"
+      },
+      {
+        "name": "touch",
+        "value": "(pointer: coarse)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Score Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Ring count with the chain or best-score note.",
+      "html": "<div class=\"ds-th-chip\"><b>7</b><small>rings</small><span class=\"ds-th-chain\">chain ×3</span></div>",
+      "css": ".ds-th-chip{display:inline-block;background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.5rem .8rem;font:400 1rem/1.4 'Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums}.ds-th-chip b{font:800 1.6rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.ds-th-chip small{font-size:.8125rem;margin-left:.25rem}.ds-th-chain{margin-left:.6rem;font-weight:700}"
+    },
+    {
+      "name": "Instrument Chip",
+      "kind": "chip",
+      "refersTo": "figure",
+      "description": "Speed, height and climb in one chip, each a figure then its unit.",
+      "html": "<div class=\"ds-th-inst\"><span><b>112</b><small>km/h</small></span><span><b>240</b><small>m</small></span><span><b>+1.8</b><small>m/s climb</small></span></div>",
+      "css": ".ds-th-inst{display:inline-flex;gap:1.1rem;background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.5rem .8rem;font:400 1rem/1.4 'Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums}.ds-th-inst b{font:800 1.6rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.ds-th-inst small{font-size:.8125rem;margin-left:.25rem}"
+    },
+    {
+      "name": "Compass Chip",
+      "kind": "chip",
+      "refersTo": "compass-needle",
+      "description": "An ink needle that turns to the next ring, with the distance.",
+      "html": "<div class=\"ds-th-compass\"><svg viewBox=\"-12 -12 24 24\" aria-hidden=\"true\"><path d=\"M0-10 7 8 0 4-7 8Z\" fill=\"currentColor\"/></svg><span><b>412</b><small>m to ring</small></span></div>",
+      "css": ".ds-th-compass{display:inline-flex;align-items:center;gap:.5rem;background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.5rem .8rem;font:400 1rem/1.4 'Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums}.ds-th-compass svg{width:2.2rem;height:2.2rem;rotate:-.6rad}.ds-th-compass b{font:800 1.6rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.ds-th-compass small{font-size:.8125rem;margin-left:.25rem}"
+    },
+    {
+      "name": "Key Legend",
+      "kind": "chip",
+      "refersTo": "chip-legend",
+      "description": "The key legend, bottom right; hidden at 720px and on touch.",
+      "html": "<div class=\"ds-th-keys\">S pull up · W push down · A D bank · M sound</div>",
+      "css": ".ds-th-keys{display:inline-block;background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.5rem .8rem;font:400 1rem/1.4 'Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums;font-size:.875rem}"
+    },
+    {
+      "name": "Start Button",
+      "kind": "button",
+      "refersTo": "button-start",
+      "description": "The one button; hover inverts ink and paper.",
+      "html": "<button class=\"ds-th-btn\" type=\"button\">Take off</button>",
+      "css": ".ds-th-btn{font:800 1.125rem/1 'Bricolage Grotesque',sans-serif;background:var(--ink,oklch(0.24 0.05 250));color:var(--paper,oklch(0.97 0.03 85));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.9rem 1.4rem;cursor:pointer;transition:background-color .2s,color .2s}.ds-th-btn:hover{background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250))}.ds-th-btn:focus-visible{outline:3px solid var(--ink,oklch(0.24 0.05 250));outline-offset:4px}"
+    },
+    {
+      "name": "Start Card",
+      "kind": "card",
+      "refersTo": "card-start",
+      "description": "The chip at card size, centred over a sky wash before take-off.",
+      "html": "<div class=\"ds-th-veil\"><div class=\"ds-th-card\"><h1>Thermal</h1><p>You have no engine. Height is your fuel: dive to gain speed, pull up to trade it back.</p><p><a href=\"#\">Back to the hall</a></p></div></div>",
+      "css": ".ds-th-veil{display:grid;place-items:center;padding:1.5rem;background:oklch(0.78 0.08 235)}.ds-th-card{background:var(--paper,oklch(0.97 0.03 85));color:var(--ink,oklch(0.24 0.05 250));border:2px solid var(--ink,oklch(0.24 0.05 250));border-radius:6px;padding:.5rem .8rem;font:400 1rem/1.4 'Atkinson Hyperlegible',sans-serif;font-variant-numeric:tabular-nums;width:min(30rem,calc(100% - 2rem));padding:1.75rem}.ds-th-card h1{font:800 clamp(3rem,10vw,5.5rem)/.9 'Bricolage Grotesque',sans-serif;letter-spacing:-.035em;margin:0 0 1rem}.ds-th-card p{margin:0 0 .75rem}.ds-th-card a{color:inherit}.ds-th-card a:focus-visible{outline:3px solid var(--ink,oklch(0.24 0.05 250));outline-offset:4px}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Floating event line on its own paper card; holds 2.4s, fades over 0.35s.",
+      "html": "<div class=\"ds-th-toast\">Thermal. Circle inside it to climb.</div>",
+      "css": ".ds-th-toast{background:#8cc4ec;padding:1.5rem;color:var(--ink,oklch(0.24 0.05 250));font:800 1.75rem/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-align:center;transition:opacity .35s}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paper Instrument Card",
+    "overview": "The page is a small glider in a big, simple sky. The world is flat-shaded and untextured: faceted islands in sand, two greens, rock and snow, a teal sea, white clouds made of a few rough spheres, and a white glider with orange wingtips. The sky is a three-colour gradient that turns through golden hour, dusk, night and dawn, seven minutes each, and the fog always takes the horizon's colour so land fades into sky.\n\nThe interface is a few paper cards pinned to the corners of that view, the way an instrument card is clipped to a cockpit. Each card is cream with a dark blue outline and holds large figures with small units. There are four of them and one line of floating text for events. The interface has two colours; everything else on screen belongs to the world.\n\nThe page borrows the collection's two typefaces, a heavy grotesque for figures and titles and a plain legible sans for words, but none of the hall's colours.",
+    "keyCharacteristics": [
+      "Two interface colours: ink on paper, on every chip, card and button.",
+      "One container: a paper chip with a 2px ink border and 6px corners. No shadows.",
+      "Figures large and heavy, units small and plain, always in that order.",
+      "A world of flat faces and plain colours, lit by one sun and one sky light, with no textures.",
+      "Colour that changes with the hour in the sky and fog, never in the interface.",
+      "One bright target: the next ring is amber, the rings after it pale cream."
+    ],
+    "rules": [
+      {
+        "name": "The Two Colour Interface Rule",
+        "body": "Chips, cards, text and the button use ink and paper and nothing else. No state, score or warning is shown by a third colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fog Is The Horizon Rule",
+        "body": "The fog colour is copied from the sky's horizon colour every frame, in every phase of the day. Distant land always fades into the sky it sits under.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figure Then Unit Rule",
+        "body": "A reading is a heavy Bricolage numeral followed by its unit in small Atkinson: `0 rings`, `0 m to ring`, `0 km/h`, `0 m`, `0.0 m/s climb`. All five readings follow it.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** build every piece of interface from the one chip: paper fill, 2px ink border, 6px corners.",
+      "**Do** keep the interface to ink and paper, and leave colour to the sky, land and rings.",
+      "**Do** set every reading as a Bricolage 800 figure followed by a small Atkinson unit, with tabular figures.",
+      "**Do** pin chips 1rem from the window corners and keep the middle of the view clear.",
+      "**Do** keep the world flat-shaded and untextured, one colour per face.",
+      "**Do** copy the horizon colour into the fog whenever the sky changes.",
+      "**Do** keep the next ring amber and unlit so it reads at every hour."
+    ],
+    "donts": [
+      "**Don't** add shadows, blur or gradients to chips or the card.",
+      "**Don't** bring the hall's wall colours or another page's palette into the chips or the scene.",
+      "**Don't** show state with a third interface colour.",
+      "**Don't** add textures, outlines or post-processing to the scene.",
+      "**Don't** make the corner chips interactive; they ignore the pointer."
+    ]
+  }
+}

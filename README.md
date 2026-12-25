@@ -1,0 +1,58 @@
+# toaspire
+
+Original browser 3D projects. Static files, no build step.
+
+    python3 -m http.server 8765      # then open http://127.0.0.1:8765/
+
+| Path | What it is |
+|---|---|
+| `index.html` | Hub page: a sand plate that re-forms as you scroll (`hub.js`, `hub.css`) |
+| `neon-district/` | Night-city driving game: courier jobs, fares, sprints, hot cars, police, ramps, drift, radio |
+| `thermal/` | Engine-less glider over endless procedural islands: rings, thermals, variometer |
+| `tracer-65/` | Product page for a concept keyboard: live hidden-line drawing, exploded view, playable force curve |
+| `murmuration/` | WebGPU flocking: up to 8,192 birds, brute-force neighbours in a compute pass, pointer as falcon |
+| `skyline/` | Sixteen Storeys: a step sequencer played by building towers; the tune lives in the URL |
+| `orrery/` | Where the planets are on any date from 1800 to 2050 (JPL's approximate elements), with a strip that unrolls the sky from Earth: evening, morning, or lost in the glare |
+| `sundial/` | The wall as a sundial: hour lines for any latitude, the real shadow for any moment, and why the clock disagrees with the sun |
+| `marbling/` | Paper-marbling tray: ink drops and comb strokes undone per pixel in one WebGL 2 shader, no simulation |
+| `tilt/` | Ball-in-a-maze game: the maze is generated to fill the window and the whole wall tips under the pointer, keys or a tilted phone |
+| `pinball/` | A pinball table as a flat plan: two flippers, three bumpers, lanes to light, own physics in 1/480 s steps |
+| `drape/` | Cloth made only of its threads: pull it, cut it with scissors, and the floor keeps what falls (own verlet physics) |
+| `strider/` | Workbench for Theo Jansen's walking linkage: crank one leg, change any bar's length, and a six-legged walker shows whether it still walks |
+| `ripple/` | Ripple tank from above: drag two droppers and rule in the quiet lines where their waves cancel |
+| `harmonograph/` | Pendulum drawing machine: two decaying swings at a chosen ratio wind a figure you can save |
+| `zoetrope/` | Turntable zoetrope: twelve balls, thirteen pegs and a lamp whose flashes freeze them or make them creep |
+| `ferry/` | Two-minute game: work a ferry across a current, with engine and current drawn as arrows and the true track dashed ahead |
+| `stool/` | Drafting sheet: one stool in plan, front, side and a turning view, with a cut list that follows your changes |
+| `hall/` | The hub again as a first-person walk: a yard with seventeen flat-coloured pavilions, one project framed in each |
+
+Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
+
+Reference sites are studied with [REA](https://github.com/morluto/rea) for techniques only (needs Node >= 22.23.4; `npx -y rea-agents@latest --help`). No code or assets are copied.
+
+## Studying a reference site with REA
+
+REA reads the scripts a page actually loads. Run it from a scratch folder, never from this one.
+
+    export PATH=~/.nvm/versions/node/v22.24.0/bin:$PATH
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --remote-debugging-port=9333 --user-data-dir=/tmp/rea-chrome --no-first-run <url> &
+    R="npx -y rea-agents@latest"; E=http://127.0.0.1:9333
+    $R list-browser-targets $E --format json            # copy the page's target id into T
+    $R inspect-web-page $E $T --include-script-sources --observation-ms 10000 \
+       --command-timeout-ms 120000 --detail complete --json > page-full.json
+    $R export-web-scripts page-full.json scripts --json  # then search ./scripts
+
+Use a throwaway Chrome profile as above, and close that Chrome when done. What we took from the first study (a three.js driving portfolio): merge static geometry into a few meshes, feed keyboard, gamepad and touch into one set of input actions, and move the car body and wheels with speed.
+
+## Adding a project to the hub
+
+1. Build it in its own folder with a `?test` self-check and a "Back to the hall" link.
+2. Capture one or two screenshots into `assets/img/` as WebP and record where they came from
+   (`impeccable embed-prompt <file> --prompt "Origin: ..."`).
+3. `index.html`: add a `<section class="sec sec-NAME" id="NAME" data-stop>` wall before `#made`, a link in the Exhibits menu at the top, and a button on the closing wall.
+4. `hub.css`: give the wall a ground/ink pair (`--g`, `--i`), add it to the flex rules, and flip the side of the walls after it so placards keep alternating.
+5. `hub.js`: write a figure generator that returns `[positions, sizes]`, add it to `figs` in page order, and add its name (`FIGURES`), its note (`NOTES`) and its height (`FIG_TOP`). The shader needs no change.
+6. `hall/`: add the project to `PAVILIONS` in `main.js` and to the list of places in `index.html` (the self-check compares the two). The fan of plots respaces itself.
+
+The sand plate keeps every figure in one float texture (a block of rows per figure, one texel per grain) and the shader looks each grain up by its index, so figures are not limited by vertex attributes. It needs WebGL 2.

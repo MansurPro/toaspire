@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T02:23:31+00:00",
+  "title": "Design System: Murmuration",
+  "extensions": {
+    "colorMeta": {
+      "horizon-orange": {
+        "role": "primary",
+        "displayName": "Horizon Orange",
+        "canonical": "#ff9a5c",
+        "tonalRamp": [
+          "oklch(0.15 0.057 51)",
+          "oklch(0.27 0.101 51)",
+          "oklch(0.39 0.129 51)",
+          "oklch(0.51 0.144 51)",
+          "oklch(0.63 0.144 51)",
+          "oklch(0.75 0.129 51)",
+          "oklch(0.87 0.072 51)",
+          "oklch(0.95 0.029 51)"
+        ]
+      },
+      "horizon-rose": {
+        "role": "secondary",
+        "displayName": "Horizon Rose",
+        "canonical": "#f0667a",
+        "tonalRamp": [
+          "oklch(0.15 0.068 14)",
+          "oklch(0.27 0.119 14)",
+          "oklch(0.39 0.153 14)",
+          "oklch(0.51 0.17 14)",
+          "oklch(0.63 0.17 14)",
+          "oklch(0.75 0.153 14)",
+          "oklch(0.87 0.085 14)",
+          "oklch(0.95 0.034 14)"
+        ]
+      },
+      "low-sun": {
+        "role": "secondary",
+        "displayName": "Low Sun",
+        "canonical": "#ffe2b0",
+        "tonalRamp": [
+          "oklch(0.15 0.029 81)",
+          "oklch(0.27 0.05 81)",
+          "oklch(0.39 0.065 81)",
+          "oklch(0.51 0.072 81)",
+          "oklch(0.63 0.072 81)",
+          "oklch(0.75 0.065 81)",
+          "oklch(0.87 0.036 81)",
+          "oklch(0.95 0.014 81)"
+        ]
+      },
+      "dusk-plum": {
+        "role": "tertiary",
+        "displayName": "Dusk Plum",
+        "canonical": "#8a4a92",
+        "tonalRamp": [
+          "oklch(0.15 0.052 323)",
+          "oklch(0.27 0.091 323)",
+          "oklch(0.39 0.117 323)",
+          "oklch(0.51 0.13 323)",
+          "oklch(0.63 0.13 323)",
+          "oklch(0.75 0.117 323)",
+          "oklch(0.87 0.065 323)",
+          "oklch(0.95 0.026 323)"
+        ]
+      },
+      "dusk-indigo": {
+        "role": "tertiary",
+        "displayName": "Dusk Indigo",
+        "canonical": "#2c2a66",
+        "tonalRamp": [
+          "oklch(0.15 0.041 281)",
+          "oklch(0.27 0.072 281)",
+          "oklch(0.39 0.092 281)",
+          "oklch(0.51 0.102 281)",
+          "oklch(0.63 0.102 281)",
+          "oklch(0.75 0.092 281)",
+          "oklch(0.87 0.051 281)",
+          "oklch(0.95 0.02 281)"
+        ]
+      },
+      "zenith-navy": {
+        "role": "tertiary",
+        "displayName": "Zenith Navy",
+        "canonical": "#12143a",
+        "tonalRamp": [
+          "oklch(0.15 0.029 276)",
+          "oklch(0.27 0.051 276)",
+          "oklch(0.39 0.065 276)",
+          "oklch(0.51 0.072 276)",
+          "oklch(0.63 0.072 276)",
+          "oklch(0.75 0.065 276)",
+          "oklch(0.87 0.036 276)",
+          "oklch(0.95 0.014 276)"
+        ]
+      },
+      "under-horizon": {
+        "role": "tertiary",
+        "displayName": "Under Horizon",
+        "canonical": "#241a3a",
+        "tonalRamp": [
+          "oklch(0.15 0.024 296)",
+          "oklch(0.27 0.042 296)",
+          "oklch(0.39 0.054 296)",
+          "oklch(0.51 0.06 296)",
+          "oklch(0.63 0.06 296)",
+          "oklch(0.75 0.054 296)",
+          "oklch(0.87 0.03 296)",
+          "oklch(0.95 0.012 296)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.22 0.05 290)",
+        "tonalRamp": [
+          "oklch(0.15 0.02 290)",
+          "oklch(0.27 0.035 290)",
+          "oklch(0.39 0.045 290)",
+          "oklch(0.51 0.05 290)",
+          "oklch(0.63 0.05 290)",
+          "oklch(0.75 0.045 290)",
+          "oklch(0.87 0.025 290)",
+          "oklch(0.95 0.01 290)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(0.96 0.03 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 70)",
+          "oklch(0.27 0.021 70)",
+          "oklch(0.39 0.027 70)",
+          "oklch(0.51 0.03 70)",
+          "oklch(0.63 0.03 70)",
+          "oklch(0.75 0.027 70)",
+          "oklch(0.87 0.015 70)",
+          "oklch(0.95 0.006 70)"
+        ]
+      },
+      "dusk-ground": {
+        "role": "neutral",
+        "displayName": "Dusk Ground",
+        "canonical": "oklch(0.3 0.09 290)",
+        "tonalRamp": [
+          "oklch(0.15 0.036 290)",
+          "oklch(0.27 0.063 290)",
+          "oklch(0.39 0.081 290)",
+          "oklch(0.51 0.09 290)",
+          "oklch(0.63 0.09 290)",
+          "oklch(0.75 0.081 290)",
+          "oklch(0.87 0.045 290)",
+          "oklch(0.95 0.018 290)"
+        ]
+      },
+      "land-silhouette": {
+        "role": "neutral",
+        "displayName": "Land Silhouette",
+        "canonical": "#15102a",
+        "tonalRamp": [
+          "oklch(0.15 0.02 290)",
+          "oklch(0.27 0.036 290)",
+          "oklch(0.39 0.046 290)",
+          "oklch(0.51 0.051 290)",
+          "oklch(0.63 0.051 290)",
+          "oklch(0.75 0.046 290)",
+          "oklch(0.87 0.025 290)",
+          "oklch(0.95 0.01 290)"
+        ]
+      },
+      "starling": {
+        "role": "neutral",
+        "displayName": "Starling",
+        "canonical": "#120e22",
+        "tonalRamp": [
+          "oklch(0.15 0.016 291)",
+          "oklch(0.27 0.028 291)",
+          "oklch(0.39 0.036 291)",
+          "oklch(0.51 0.04 291)",
+          "oklch(0.63 0.04 291)",
+          "oklch(0.75 0.036 291)",
+          "oklch(0.87 0.02 291)",
+          "oklch(0.95 0.008 291)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "The placard name and the no-WebGPU heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default; paragraphs on the no-WebGPU card."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Placard sentence, flock-size links, slow-machine note, back link."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Slider labels and the current flock size."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "camera-orbit",
+        "value": "0.03 rad/s at radius 225, low, looking up",
+        "purpose": "The slow circle that keeps the view mostly sky."
+      },
+      {
+        "name": "wingbeat",
+        "value": "sin(time * 13 + per-bird phase) * 0.55",
+        "purpose": "Wingtips beating, each bird on its own phase."
+      },
+      {
+        "name": "stoop-decay",
+        "value": "exp(-2.2 t)",
+        "purpose": "A press widens and strengthens the scatter, then it eases off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Placard",
+      "kind": "card",
+      "refersTo": "placard",
+      "description": "Title, one sentence and the flock-size choice, top left.",
+      "html": "<div class=\"ds-mu-title\"><h1>Murmuration</h1><p>Starlings at dusk. Your pointer is the falcon: move through the flock, and press to dive.</p><nav aria-label=\"Flock size\"><a href=\"#\">2,000</a><a href=\"#\" aria-current=\"true\">4,000</a><a href=\"#\">8,000</a></nav></div>",
+      "css": ".ds-mu-title{background:var(--paper,oklch(0.96 0.03 70));color:var(--ink,oklch(0.22 0.05 290));border:2px solid var(--ink,oklch(0.22 0.05 290));border-radius:6px;padding:.6rem .85rem;font:400 .9375rem/1.4 'Atkinson Hyperlegible',sans-serif;font-size:1rem;max-width:19rem}.ds-mu-title h1{font:800 1.75rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;margin:0}.ds-mu-title p{margin:.4rem 0 0;font-size:.9375rem}.ds-mu-title nav{display:flex;gap:.9rem;margin-top:.5rem;font-size:.9375rem}.ds-mu-title a{color:inherit;text-underline-offset:.2em}.ds-mu-title a[aria-current]{font-weight:700;text-decoration:none}.ds-mu-title a:focus-visible{outline:3px solid var(--ink,oklch(0.22 0.05 290));outline-offset:3px}"
+    },
+    {
+      "name": "Sliders",
+      "kind": "input",
+      "refersTo": "slider-panel",
+      "description": "Three native range inputs tinted ink, with bold labels.",
+      "html": "<form class=\"ds-mu-rules\" aria-label=\"Flocking rules\"><label for=\"ds-mu-c\">Stay close</label><input id=\"ds-mu-c\" type=\"range\" min=\"0\" max=\"3\" step=\"0.05\" value=\"1.1\"><label for=\"ds-mu-a\">Fly in step</label><input id=\"ds-mu-a\" type=\"range\" min=\"0\" max=\"6\" step=\"0.1\" value=\"2.6\"><label for=\"ds-mu-s\">Keep apart</label><input id=\"ds-mu-s\" type=\"range\" min=\"0\" max=\"60\" step=\"1\" value=\"26\"></form>",
+      "css": ".ds-mu-rules{display:inline-grid;grid-template-columns:auto 9rem;gap:.35rem .8rem;align-items:center;background:var(--paper,oklch(0.96 0.03 70));color:var(--ink,oklch(0.22 0.05 290));border:2px solid var(--ink,oklch(0.22 0.05 290));border-radius:6px;padding:.6rem .85rem;font:400 .9375rem/1.4 'Atkinson Hyperlegible',sans-serif;font-weight:700}.ds-mu-rules input{accent-color:var(--ink,oklch(0.22 0.05 290));width:100%;margin:0}.ds-mu-rules input:focus-visible{outline:3px solid var(--ink,oklch(0.22 0.05 290));outline-offset:3px}"
+    },
+    {
+      "name": "Back Link",
+      "kind": "chip",
+      "refersTo": "back-link",
+      "description": "A chip that is itself the link, bottom right.",
+      "html": "<a class=\"ds-mu-back\" href=\"#\">Back to the hall</a>",
+      "css": ".ds-mu-back{display:inline-block;background:var(--paper,oklch(0.96 0.03 70));color:var(--ink,oklch(0.22 0.05 290));border:2px solid var(--ink,oklch(0.22 0.05 290));border-radius:6px;padding:.6rem .85rem;font:400 .9375rem/1.4 'Atkinson Hyperlegible',sans-serif;text-underline-offset:.2em}.ds-mu-back:focus-visible{outline:3px solid var(--ink,oklch(0.22 0.05 290));outline-offset:3px}"
+    },
+    {
+      "name": "No-WebGPU Card",
+      "kind": "card",
+      "refersTo": "fallback-card",
+      "description": "Replaces all three chips when the browser has no WebGPU.",
+      "html": "<div class=\"ds-mu-nogpu\"><div><h1>This one needs WebGPU</h1><p>Every bird checks every other bird sixty times a second, and that only works on the graphics card.</p><p><a href=\"#\">Back to the hall</a></p></div></div>",
+      "css": ".ds-mu-nogpu{display:grid;place-items:center;padding:1.5rem;background:oklch(0.3 0.09 290)}.ds-mu-nogpu>div{background:var(--paper,oklch(0.96 0.03 70));color:var(--ink,oklch(0.22 0.05 290));border:2px solid var(--ink,oklch(0.22 0.05 290));border-radius:6px;padding:.6rem .85rem;font:400 .9375rem/1.4 'Atkinson Hyperlegible',sans-serif;font-size:1rem;max-width:26rem;padding:1.5rem}.ds-mu-nogpu h1{font:800 1.75rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;margin:0}.ds-mu-nogpu p{margin:.75rem 0 0}.ds-mu-nogpu a{color:inherit;text-underline-offset:.2em}.ds-mu-nogpu a:focus-visible{outline:3px solid var(--ink,oklch(0.22 0.05 290));outline-offset:3px}"
+    },
+    {
+      "name": "Dusk Sky",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "The six-stop sky gradient with the low sun and the land silhouette.",
+      "html": "<div class=\"ds-mu-sky\"><i></i></div>",
+      "css": ".ds-mu-sky{position:relative;height:12rem;overflow:hidden;background:linear-gradient(to top,#15102a 0 18%,#ff9a5c 18%,#f0667a 24%,#8a4a92 36%,#2c2a66 59%,#12143a 100%)}.ds-mu-sky i{position:absolute;left:50%;bottom:18%;width:3rem;height:3rem;margin-left:-1.5rem;border-radius:50%;background:#ffe2b0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Placard at Dusk",
+    "overview": "The page is the last light of the day and a flock against it. The whole window is a sky that runs from orange at the horizon through rose and plum to navy overhead, with a pale sun low in it. Everything else in the scene is a near-black shape: the ground, a ring of pointed trees, and several thousand starlings, each two flat triangles that beat. Nothing is lit or shaded. The camera sits low and looks up, so most of the view is sky, and it circles slowly.\n\nThe interface is three small paper cards, the kind of placard fixed beside a view: a title with one sentence and a choice of flock size, a panel of three sliders, and a link back. They are cream with a dark violet outline and stay out of the middle of the window. If the browser has no WebGPU, one larger card replaces all of it.\n\nThe page uses the collection's two typefaces at small sizes and none of the hall's colours.",
+    "keyCharacteristics": [
+      "A scene of silhouettes: one gradient sky, one sun, and flat near-black shapes.",
+      "Two interface colours: violet ink on cream paper.",
+      "One container: a paper chip with a 2px ink border and 6px corners. No shadows.",
+      "Small type: one 1.75rem title and 0.9375rem for everything else on the placards.",
+      "Native controls: the sliders are the browser's own, tinted ink.",
+      "The pointer is part of the scene, a crosshair that scatters the flock."
+    ],
+    "rules": [
+      {
+        "name": "The Silhouette Rule",
+        "body": "The scene has no lights. The sky is a painted gradient and every object in front of it is one flat near-black colour, so the flock reads only by its outline against the sky.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Colour Interface Rule",
+        "body": "Chips, text, borders and controls use ink and paper and nothing else.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** keep the scene to a gradient sky and flat near-black shapes, with no lights.",
+      "**Do** build every piece of interface from the one chip: paper fill, 2px ink border, 6px corners.",
+      "**Do** keep the interface to ink and paper.",
+      "**Do** keep the chips small and in the corners, 1rem from the edge, so the sky stays open.",
+      "**Do** set placard text at 0.9375rem and keep the title the only large type.",
+      "**Do** use native range inputs tinted with ink."
+    ],
+    "donts": [
+      "**Don't** light, shade, texture or outline the birds, trees or ground.",
+      "**Don't** add fog, bloom or any post-processing to the sky.",
+      "**Don't** add shadows, blur or gradients to the chips.",
+      "**Don't** bring the hall's wall colours or another page's palette into the chips or the sky.",
+      "**Don't** place interface in the centre of the window while the flock is flying."
+    ]
+  }
+}

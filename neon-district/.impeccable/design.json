@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T02:23:31+00:00",
+  "title": "Design System: Neon District",
+  "extensions": {
+    "colorMeta": {
+      "neon-magenta": {
+        "role": "primary",
+        "displayName": "Neon Magenta",
+        "canonical": "#ff2d95",
+        "tonalRamp": [
+          "oklch(0.15 0.1 357)",
+          "oklch(0.27 0.174 357)",
+          "oklch(0.39 0.224 357)",
+          "oklch(0.51 0.249 357)",
+          "oklch(0.63 0.249 357)",
+          "oklch(0.75 0.224 357)",
+          "oklch(0.87 0.125 357)",
+          "oklch(0.95 0.05 357)"
+        ]
+      },
+      "hud-magenta": {
+        "role": "primary",
+        "displayName": "HUD Magenta",
+        "canonical": "#f0f",
+        "tonalRamp": [
+          "oklch(0.15 0.129 328)",
+          "oklch(0.27 0.226 328)",
+          "oklch(0.39 0.29 328)",
+          "oklch(0.51 0.322 328)",
+          "oklch(0.63 0.322 328)",
+          "oklch(0.75 0.29 328)",
+          "oklch(0.87 0.161 328)",
+          "oklch(0.95 0.064 328)"
+        ]
+      },
+      "neon-cyan": {
+        "role": "secondary",
+        "displayName": "Neon Cyan",
+        "canonical": "#2de2ff",
+        "tonalRamp": [
+          "oklch(0.15 0.056 212)",
+          "oklch(0.27 0.098 212)",
+          "oklch(0.39 0.125 212)",
+          "oklch(0.51 0.139 212)",
+          "oklch(0.63 0.139 212)",
+          "oklch(0.75 0.125 212)",
+          "oklch(0.87 0.07 212)",
+          "oklch(0.95 0.028 212)"
+        ]
+      },
+      "hud-cyan": {
+        "role": "secondary",
+        "displayName": "HUD Cyan",
+        "canonical": "#8ff",
+        "tonalRamp": [
+          "oklch(0.15 0.043 195)",
+          "oklch(0.27 0.076 195)",
+          "oklch(0.39 0.097 195)",
+          "oklch(0.51 0.108 195)",
+          "oklch(0.63 0.108 195)",
+          "oklch(0.75 0.097 195)",
+          "oklch(0.87 0.054 195)",
+          "oklch(0.95 0.022 195)"
+        ]
+      },
+      "start-cyan": {
+        "role": "secondary",
+        "displayName": "Start Cyan",
+        "canonical": "#9ff",
+        "tonalRamp": [
+          "oklch(0.15 0.038 196)",
+          "oklch(0.27 0.067 196)",
+          "oklch(0.39 0.086 196)",
+          "oklch(0.51 0.096 196)",
+          "oklch(0.63 0.096 196)",
+          "oklch(0.75 0.086 196)",
+          "oklch(0.87 0.048 196)",
+          "oklch(0.95 0.019 196)"
+        ]
+      },
+      "nitro-blue": {
+        "role": "secondary",
+        "displayName": "Nitro Blue",
+        "canonical": "#6cf",
+        "tonalRamp": [
+          "oklch(0.15 0.048 233)",
+          "oklch(0.27 0.083 233)",
+          "oklch(0.39 0.107 233)",
+          "oklch(0.51 0.119 233)",
+          "oklch(0.63 0.119 233)",
+          "oklch(0.75 0.107 233)",
+          "oklch(0.87 0.06 233)",
+          "oklch(0.95 0.024 233)"
+        ]
+      },
+      "neon-amber": {
+        "role": "tertiary",
+        "displayName": "Neon Amber",
+        "canonical": "#ffb02d",
+        "tonalRamp": [
+          "oklch(0.15 0.064 74)",
+          "oklch(0.27 0.113 74)",
+          "oklch(0.39 0.145 74)",
+          "oklch(0.51 0.161 74)",
+          "oklch(0.63 0.161 74)",
+          "oklch(0.75 0.145 74)",
+          "oklch(0.87 0.08 74)",
+          "oklch(0.95 0.032 74)"
+        ]
+      },
+      "neon-violet": {
+        "role": "tertiary",
+        "displayName": "Neon Violet",
+        "canonical": "#9d4dff",
+        "tonalRamp": [
+          "oklch(0.15 0.099 299)",
+          "oklch(0.27 0.174 299)",
+          "oklch(0.39 0.224 299)",
+          "oklch(0.51 0.248 299)",
+          "oklch(0.63 0.248 299)",
+          "oklch(0.75 0.224 299)",
+          "oklch(0.87 0.124 299)",
+          "oklch(0.95 0.05 299)"
+        ]
+      },
+      "neon-green": {
+        "role": "tertiary",
+        "displayName": "Neon Green",
+        "canonical": "#3dff9a",
+        "tonalRamp": [
+          "oklch(0.15 0.082 155)",
+          "oklch(0.27 0.143 155)",
+          "oklch(0.39 0.184 155)",
+          "oklch(0.51 0.204 155)",
+          "oklch(0.63 0.204 155)",
+          "oklch(0.75 0.184 155)",
+          "oklch(0.87 0.102 155)",
+          "oklch(0.95 0.041 155)"
+        ]
+      },
+      "cash-mint": {
+        "role": "tertiary",
+        "displayName": "Cash Mint",
+        "canonical": "#7dffb2",
+        "tonalRamp": [
+          "oklch(0.15 0.063 155)",
+          "oklch(0.27 0.111 155)",
+          "oklch(0.39 0.143 155)",
+          "oklch(0.51 0.158 155)",
+          "oklch(0.63 0.158 155)",
+          "oklch(0.75 0.143 155)",
+          "oklch(0.87 0.079 155)",
+          "oklch(0.95 0.032 155)"
+        ]
+      },
+      "cash-glow": {
+        "role": "tertiary",
+        "displayName": "Cash Glow",
+        "canonical": "#0f8",
+        "tonalRamp": [
+          "oklch(0.15 0.091 153)",
+          "oklch(0.27 0.159 153)",
+          "oklch(0.39 0.205 153)",
+          "oklch(0.51 0.228 153)",
+          "oklch(0.63 0.228 153)",
+          "oklch(0.75 0.205 153)",
+          "oklch(0.87 0.114 153)",
+          "oklch(0.95 0.046 153)"
+        ]
+      },
+      "heat-gold": {
+        "role": "tertiary",
+        "displayName": "Heat Gold",
+        "canonical": "#ffd23d",
+        "tonalRamp": [
+          "oklch(0.15 0.065 91)",
+          "oklch(0.27 0.114 91)",
+          "oklch(0.39 0.146 91)",
+          "oklch(0.51 0.163 91)",
+          "oklch(0.63 0.163 91)",
+          "oklch(0.75 0.146 91)",
+          "oklch(0.87 0.081 91)",
+          "oklch(0.95 0.033 91)"
+        ]
+      },
+      "mission-cream": {
+        "role": "tertiary",
+        "displayName": "Mission Cream",
+        "canonical": "#ffe9a8",
+        "tonalRamp": [
+          "oklch(0.15 0.034 92)",
+          "oklch(0.27 0.06 92)",
+          "oklch(0.39 0.077 92)",
+          "oklch(0.51 0.086 92)",
+          "oklch(0.63 0.086 92)",
+          "oklch(0.75 0.077 92)",
+          "oklch(0.87 0.043 92)",
+          "oklch(0.95 0.017 92)"
+        ]
+      },
+      "hud-pink": {
+        "role": "tertiary",
+        "displayName": "HUD Pink",
+        "canonical": "#f9f",
+        "tonalRamp": [
+          "oklch(0.15 0.07 327)",
+          "oklch(0.27 0.122 327)",
+          "oklch(0.39 0.157 327)",
+          "oklch(0.51 0.175 327)",
+          "oklch(0.63 0.175 327)",
+          "oklch(0.75 0.157 327)",
+          "oklch(0.87 0.087 327)",
+          "oklch(0.95 0.035 327)"
+        ]
+      },
+      "drift-pink": {
+        "role": "tertiary",
+        "displayName": "Drift Pink",
+        "canonical": "#ff8ad8",
+        "tonalRamp": [
+          "oklch(0.15 0.067 341)",
+          "oklch(0.27 0.117 341)",
+          "oklch(0.39 0.151 341)",
+          "oklch(0.51 0.168 341)",
+          "oklch(0.63 0.168 341)",
+          "oklch(0.75 0.151 341)",
+          "oklch(0.87 0.084 341)",
+          "oklch(0.95 0.034 341)"
+        ]
+      },
+      "damage-pink": {
+        "role": "tertiary",
+        "displayName": "Damage Pink",
+        "canonical": "#ff5ea8",
+        "tonalRamp": [
+          "oklch(0.15 0.083 355)",
+          "oklch(0.27 0.145 355)",
+          "oklch(0.39 0.186 355)",
+          "oklch(0.51 0.207 355)",
+          "oklch(0.63 0.207 355)",
+          "oklch(0.75 0.186 355)",
+          "oklch(0.87 0.103 355)",
+          "oklch(0.95 0.041 355)"
+        ]
+      },
+      "title-indigo": {
+        "role": "tertiary",
+        "displayName": "Title Indigo",
+        "canonical": "#5b2dff",
+        "tonalRamp": [
+          "oklch(0.15 0.111 280)",
+          "oklch(0.27 0.195 280)",
+          "oklch(0.39 0.25 280)",
+          "oklch(0.51 0.278 280)",
+          "oklch(0.63 0.278 280)",
+          "oklch(0.75 0.25 280)",
+          "oklch(0.87 0.139 280)",
+          "oklch(0.95 0.056 280)"
+        ]
+      },
+      "horizon-magenta": {
+        "role": "tertiary",
+        "displayName": "Horizon Magenta",
+        "canonical": "#c2267a",
+        "tonalRamp": [
+          "oklch(0.15 0.081 354)",
+          "oklch(0.27 0.141 354)",
+          "oklch(0.39 0.182 354)",
+          "oklch(0.51 0.202 354)",
+          "oklch(0.63 0.202 354)",
+          "oklch(0.75 0.182 354)",
+          "oklch(0.87 0.101 354)",
+          "oklch(0.95 0.04 354)"
+        ]
+      },
+      "horizon-orange": {
+        "role": "tertiary",
+        "displayName": "Horizon Orange",
+        "canonical": "#ff7a3d",
+        "tonalRamp": [
+          "oklch(0.15 0.071 43)",
+          "oklch(0.27 0.125 43)",
+          "oklch(0.39 0.16 43)",
+          "oklch(0.51 0.178 43)",
+          "oklch(0.63 0.178 43)",
+          "oklch(0.75 0.16 43)",
+          "oklch(0.87 0.089 43)",
+          "oklch(0.95 0.036 43)"
+        ]
+      },
+      "sun-yellow": {
+        "role": "tertiary",
+        "displayName": "Sun Yellow",
+        "canonical": "#fff3a0",
+        "tonalRamp": [
+          "oklch(0.15 0.042 101)",
+          "oklch(0.27 0.073 101)",
+          "oklch(0.39 0.094 101)",
+          "oklch(0.51 0.104 101)",
+          "oklch(0.63 0.104 101)",
+          "oklch(0.75 0.094 101)",
+          "oklch(0.87 0.052 101)",
+          "oklch(0.95 0.021 101)"
+        ]
+      },
+      "sun-orange": {
+        "role": "tertiary",
+        "displayName": "Sun Orange",
+        "canonical": "#ff8a3d",
+        "tonalRamp": [
+          "oklch(0.15 0.067 51)",
+          "oklch(0.27 0.117 51)",
+          "oklch(0.39 0.15 51)",
+          "oklch(0.51 0.167 51)",
+          "oklch(0.63 0.167 51)",
+          "oklch(0.75 0.15 51)",
+          "oklch(0.87 0.083 51)",
+          "oklch(0.95 0.033 51)"
+        ]
+      },
+      "night-base": {
+        "role": "neutral",
+        "displayName": "Night Base",
+        "canonical": "#07041a",
+        "tonalRamp": [
+          "oklch(0.15 0.02 286)",
+          "oklch(0.27 0.034 286)",
+          "oklch(0.39 0.044 286)",
+          "oklch(0.51 0.049 286)",
+          "oklch(0.63 0.049 286)",
+          "oklch(0.75 0.044 286)",
+          "oklch(0.87 0.024 286)",
+          "oklch(0.95 0.01 286)"
+        ]
+      },
+      "panel-night": {
+        "role": "neutral",
+        "displayName": "Panel Night",
+        "canonical": "#0a0620",
+        "tonalRamp": [
+          "oklch(0.15 0.021 286)",
+          "oklch(0.27 0.038 286)",
+          "oklch(0.39 0.048 286)",
+          "oklch(0.51 0.054 286)",
+          "oklch(0.63 0.054 286)",
+          "oklch(0.75 0.048 286)",
+          "oklch(0.87 0.027 286)",
+          "oklch(0.95 0.011 286)"
+        ]
+      },
+      "fog-violet": {
+        "role": "neutral",
+        "displayName": "Fog Violet",
+        "canonical": "#2a0f4a",
+        "tonalRamp": [
+          "oklch(0.15 0.041 300)",
+          "oklch(0.27 0.072 300)",
+          "oklch(0.39 0.092 300)",
+          "oklch(0.51 0.103 300)",
+          "oklch(0.63 0.103 300)",
+          "oklch(0.75 0.092 300)",
+          "oklch(0.87 0.051 300)",
+          "oklch(0.95 0.021 300)"
+        ]
+      },
+      "sky-zenith": {
+        "role": "neutral",
+        "displayName": "Sky Zenith",
+        "canonical": "#05021a",
+        "tonalRamp": [
+          "oklch(0.15 0.022 284)",
+          "oklch(0.27 0.039 284)",
+          "oklch(0.39 0.05 284)",
+          "oklch(0.51 0.056 284)",
+          "oklch(0.63 0.056 284)",
+          "oklch(0.75 0.05 284)",
+          "oklch(0.87 0.028 284)",
+          "oklch(0.95 0.011 284)"
+        ]
+      },
+      "sky-indigo": {
+        "role": "neutral",
+        "displayName": "Sky Indigo",
+        "canonical": "#1a0a4a",
+        "tonalRamp": [
+          "oklch(0.15 0.043 285)",
+          "oklch(0.27 0.076 285)",
+          "oklch(0.39 0.098 285)",
+          "oklch(0.51 0.108 285)",
+          "oklch(0.63 0.108 285)",
+          "oklch(0.75 0.098 285)",
+          "oklch(0.87 0.054 285)",
+          "oklch(0.95 0.022 285)"
+        ]
+      },
+      "asphalt": {
+        "role": "neutral",
+        "displayName": "Asphalt",
+        "canonical": "#17142a",
+        "tonalRamp": [
+          "oklch(0.15 0.017 288)",
+          "oklch(0.27 0.03 288)",
+          "oklch(0.39 0.039 288)",
+          "oklch(0.51 0.043 288)",
+          "oklch(0.63 0.043 288)",
+          "oklch(0.75 0.039 288)",
+          "oklch(0.87 0.021 288)",
+          "oklch(0.95 0.009 288)"
+        ]
+      },
+      "tower-wall": {
+        "role": "neutral",
+        "displayName": "Tower Wall",
+        "canonical": "#3a3658",
+        "tonalRamp": [
+          "oklch(0.15 0.023 288)",
+          "oklch(0.27 0.041 288)",
+          "oklch(0.39 0.053 288)",
+          "oklch(0.51 0.058 288)",
+          "oklch(0.63 0.058 288)",
+          "oklch(0.75 0.053 288)",
+          "oklch(0.87 0.029 288)",
+          "oklch(0.95 0.012 288)"
+        ]
+      },
+      "map-block": {
+        "role": "neutral",
+        "displayName": "Map Block",
+        "canonical": "#3a2a6a",
+        "tonalRamp": [
+          "oklch(0.15 0.043 291)",
+          "oklch(0.27 0.075 291)",
+          "oklch(0.39 0.096 291)",
+          "oklch(0.51 0.107 291)",
+          "oklch(0.63 0.107 291)",
+          "oklch(0.75 0.096 291)",
+          "oklch(0.87 0.054 291)",
+          "oklch(0.95 0.021 291)"
+        ]
+      },
+      "hud-white": {
+        "role": "neutral",
+        "displayName": "HUD White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(0.15 0 90)",
+          "oklch(0.27 0 90)",
+          "oklch(0.39 0 90)",
+          "oklch(0.51 0 90)",
+          "oklch(0.63 0 90)",
+          "oklch(0.75 0 90)",
+          "oklch(0.87 0 90)",
+          "oklch(0.95 0 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The game name on the title screen, gradient-filled, once per page."
+      },
+      "speed": {
+        "displayName": "Speed",
+        "purpose": "The speed figure, right-aligned."
+      },
+      "timer": {
+        "displayName": "Timer",
+        "purpose": "The job clock and the toast."
+      },
+      "heat": {
+        "displayName": "Heat",
+        "purpose": "The wanted-level stars."
+      },
+      "cash": {
+        "displayName": "Cash",
+        "purpose": "The money readout."
+      },
+      "drift": {
+        "displayName": "Drift",
+        "purpose": "The live drift score."
+      },
+      "panel": {
+        "displayName": "Panel",
+        "purpose": "Job text and the garage panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default; title-screen tagline, button and link."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tape count, KM/H unit, record rows, touch buttons."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "The line of key hints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "readout-glow",
+        "value": "text-shadow: 0 0 8px #f0f, 0 0 2px #000",
+        "purpose": "All HUD text; the black part is a thin legibility edge."
+      },
+      {
+        "name": "cash-glow",
+        "value": "text-shadow: 0 0 10px #0f8",
+        "purpose": "The cash figure only."
+      },
+      {
+        "name": "map-halo",
+        "value": "box-shadow: 0 0 18px #f0f6",
+        "purpose": "The minimap."
+      },
+      {
+        "name": "title-glow",
+        "value": "filter: drop-shadow(0 0 22px #ff2d95)",
+        "purpose": "The title."
+      },
+      {
+        "name": "scene-bloom",
+        "value": "UnrealBloomPass strength 0.75, radius 0.7, threshold 0.72; ACES tone mapping, exposure 1.35",
+        "purpose": "Makes emissive surfaces in the scene spill light."
+      }
+    ],
+    "motion": [
+      {
+        "name": "toast-fade",
+        "value": "opacity 0.4s",
+        "purpose": "The toast fading out; it appears at once."
+      },
+      {
+        "name": "toast-hold",
+        "value": "2.2s",
+        "purpose": "How long a toast stays before fading."
+      },
+      {
+        "name": "rain-fog",
+        "value": "fog density 0.0042 to 0.0077",
+        "purpose": "Fog thickens as the road gets wet."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "touch",
+        "value": "(pointer: coarse)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Cash and Tapes",
+      "kind": "custom",
+      "refersTo": "readout-cash",
+      "description": "Money and tape count, bare text on the scene, top left.",
+      "html": "<div class=\"ds-nd-stage\"><div class=\"ds-nd-cash\">$1250</div><div class=\"ds-nd-tapes\">TAPES 3/24</div></div>",
+      "css": ".ds-nd-stage{background:#07041a;padding:16px 20px;font:14px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 8px #f0f,0 0 2px #000}.ds-nd-cash{font-size:26px;color:#7dffb2;text-shadow:0 0 10px #0f8}.ds-nd-tapes{font-size:13px;color:#7dffb2}"
+    },
+    {
+      "name": "Job, Clock and Drift",
+      "kind": "custom",
+      "refersTo": "readout-mission",
+      "description": "Job text with its clock and live drift score, top centre.",
+      "html": "<div class=\"ds-nd-mission\"><div>DELIVER · $240</div><div class=\"ds-nd-timer\">18.4</div><div class=\"ds-nd-drift\">DRIFT 35</div></div>",
+      "css": ".ds-nd-mission{background:#07041a;padding:16px 20px;text-align:center;font-size:15px;color:#ffe9a8;font:14px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 8px #f0f,0 0 2px #000;font-size:15px}.ds-nd-timer{font-size:30px;color:#fff}.ds-nd-drift{font-size:20px;color:#ff8ad8}"
+    },
+    {
+      "name": "Speed and Bars",
+      "kind": "custom",
+      "refersTo": "readout-speed",
+      "description": "Speed with its unit, then the nitro and damage bars, bottom right.",
+      "html": "<div class=\"ds-nd-speedwrap\"><div class=\"ds-nd-speed\">128<small>KM/H</small><div class=\"ds-nd-nitrobox\"><div class=\"ds-nd-nitro\"></div></div><div class=\"ds-nd-hpbox\"><div class=\"ds-nd-hp\"></div></div></div></div>",
+      "css": ".ds-nd-speedwrap{background:#07041a;padding:20px 24px;display:flex;justify-content:flex-end}.ds-nd-speed{font:14px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 8px #f0f,0 0 2px #000;font-size:44px;text-align:right;color:#8ff}.ds-nd-speed small{font-size:13px;display:block;color:#f9f}.ds-nd-nitrobox{width:150px;height:6px;border:1px solid #8ff8;margin-top:6px}.ds-nd-nitro{height:100%;width:70%;background:#6cf}.ds-nd-hpbox{width:150px;height:6px;border:1px solid #f9f8;margin-top:4px}.ds-nd-hp{height:100%;width:85%;background:#ff5ea8}"
+    },
+    {
+      "name": "Minimap",
+      "kind": "custom",
+      "refersTo": "minimap",
+      "description": "A 180px canvas with a magenta hairline, 8px corners and a halo.",
+      "html": "<div class=\"ds-nd-mapwrap\"><div class=\"ds-nd-map\"></div></div>",
+      "css": ".ds-nd-mapwrap{background:#07041a;padding:20px}.ds-nd-map{width:180px;height:180px;border:1px solid #f0f8;border-radius:8px;box-shadow:0 0 18px #f0f6;background:#0a0620cc}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "One centred event line; holds 2.2s, fades over 0.4s.",
+      "html": "<div class=\"ds-nd-toast\">PACKAGE ON BOARD</div>",
+      "css": ".ds-nd-toast{background:#07041a;padding:24px;text-align:center;font:14px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 8px #f0f,0 0 2px #000;font-size:30px;color:#fff;transition:opacity .4s}"
+    },
+    {
+      "name": "Garage and Record Panel",
+      "kind": "card",
+      "refersTo": "panel-garage",
+      "description": "The one panel; pauses the game. Rows are clickable and have no hover state.",
+      "html": "<div class=\"ds-nd-shopwrap\"><div class=\"ds-nd-shop\"><h2>GARAGE</h2><p><b>1</b> ENGINE ■□□ <i>more pull</i> <span>$700</span></p><p><b>3</b> TYRES ■■■ <i>more grip</i> <span>MAX</span></p><p class=\"ds-nd-dim\">TAB or tap here to drive on · cash $1250</p><h2>RECORD</h2><p class=\"ds-nd-rec\"><b>RUNNER</b> <i>COURIER at $4,000 earned</i> <span>$1,250</span></p></div></div>",
+      "css": ".ds-nd-shopwrap{background:#07041a;padding:24px}.ds-nd-shop{background:#0a0620f2;border:1px solid #f0f;padding:22px 30px;min-width:430px;color:#fff;font:14px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 8px #f0f,0 0 2px #000;font-size:15px}.ds-nd-shop h2{margin:0 0 12px;letter-spacing:.2em;color:#8ff}.ds-nd-shop p{margin:9px 0;display:flex;gap:10px;cursor:pointer}.ds-nd-shop b{color:#ffd23d}.ds-nd-shop i{color:#f9f;font-style:normal;flex:1}.ds-nd-shop span{color:#7dffb2}.ds-nd-shop .ds-nd-dim{color:#fff9;margin-top:16px}.ds-nd-shop .ds-nd-dim+h2{margin-top:18px}.ds-nd-shop .ds-nd-rec{cursor:default;font-size:13px}.ds-nd-shop .ds-nd-rec b{color:#7dffb2}"
+    },
+    {
+      "name": "Touch Button",
+      "kind": "button",
+      "refersTo": "touch-button",
+      "description": "On-screen control for touch devices; no pressed state is styled.",
+      "html": "<div class=\"ds-nd-touchwrap\"><button class=\"ds-nd-touch\" type=\"button\">NITRO</button></div>",
+      "css": ".ds-nd-touchwrap{background:#07041a;padding:18px}.ds-nd-touch{width:84px;height:56px;border-radius:14px;border:2px solid #8ff;background:#0a062099;color:#8ff;font:700 13px ui-monospace,Menlo,monospace}"
+    },
+    {
+      "name": "Title Screen",
+      "kind": "custom",
+      "refersTo": "start-title",
+      "description": "Gradient title, tagline, start button and link over a magenta haze.",
+      "html": "<div class=\"ds-nd-start\"><h1>NEON DISTRICT</h1><p>night courier in a city that never dims</p><p><button class=\"ds-nd-go\" type=\"button\">click to start</button></p><p><a href=\"#\">back to the hall</a></p></div>",
+      "css": ".ds-nd-start{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 16px;text-align:center;background:radial-gradient(ellipse at 50% 70%,#ff2d9566,#07041aee 60%),#07041a;font:14px/1.3 ui-monospace,Menlo,monospace}.ds-nd-start h1{font-size:clamp(40px,9vw,120px);margin:0;letter-spacing:.12em;font-style:italic;background:linear-gradient(#fff,#ff2d95 55%,#5b2dff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #ff2d95)}.ds-nd-start p{color:#9ff;margin:6px}.ds-nd-start a{color:#9ff}.ds-nd-go{font:inherit;font-weight:700;letter-spacing:.08em;color:#ffe9a8;background:none;border:1px solid #ffe9a8;padding:.6em 1.2em;cursor:pointer}.ds-nd-go:focus-visible,.ds-nd-start a:focus-visible{outline:2px solid #8ff;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Shift Dashboard",
+    "overview": "The page is a windscreen at night. A full-window 3D city is rendered with tone mapping and a bloom pass, so every lit thing bleeds: tower windows, lamp bulbs, tail lights, the beam that marks the next job. The interface is a handful of monospace readouts laid straight onto that picture with no panels behind them. Each readout is a light tint on near-black with a soft coloured glow, so the HUD reads as more light sources in the scene.\n\nDensity is an arcade dashboard. Money and tapes top left, the job and its clock top centre, wanted level top right, a minimap bottom left, speed with two thin bars bottom right, one line of key hints along the bottom. Two things interrupt it: a centred toast for events, and a bordered garage panel that pauses the game. The title screen is one very large gradient word over a magenta haze.\n\nThe page uses one face throughout, the device's own monospace, and sets hierarchy with size and colour only. Readouts change value in place; the only transition in the interface is the toast fading. This look is specific to this page: glow, gradient-filled text and bloom are its native materials and are not shared with the rest of the collection.",
+    "keyCharacteristics": [
+      "Light on dark only: near-black violet ground, saturated light tints for every readout.",
+      "Every HUD element glows. Text carries a coloured shadow, the minimap a magenta halo, the scene a bloom pass.",
+      "One monospace stack for everything, tracked 0.08em. No webfont is loaded.",
+      "Readouts sit directly on the picture. Only the minimap, the garage panel and the touch buttons have a fill, all the same translucent night colour.",
+      "Borders are 1px hairlines in a neon colour. Corners are square except the minimap and the touch buttons.",
+      "Colour in the world names things: the five neon constants light the towers and cars and colour the job beam."
+    ],
+    "rules": [
+      {
+        "name": "The Lit From Within Rule",
+        "body": "Nothing in the interface is a dark mark on a light ground. Every readout is a light tint on the night and carries a glow: `0 0 8px` HUD Magenta plus a `0 0 2px` black edge on all HUD text, green on the cash figure.",
+        "section": "colors"
+      },
+      {
+        "name": "The Beam Names The Job Rule",
+        "body": "In the world, the job beam's colour is the job: cyan for a package to collect, amber for a street sprint, green for a fare, violet for a hot car to take (the beam stands on the car itself), magenta for any drop-off. The job text names the same colour in words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Own World Rule",
+        "body": "Glow, gradient-filled text, bloom and this palette belong to this page. They are its native materials here and are carried to no other page in the collection.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Every string on the page is set in the same monospace stack. Hierarchy comes from size and colour; weight changes only for the title, the panel headings, the number keys and the touch buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Not Shadow Rule",
+        "body": "Every shadow on the page is a zero-offset coloured blur. Nothing casts a dark or offset shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every interface colour a light tint on the night ground, with a zero-offset glow.",
+      "**Do** set every string in the one monospace stack, tracked 0.08em in the HUD, and let size and colour carry the hierarchy.",
+      "**Do** put readouts straight on the scene. Fill only what must stay readable over anything: the minimap, the garage panel, the touch buttons, all in Panel Night.",
+      "**Do** draw borders as 1px neon hairlines; 2px only on the touch buttons.",
+      "**Do** colour the job beam by the job and name that colour in the job text.",
+      "**Do** let the scene's light come from emissive surfaces and bloom, with fog in the sky's own violet.",
+      "**Do** keep money in Cash Mint wherever it appears."
+    ],
+    "donts": [
+      "**Don't** carry this page's glow, gradient text, bloom or palette to any other page in the collection, or bring the hall's colours and faces here.",
+      "**Don't** use a dark or offset shadow. Every shadow here is a coloured blur.",
+      "**Don't** put a dark mark on a light ground anywhere in the interface.",
+      "**Don't** add a second typeface.",
+      "**Don't** box the readouts or add panels beyond the garage.",
+      "**Don't** add transitions or movement to the readouts. They change value in place; only the toast fades."
+    ]
+  }
+}

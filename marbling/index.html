@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marbling: float ink on water, comb it, pull a print</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231b3ab7' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%231b3ab7'/></svg>">
+<meta name="description" content="A paper-marbling tray in the browser. Drop inks, drag through them with one tine or a five-tine comb, and save the sheet as a picture.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="tray" tabindex="0" role="application" aria-label="The marbling tray. Press to drop ink and hold to feed the drop; drag to pull the inks. With the keyboard: arrow keys move the marker, space drops ink, shift and an arrow pulls, C switches the comb."></canvas>
+<svg id="mark" viewBox="0 0 28 28" aria-hidden="true"><path class="back" d="M1 8V1h7M20 1h7v7M27 20v7h-7M8 27H1v-7" fill="none"/><path d="M1 8V1h7M20 1h7v7M27 20v7h-7M8 27H1v-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+<header class="panel intro">
+  <h1>Marbling</h1>
+  <p>Press to drop ink: it pushes every other ink aside. Drag to pull the inks into feathers.</p>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<output class="readout" id="readout" aria-live="off">0 moves</output>
+
+<form class="panel rail" id="rail" aria-label="Tools">
+  <div class="controls">
+  <fieldset class="inks">
+    <legend>Ink</legend>
+    <label><input type="radio" name="ink" value="0" checked><span style="--c:var(--ink)" title="Aubergine"></span><b>Aubergine</b></label>
+    <label><input type="radio" name="ink" value="1"><span style="--c:var(--cobalt)" title="Cobalt"></span><b>Cobalt</b></label>
+    <label><input type="radio" name="ink" value="2"><span style="--c:var(--tomato)" title="Tomato"></span><b>Tomato</b></label>
+    <label><input type="radio" name="ink" value="3"><span style="--c:var(--yellow)" title="Yellow"></span><b>Yellow</b></label>
+    <label><input type="radio" name="ink" value="4"><span style="--c:var(--cream)" title="Clear water"></span><b>Clear water</b></label>
+  </fieldset>
+  <button type="button" class="btn ghost switch" id="comb" aria-pressed="false">Comb</button>
+  <div class="acts">
+    <button type="button" class="btn ghost" id="undo">Undo</button>
+    <button type="button" class="btn ghost" id="pattern">New pattern</button>
+    <button type="button" class="btn ghost" id="clear">Clear</button>
+    <button type="button" class="btn" id="save">Save print</button>
+  </div>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This tray needs WebGL 2</h1>
+  <p>Your browser did not offer it, so the inks cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

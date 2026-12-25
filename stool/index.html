@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stool: a drafting sheet that writes its own cut list</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231b3ab7' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%231b3ab7'/></svg>">
+<meta name="description" content="A wooden stool drawn in plan, front and side and as a view you can turn. Change its legs, height and splay, pull it apart, and the sheet rewrites the cut list.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Stool</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="sheet" tabindex="0" role="application" aria-describedby="said" aria-label="A drafting sheet with four views of one stool: plan, front, side, and a pictorial view. Drag, or press the left and right arrow keys, to turn the pictorial view."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin view" id="pinPlan">plan</span><span class="pin view" id="pinFront">front</span><span class="pin view" id="pinSide">side</span><span class="pin view" id="pinTurn">pictorial: drag or arrow keys to turn</span><span class="pin" id="pinHigh"></span><span class="pin" id="pinWide"></span><span class="pin" id="pinFeet"></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The stool">
+  <div class="controls">
+    <fieldset class="legs"><legend>Legs</legend>
+      <label><input type="radio" name="legs" value="3"><span>3</span></label>
+      <label><input type="radio" name="legs" value="4" checked><span>4</span></label>
+    </fieldset>
+    <label class="field" for="high">Seat height <output id="highv" aria-hidden="true"></output>
+      <input type="range" id="high" min="300" max="750" step="10" value="450"></label>
+    <label class="field" for="splay">Splay <output id="splayv" aria-hidden="true"></output>
+      <input type="range" id="splay" min="0" max="16" step="1" value="12"></label>
+    <label class="field" for="apart">Apart <output id="apartv" aria-hidden="true"></output>
+      <input type="range" id="apart" min="0" max="100" step="5" value="0"></label>
+  </div>
+  <div class="list">
+    <table class="cut"><caption>Cut list, finished sizes in mm</caption><tbody id="cut"></tbody></table>
+    <p id="note"></p>
+  </div>
+  <p id="said" role="status" class="sr"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This sheet needs WebGL</h1>
+  <p>Your browser did not offer it, so the stool cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tracer 65: a concept keyboard, drawn and measured</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ff8216'/><circle cx='16' cy='16' r='9' fill='none' stroke='%231f1810' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%231f1810'/></svg>">
+<meta name="description" content="Tracer 65 is a concept 65% keyboard shown as a live technical drawing. Pull it apart into six layers and trace the switch's force curve yourself.">
+<link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<div class="scrolly" id="top">
+  <div class="stage">
+    <canvas id="drawing" aria-label="Line drawing of the Tracer 65 keyboard" role="img"></canvas>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <ol id="callouts" aria-label="Layers of the keyboard, top to bottom"></ol>
+  </div>
+
+  <div class="steps">
+    <header class="step cover">
+      <nav class="nav" aria-label="Sections">
+        <a href="../">toaspire</a>
+        <ul>
+          <li><a href="#layers">Layers</a></li>
+          <li><a href="#curve">Force curve</a></li>
+          <li><a href="#spec">Specification</a></li>
+        </ul>
+      </nav>
+      <h1>Tracer 65</h1>
+      <p class="sub">Sixty-eight keys, six layers, one force curve. Type on your own keyboard and this one follows.</p>
+      <p class="actions">
+        <a class="btn" href="#curve">Test the switch</a>
+        <span class="note">A concept keyboard. Not for sale.</span>
+      </p>
+    </header>
+
+    <section class="step layers" id="layers">
+      <h2>Six layers, nothing glued.</h2>
+      <p>Keep scrolling and the board comes apart in the order you would take it apart on a desk.</p>
+    </section>
+    <p class="step aside">Caps pull straight up. The switches under them sit in the plate and plug into the board, so any one can be swapped without solder.</p>
+    <p class="step aside">Below the board, a sheet of foam fills the tray and takes the ring out of each keystroke.</p>
+  </div>
+</div>
+
+<main>
+<section class="sheet-wrap" id="curve">
+  <div class="sheet">
+    <h2>Hold a key. Draw the curve.</h2>
+    <p class="lead">A tactile switch pushes back hardest just before it registers. Press and hold: the pen plots force against travel as the stem goes down, then again on the way back up.</p>
+
+    <div class="bench">
+      <figure class="section-view">
+        <svg id="xsec" viewBox="0 0 240 280" role="img" aria-labelledby="xsec-t">
+          <title id="xsec-t">Cross-section of the switch. The stem moves down as you press and closes the contact part-way through its travel.</title>
+          <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1.5"/></pattern></defs>
+          <path class="cut" d="M40 150h12v84h136v-84h12v96H40z"/>
+          <path class="cut" d="M52 118h136v32h-12v-20H64v20H52z"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M40 150v96h160v-96M40 246h160"/>
+            <path d="M52 150v84h136v-84M64 150v-20h112v20" stroke-width="1.5"/>
+            <path d="M40 150h36M164 150h36M52 150V118h136v32"/>
+            <path id="spring" stroke-width="1.5"/>
+            <path d="M176 172v52" stroke-width="1.5"/>
+            <g id="stem">
+              <path d="M96 96h48v82H96z"/><path d="M144 150h14l8 14" stroke-width="1.5"/>
+              <path d="M58 52h124l12 40H46z"/><path d="M112 92v-8h16v8" stroke-width="1.5"/>
+            </g>
+            <path id="leaf" d="M176 172q-10 8-6 22" stroke-width="1.5"/>
+          </g>
+          <circle id="contact" cx="172" cy="178" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <figcaption>Section through one switch, not to scale.</figcaption>
+      </figure>
+
+      <figure class="plot">
+        <svg id="plot" viewBox="0 0 560 360" role="img" aria-labelledby="plot-t">
+          <title id="plot-t">Force in gram-force against travel in millimetres. The curve rises to a bump near 1.2 millimetres, dips, then climbs to the bottom of travel at 4 millimetres.</title>
+          <g id="grid"></g>
+          <path id="ghost" fill="none"/>
+          <path id="up" fill="none"/>
+          <path id="down" fill="none"/>
+          <circle id="pen" r="5"/>
+        </svg>
+        <figcaption>Authored demonstration curve for a concept switch. It is not a measurement of a real part.</figcaption>
+      </figure>
+    </div>
+
+    <div class="rig">
+      <button id="press" type="button" aria-describedby="press-hint">Press and hold</button>
+      <p id="press-hint">or hold the space bar</p>
+      <dl class="readout">
+        <div><dt>Travel</dt><dd><output id="r-travel">0.00</output> mm</dd></div>
+        <div><dt>Force</dt><dd><output id="r-force">0</output> gf</dd></div>
+        <div><dt>Contact</dt><dd><output id="r-contact">open</output></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sheet-wrap" id="spec">
+  <div class="sheet">
+    <h2>Concept specification</h2>
+    <p class="lead">Every figure below describes the drawing on this page. They were chosen to be plausible for a board of this size, not taken from a manufactured one.</p>
+    <table>
+      <tbody>
+        <tr><th scope="row">Layout</th><td>65 percent, 68 keys</td><td class="num">16 u × 5 u</td></tr>
+        <tr><th scope="row">Key pitch</th><td>Standard</td><td class="num">19.05 mm</td></tr>
+        <tr><th scope="row">Footprint</th><td>Case, without cable</td><td class="num">322 × 112 mm</td></tr>
+        <tr><th scope="row">Switch</th><td>Tactile, contact at half travel</td><td class="num" id="s-peak">peak 0 gf</td></tr>
+        <tr><th scope="row">Travel</th><td>Contact, then bottom</td><td class="num">2.0 mm, 4.0 mm</td></tr>
+        <tr><th scope="row">Plate</th><td>Aluminium, drops into the tray</td><td class="num">1.5 mm</td></tr>
+        <tr><th scope="row">Circuit board</th><td>Hot-swap sockets, USB-C</td><td class="num">1.5 mm</td></tr>
+        <tr><th scope="row">Foam</th><td>One sheet under the board</td><td class="num">2 mm</td></tr>
+        <tr><th scope="row">Case</th><td>One-piece tray</td><td class="num">14 mm deep</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="titleblock">
+  <dl>
+    <div class="wide"><dt>Title</dt><dd>Tracer 65, general arrangement and switch curve</dd></div>
+    <div><dt>Drawn by</dt><dd><a href="../">toaspire</a></dd></div>
+    <div><dt>Unit</dt><dd class="fig">1 u = 19.05 mm</dd></div>
+    <div><dt>Status</dt><dd>Concept, not for sale</dd></div>
+    <div><dt>Sheet</dt><dd class="fig">1 of 1</dd></div>
+    <div class="wide"><dt>Made with</dt><dd><a href="https://threejs.org/">three.js</a>. Set in Sofia Sans and Martian Mono.</dd></div>
+  </dl>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+# review captures and local tool caches
+.impeccable/review*/
+.impeccable/mocks/
+.impeccable/hook.cache.json
+# not finished yet
+hump/

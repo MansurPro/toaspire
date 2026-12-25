@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon District</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0620'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23ff2d95' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23ff2d95'/></svg>">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#07041a;color:#fff;font:14px/1.3 ui-monospace,Menlo,monospace}
+  canvas{display:block}
+  .hud{position:fixed;pointer-events:none;text-shadow:0 0 8px #f0f,0 0 2px #000;letter-spacing:.08em}
+  #cash{top:16px;left:20px;font-size:26px;color:#7dffb2;text-shadow:0 0 10px #0f8}
+  #mission{top:16px;left:50%;transform:translateX(-50%);text-align:center;font-size:15px;color:#ffe9a8}
+  #timer{font-size:30px;color:#fff}
+  #heat{top:16px;right:24px;font-size:28px;color:#ffd23d}
+  #tapes{top:50px;left:20px;font-size:13px;color:#7dffb2}
+  #speed{bottom:20px;right:24px;font-size:44px;text-align:right;color:#8ff}
+  #speed small{font-size:13px;display:block;color:#f9f}
+  #nitrobox{width:150px;height:6px;border:1px solid #8ff8;margin-top:6px}
+  #nitro{height:100%;background:#6cf}
+  #hpbox{width:150px;height:6px;border:1px solid #f9f8;margin-top:4px}
+  #hp{height:100%;width:100%;background:#ff5ea8}
+  #drift{font-size:20px;color:#ff8ad8}
+  #map{bottom:20px;left:20px;border:1px solid #f0f8;border-radius:8px;box-shadow:0 0 18px #f0f6;background:#0a0620cc}
+  #hint{bottom:20px;left:50%;transform:translateX(-50%);color:#fffa;font-size:12px}
+  #toast{top:32%;left:50%;transform:translateX(-50%);font-size:30px;color:#fff;opacity:0;transition:opacity .4s;text-align:center}
+  #shop{pointer-events:auto;display:none;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a0620f2;border:1px solid #f0f;padding:22px 30px;min-width:430px;font-size:15px}
+  #shop h2{margin:0 0 12px;letter-spacing:.2em;color:#8ff} #shop p{margin:9px 0;display:flex;gap:10px;cursor:pointer} #shop b{color:#ffd23d} #shop i{color:#f9f;font-style:normal;flex:1} #shop span{color:#7dffb2} #shop .dim{color:#fff9;margin-top:16px} #shop h2+.rec b{color:#7dffb2} #shop .rec{cursor:default;font-size:13px} #shop .dim+h2{margin-top:18px}
+  #touch{display:none}
+  @media (pointer:coarse){
+    #touch{display:block} #hint{display:none}
+    #stick{position:fixed;left:0;bottom:0;width:50%;height:60%;touch-action:none}
+    #touch button{position:fixed;right:18px;width:84px;height:56px;border-radius:14px;border:2px solid #8ff;background:#0a062099;color:#8ff;font:700 13px ui-monospace,Menlo,monospace;touch-action:none}
+    #tb-n2{bottom:96px} #tb-hb{bottom:166px} #tb-f{bottom:236px} #tb-g{bottom:306px}
+    #shop{pointer-events:auto;min-width:0;width:calc(100% - 32px)}
+    #speed{bottom:20px;right:120px} #map{bottom:auto;top:78px;width:120px;height:120px}
+  }
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 70%,#ff2d9566,#07041aee 60%);cursor:pointer;text-align:center}
+  #start h1{font-size:clamp(40px,9vw,120px);margin:0;letter-spacing:.12em;font-style:italic;
+    background:linear-gradient(#fff,#ff2d95 55%,#5b2dff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px #ff2d95)}
+  #start p{color:#9ff;margin:6px}
+  #start b{color:#ffe9a8}
+  #go{font:inherit;font-weight:700;letter-spacing:.08em;color:#ffe9a8;background:none;border:1px solid #ffe9a8;padding:.6em 1.2em;cursor:pointer}
+  #go:focus-visible,#start a:focus-visible{outline:2px solid #8ff;outline-offset:4px}
+  #start a{color:#9ff}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="cash" class="hud">$0</div>
+<div id="mission" class="hud"><div id="mtext"></div><div id="timer"></div><div id="drift"></div></div>
+<div id="heat" class="hud"></div>
+<div id="tapes" class="hud">TAPES 0/24</div>
+<div id="speed" class="hud">0<small>KM/H</small><div id="nitrobox"><div id="nitro"></div></div><div id="hpbox"><div id="hp"></div></div></div>
+<canvas id="map" class="hud" width="180" height="180"></canvas>
+<div id="hint" class="hud">WASD drive · SPACE handbrake · SHIFT nitro · F car · TAB garage · M radio · gamepad: Y car, START garage</div>
+<div id="toast" class="hud"></div>
+<div id="shop" class="hud"></div>
+<div id="touch"><div id="stick"></div><button id="tb-g">GARAGE</button><button id="tb-f">F</button><button id="tb-hb">BRAKE</button><button id="tb-n2">NITRO</button></div>
+<div id="start">
+  <h1>NEON DISTRICT</h1>
+  <p>night courier in a city that never dims</p>
+  <p><button id="go" type="button">click to start</button></p>
+  <p><a href="../" onclick="event.stopPropagation()">back to the hall</a></p>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

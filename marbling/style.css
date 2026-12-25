@@ -1,0 +1,76 @@
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2"); }
+
+/* One wall of the hall: cream ground, cobalt ink. The other three enamels appear only as pigment, in the tray and on its swatches. */
+:root {
+  --yellow: oklch(0.87 0.175 92);
+  --ink: oklch(0.21 0.06 318);
+  --cobalt: oklch(0.42 0.2 266);
+  --cream: oklch(0.965 0.035 95);
+  --tomato: oklch(0.69 0.19 34);
+  --g: var(--cream);
+  --i: var(--cobalt);
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Atkinson Hyperlegible", sans-serif;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --rule: 2px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--g); color: var(--i); font: 400 1.125rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--i); color: var(--g); }
+:focus-visible { outline: 3px solid var(--i); outline-offset: 4px; border-radius: 4px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--rule); font-weight: 700; }
+p { margin: 0; text-wrap: pretty; }
+
+#tray { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#tray:focus-visible { outline-offset: -8px; border-radius: 0; box-shadow: inset 0 0 0 11px var(--g); }      /* the ring falls inside the canvas, on a band of paper so it holds over cobalt ink */
+#mark { overflow: visible; }
+#mark .back { stroke: var(--g); stroke-width: 6; stroke-linecap: square; }
+#mark { position: fixed; left: 0; top: 0; width: 1.75rem; height: 1.75rem; z-index: 1; pointer-events: none; display: none; }
+#tray:focus-visible + #mark { display: block; }
+
+.panel { position: fixed; z-index: 2; background: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: clamp(0.9rem, 1.6vw, 1.4rem); }
+.intro { top: var(--pad); left: var(--pad); width: min(23rem, calc(100% - var(--pad) * 2)); }
+h1 { font: 800 clamp(2.25rem, 5vw, 3.75rem)/0.95 var(--display); letter-spacing: -0.03em; margin: 0 0 0.6rem; text-wrap: balance; }
+.intro p + p { margin-top: 0.6rem; font-size: 0.9375rem; }
+#nogl { inset: 50% auto auto 50%; translate: -50% -50%; width: min(27rem, calc(100% - var(--pad) * 2)); }
+#nogl p { margin-top: 0.6rem; }
+
+.readout { position: fixed; z-index: 3; top: calc(var(--pad) - 0.35rem); left: 50%; translate: -50% 0; white-space: nowrap; min-width: 8.5rem; text-align: center; font: 700 0.9375rem/1 var(--body); font-variant-numeric: tabular-nums; background: var(--g); color: var(--i); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.6rem 0.8rem; }
+
+.rail { left: var(--pad); bottom: var(--pad); max-width: calc(100% - var(--pad) * 2); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+legend { float: left; margin-right: 0.6rem; padding: 0; font: 700 0.9375rem/1 var(--body); }
+input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.inks input:focus-visible + span { outline: 3px solid var(--i); outline-offset: 4px; }
+.inks label { display: grid; cursor: pointer; }
+.inks span { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c); border: var(--rule) solid var(--i); transition: box-shadow 0.2s var(--out); }
+.inks input:checked + span { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); }       /* the chosen ink gets a second ring, like a jar lifted off the shelf */
+.inks b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn { font: 800 1.125rem/1 var(--display); letter-spacing: -0.01em; background: var(--i); color: var(--g); border: var(--rule) solid var(--i); border-radius: 6px; padding: 0.95rem 1.4rem; cursor: pointer; transition: background-color 0.25s var(--out), color 0.25s var(--out), transform 0.12s var(--out); }
+.btn:hover { background: var(--g); color: var(--i); }
+.btn:active { transform: translateY(2px); }
+.btn.ghost { background: var(--g); color: var(--i); }
+.btn.ghost:hover { background: var(--i); color: var(--g); }
+.switch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--g), 0 0 0 5px var(--i); }       /* switched on: the same second ring as the chosen ink, never a second filled button */
+#said { font-size: 0.9375rem; width: 0; min-width: 100%; min-height: 1.5em; margin-top: 0.6rem; }     /* takes the rail's width, never sets it */
+@media (prefers-reduced-motion: reduce) { .btn, .inks span { transition: none; } }
+
+@media (max-width: 760px) {
+  .intro p:first-of-type { display: none; }      /* the status line of the rail carries the instruction */
+  .intro { padding: 0.7rem 0.9rem; width: auto; right: auto; max-width: calc(100% - var(--pad) * 2 - 8.5rem - 0.75rem); }
+  h1 { font-size: 1.375rem; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 0.25rem; }
+  .intro p + p { margin-top: 0; }
+  .readout { left: auto; right: var(--pad); translate: none; top: var(--pad); }
+  .rail { right: var(--pad); padding: 0.7rem; }
+  .controls { gap: 0.5rem 0.6rem; }
+  legend { display: none; }
+  .inks span { width: 2.2rem; height: 2.2rem; }
+  .btn { padding: 0.75rem 0.8rem; }
+  #said { min-height: 0; margin-top: 0.45rem; }
+}

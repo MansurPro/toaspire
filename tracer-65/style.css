@@ -1,0 +1,147 @@
+@font-face { font-family: "Sofia Sans Extra Condensed"; font-weight: 800; font-display: swap; src: url("../assets/fonts/sofia-sans-extra-condensed-800-latin.woff2") format("woff2"); }
+@font-face { font-family: "Sofia Sans"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/sofia-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/martian-mono-400-latin.woff2") format("woff2"); }
+
+:root {
+  --orange: oklch(0.74 0.185 52);
+  --ink: oklch(0.2 0.025 60);
+  --page: oklch(0.985 0.003 90);
+  --pen: oklch(0.45 0.2 262);
+  --title: "Sofia Sans Extra Condensed", sans-serif;
+  --text: "Sofia Sans", sans-serif;
+  --data: "Martian Mono", monospace;
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --col: 8.5rem;                     /* the one column every table and callout snaps to */
+  --heavy: 3px;
+  --fine: 1.5px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--ink) var(--orange); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--orange); color: var(--ink); font: 400 1.125rem/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--ink); color: var(--orange); }
+:focus-visible { outline: var(--heavy) solid var(--ink); outline-offset: 4px; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var(--fine); }
+
+h1, h2 { font-family: var(--title); font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: 0; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(4.5rem, 15vw, 10rem); }      /* a data book's cover title is its largest object */
+h2 { font-size: clamp(2.75rem, 7vw, 4.5rem); }
+p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+
+/* ---- the drawing stays put while the cover and layer steps scroll over it ---- */
+.scrolly { position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#drawing, #leaders { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#leaders { pointer-events: none; }
+#leaders line { stroke: var(--ink); stroke-width: 1.5; }
+#leaders circle { fill: var(--orange); stroke: var(--ink); stroke-width: 1.5; }
+#leaders text { font: 400 11px var(--data); fill: var(--ink); }
+#leaders g { transition: opacity 0.3s var(--out); }
+#dim { position: absolute; left: 0; top: 0; margin: 0; font: 400 0.75rem/1 var(--data); background: var(--orange); padding: 0 0.3rem; transition: opacity 0.3s var(--out); white-space: nowrap; }
+#xsec .cut { fill: url(#hatch); stroke: none; }
+#callouts { list-style: none; margin: 0; padding: 0; }
+#callouts li { position: absolute; left: 0; top: 0; width: calc(var(--col) * 1.6); padding-left: 0.6rem; border-left: var(--heavy) solid var(--ink); opacity: 0; transition: opacity 0.3s var(--out); line-height: 1.2; }
+#callouts b { display: block; font: 800 1.5rem/1 var(--title); text-transform: uppercase; }
+#callouts i { float: left; width: 1.5rem; height: 1.5rem; margin-right: 0.45rem; border: var(--fine) solid var(--ink); border-radius: 50%; font: 400 0.6875rem/1.4rem var(--data); text-align: center; }
+#callouts span { font: 400 0.75rem/1.35 var(--data); }
+
+.steps { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
+.steps a, .steps button { pointer-events: auto; }
+.step { min-height: 100vh; min-height: 100svh; padding: var(--pad); }
+.aside { min-height: 62vh; max-width: calc(15ch + var(--pad) * 2); display: flex; align-items: flex-end; font-size: 1.25rem; line-height: 1.35; }
+.nav { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: clamp(1rem, 4vh, 3rem); font-weight: 700; }
+.nav ul { display: flex; gap: clamp(1rem, 3vw, 2.25rem); list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; border-bottom: var(--fine) solid transparent; padding-bottom: 0.2rem; transition: border-color 0.25s var(--out); }
+.nav a:hover { border-color: currentColor; }
+.cover h1 { border-bottom: var(--heavy) solid var(--ink); padding-bottom: 0.08em; width: fit-content; max-width: 100%; }
+.sub { margin-top: 1rem; font-size: 1.25rem; line-height: 1.35; max-width: 34ch; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.25rem; }
+.btn, #press { font: 800 1.5rem/1 var(--title); text-transform: uppercase; text-decoration: none; background: var(--ink); color: var(--orange); border: var(--heavy) solid var(--ink); border-radius: 0; padding: 0.7rem 1.2rem 0.6rem; cursor: pointer; transition: background-color 0.2s var(--out), color 0.2s var(--out), transform 0.1s var(--out); }
+.btn:hover { background: var(--orange); color: var(--ink); }
+.note { font: 400 0.9375rem/1.3 var(--text); }
+.layers { min-height: 58vh; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.75rem; padding-bottom: calc(var(--pad) + 2vh); }
+.layers h2 { max-width: 6.5ch; }
+.layers p { max-width: 24ch; }
+.layers h2, .layers p, .aside { background: var(--orange); width: fit-content; }   /* text hides the lines behind it, like any other face in the drawing */
+.aside { background: none; }
+.aside { padding-right: 0; }
+
+/* ---- datasheet pages ---- */
+.sheet-wrap { padding: var(--pad); }
+.sheet { background: var(--page); border: var(--heavy) solid var(--ink); padding: clamp(1.25rem, 3.5vw, 3rem); max-width: 76rem; margin: 0 auto; }
+.sheet ::selection { background: var(--pen); color: var(--page); }
+.lead { margin-top: 1rem; font-size: 1.25rem; line-height: 1.4; }
+.bench { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 9fr); gap: clamp(1rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 4vw, 2.5rem); align-items: end; }
+figure { margin: 0; }
+figcaption { font: 400 0.875rem/1.4 var(--text); margin-top: 0.6rem; max-width: 52ch; }
+#xsec, #plot { width: 100%; height: auto; display: block; overflow: visible; }
+#plot text { font: 400 11px var(--data); fill: var(--ink); }
+#grid line { stroke: var(--ink); stroke-width: 1; opacity: 0.16; }
+#grid .axis { opacity: 1; stroke-width: 2.5; }
+#ghost { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: 0.45; }
+#down { stroke: var(--pen); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#up { stroke: var(--pen); stroke-width: 2; stroke-dasharray: 7 5; }
+#pen { fill: var(--pen); }
+#contact.closed { fill: var(--pen); stroke: var(--pen); }
+
+.rig { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem 1.5rem; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-top: var(--heavy) solid var(--ink); padding-top: 1.25rem; }
+#press { grid-row: span 2; background: var(--ink); color: var(--page); font-size: 2rem; padding: 1.1rem 1.6rem 0.95rem; user-select: none; touch-action: none; }
+#press:hover { background: var(--page); color: var(--ink); }
+#press.down { transform: translateY(4px); background: var(--pen); border-color: var(--pen); color: var(--page); }
+#press-hint { font: 400 0.875rem/1.3 var(--text); grid-column: 2; grid-row: 2; }
+.readout { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(3, var(--col)); margin: 0; }
+.readout dt, .titleblock dt, th { font: 700 0.875rem/1.2 var(--text); }
+.readout dd { margin: 0.15rem 0 0; font: 400 1rem/1.2 var(--data); font-variant-numeric: tabular-nums; }
+.readout output { color: var(--pen); }
+
+table { width: 100%; border-collapse: collapse; margin-top: clamp(1.5rem, 4vw, 2.5rem); border-top: var(--heavy) solid var(--ink); }
+th, td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: var(--fine) solid var(--ink); vertical-align: baseline; }
+th { width: var(--col); }
+.num { font: 400 0.9375rem/1.3 var(--data); text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ---- drawing title block closes the sheet ---- */
+.titleblock { padding: 0 var(--pad) var(--pad); }
+.titleblock dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 auto; max-width: 76rem; border: var(--heavy) solid var(--ink); }
+.titleblock div { padding: 0.6rem 0.8rem 0.7rem; border-right: var(--fine) solid var(--ink); border-bottom: var(--fine) solid var(--ink); }
+.titleblock .wide { grid-column: 1 / -1; border-right: 0; }
+.titleblock div:nth-child(5) { border-right: 0; }
+.titleblock div:nth-child(n + 2):nth-child(-n + 5) { border-bottom: var(--fine) solid var(--ink); }
+.titleblock div:last-child { border-bottom: 0; }
+.titleblock dd { margin: 0.2rem 0 0; font: 400 0.9375rem/1.35 var(--text); }
+.titleblock dd.fig { font: 400 0.875rem/1.35 var(--data); }
+
+@media (max-width: 760px) {
+  .nav ul { gap: 0.9rem; font-size: 0.9375rem; }
+  .nav li:nth-child(3) { display: none; }
+  .bench { grid-template-columns: 1fr; }
+  .section-view { max-width: 15rem; }
+  .rig { grid-template-columns: 1fr; }
+  #press { grid-row: auto; }
+  .readout, #press-hint { grid-column: 1; grid-row: auto; }
+  .readout { grid-template-columns: repeat(3, 1fr); }
+  td:nth-child(2) { display: none; }
+  .titleblock dl { grid-template-columns: 1fr 1fr; }
+  .titleblock div:nth-child(odd):not(.wide) { border-right: 0; }
+  .titleblock div:nth-child(even):not(.wide) { border-right: var(--fine) solid var(--ink); }
+  #plot text { font-size: 19px; }
+  #plot .axt { transform: translateY(18px); }
+  #ghost { stroke-width: 3; opacity: 0.6; }
+  .plot figcaption { margin-top: 1.6rem; }
+  #callouts li { border-left: 0; padding-left: 0; }
+  #callouts li { width: calc(50vw - 1.5rem); }
+  /* phones: the drawing is pinned in the lower part of the screen and the text scrolls through the band above it */
+  .scrolly { padding-top: 46svh; }
+  .stage { top: 46svh; height: 54svh; z-index: 2; background: var(--orange); border-top: var(--heavy) solid var(--ink); }
+  .steps { z-index: 1; }
+  .step { min-height: 62svh; }
+  .step.cover { min-height: 46svh; padding-bottom: 0.5rem; }
+  .layers { justify-content: flex-start; }
+  .aside { align-items: flex-start; max-width: 34ch; }
+  .sub { font-size: 1.0625rem; margin-top: 0.6rem; }
+  .actions { margin-top: 0.8rem; }
+  .nav { margin-bottom: 0.75rem; }
+  #callouts b { font-size: 1.2rem; }
+  #callouts span { font-size: 0.6875rem; }
+}

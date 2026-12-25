@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Murmuration</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%237a3b7a'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23120e22' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23120e22'/></svg>">
+<meta name="description" content="Thousands of starlings flocking at dusk, simulated on the graphics card with WebGPU. Your pointer is the falcon.">
+<style>
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2")}
+  :root{--ink:oklch(0.22 0.05 290);--paper:oklch(0.96 0.03 70)}
+  html,body{margin:0;height:100%;overflow:hidden;background:oklch(0.3 0.09 290);color:var(--ink);font:400 1rem/1.4 "Atkinson Hyperlegible",sans-serif}
+  canvas{display:block;touch-action:none;cursor:crosshair}
+  .hud{position:fixed}
+  .chip{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:.6rem .85rem}
+  h1{font:800 1.75rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0}
+  #title{top:1rem;left:1rem;max-width:19rem}
+  #title p{margin:.4rem 0 0;font-size:.9375rem}
+  #flock{display:flex;gap:.9rem;margin-top:.5rem;font-size:.9375rem}
+  a{color:inherit;text-underline-offset:.2em}
+  a[aria-current]{font-weight:700;text-decoration:none}
+  a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--paper)}  /* a band of paper under the ring, so it holds over the dark land */
+  #rules{left:1rem;bottom:1rem;display:grid;grid-template-columns:auto 9rem;gap:.35rem .8rem;align-items:center;font-weight:700;font-size:.9375rem}
+  input[type=range]{accent-color:var(--ink);width:100%;margin:0}
+  #back{right:1rem;bottom:1rem;font-size:.9375rem}
+  #nogpu{inset:0;display:none;place-items:center}
+  #nogpu .chip{max-width:26rem;padding:1.5rem}
+  #nogpu p{margin:.75rem 0 0}
+  @media (max-width:600px){#title h1 + p{font-size:.875rem;line-height:1.3}#rules{grid-template-columns:auto 6.5rem}}
+</style>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+"three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+"three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="title" class="hud chip">
+  <h1>Murmuration</h1>
+  <p>Starlings at dusk. Your pointer is the falcon: move through the flock, and press to dive.</p>
+  <nav id="flock" aria-label="Flock size">
+    <a href="?n=2048">2,000</a><a href="?n=4096">4,000</a><a href="?n=8192">8,000</a>
+  </nav>
+  <p id="slow" role="status" hidden>This is heavy going here. A flock of 2,000 will fly more smoothly.</p>
+</div>
+<form id="rules" class="hud chip" aria-label="Flocking rules">
+  <label for="r-c">Stay close</label><input id="r-c" type="range" min="0" max="3" step="0.05" value="1.1">
+  <label for="r-a">Fly in step</label><input id="r-a" type="range" min="0" max="6" step="0.1" value="2.6">
+  <label for="r-s">Keep apart</label><input id="r-s" type="range" min="0" max="60" step="1" value="26">
+</form>
+<a id="back" class="hud chip" href="../">Back to the hall</a>
+<div id="nogpu" class="hud">
+  <div class="chip">
+    <h1>This one needs WebGPU</h1>
+    <p>Every bird checks every other bird sixty times a second, and that only works on the graphics card. Your browser did not offer WebGPU. Recent Chrome, Edge and Safari do.</p>
+    <p><a href="../">Back to the hall</a></p>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

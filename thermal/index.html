@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2384c0e4'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23ff6a3d' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23ff6a3d'/></svg>">
+<style>
+  @font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2")}
+  :root{--ink:oklch(0.24 0.05 250);--paper:oklch(0.97 0.03 85)}
+  html,body{margin:0;height:100%;overflow:hidden;background:oklch(0.78 0.08 235);color:var(--ink);font:400 1rem/1.4 "Atkinson Hyperlegible",sans-serif}
+  canvas{display:block}
+  .hud{position:fixed;pointer-events:none;font-variant-numeric:tabular-nums}
+  .chip{background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:.5rem .8rem}
+  b{font:800 1.6rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+  small{font-size:.8125rem;margin-left:.25rem}
+  #score{top:1rem;left:1rem}
+  #chain{margin-left:.6rem;font-weight:700}
+  #inst{bottom:1rem;left:1rem;display:flex;gap:1.1rem}
+  #compass{top:1rem;right:1rem;display:flex;align-items:center;gap:.5rem}
+  #needle{width:2.2rem;height:2.2rem}
+  #toast{top:22%;left:50%;translate:-50% 0;font:800 1.75rem/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-align:center;opacity:0;transition:opacity .35s;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:.45rem .9rem}  /* on its own card, so it reads against the night sky too */
+  #toast:empty{display:none}
+  @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+  #keys{bottom:1rem;right:1rem;font-size:.875rem}
+  #start{position:fixed;inset:0;display:grid;place-items:center;background:oklch(0.78 0.08 235 / .55)}
+  #card{width:min(30rem,calc(100% - 2rem));padding:1.75rem}
+  h1{font:800 clamp(3rem,10vw,5.5rem)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;margin:0 0 1rem}
+  #card p{margin:0 0 .75rem}
+  button{font:800 1.125rem/1 "Bricolage Grotesque",sans-serif;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:.9rem 1.4rem;margin-top:.5rem;cursor:pointer;transition:background-color .2s,color .2s}
+  button:hover{background:var(--paper);color:var(--ink)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+  a{color:inherit}
+  #stick{display:none}
+  @media (pointer:coarse){#stick{display:block;position:fixed;inset:0;touch-action:none}#keys{display:none}}
+  @media (max-width:720px){#keys{display:none}#inst{gap:.7rem}}      /* a narrow window has no room for the key legend beside the instruments */
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="stick"></div>
+<div id="score" class="hud chip"><b id="rings">0</b><small>rings</small><span id="chain"></span></div>
+<div id="compass" class="hud chip">
+  <svg id="needle" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 7 8 0 4-7 8Z" fill="currentColor"/></svg>
+  <span><b id="dist">0</b><small>m to ring</small></span>
+</div>
+<div id="inst" class="hud chip">
+  <span><b id="spd">0</b><small>km/h</small></span>
+  <span><b id="alt">0</b><small>m</small></span>
+  <span><b id="var">0.0</b><small>m/s climb</small></span>
+</div>
+<div id="keys" class="hud chip">S pull up · W push down · A D bank · M sound</div>
+<div id="toast" class="hud"></div>
+<div id="start">
+  <div id="card" class="chip">
+    <h1>Thermal</h1>
+    <p>You have no engine. Height is your fuel: dive to gain speed, pull up to trade it back.</p>
+    <p>Fly through the rings for a push. Circle inside a rising column of specks to climb.</p>
+    <button id="go">Take off</button>
+    <p style="margin-top:1rem"><a href="../">Back to the hall</a></p>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

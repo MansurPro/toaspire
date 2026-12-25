@@ -1,0 +1,50 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+> Every fact below marked (inferred) comes from the owner's one-line brief, not from an interview. Correct anything that is wrong.
+
+## Platform
+
+web
+
+## Stack
+
+delegated: plain static HTML/CSS/JS with three.js from a CDN and no build step, so every project opens from a static file server and can be hosted anywhere. (inferred; the owner did not pick a stack)
+
+## Users
+
+People browsing the web for playable 3D demos and games: other developers, friends, and people the owner shares a link with. They arrive on a desktop browser, usually from a link, and want to try something within seconds. (inferred)
+
+## Product Purpose
+
+A collection of original browser 3D projects (websites, games in established genres, technology demos) built to learn from what people are shipping on the web and to show the owner's own take. The root page is the hub that introduces each project and links to it. Success: a visitor opens a project and plays it.
+
+## Positioning
+
+Everything here is original work that runs from a static folder with no install, no account and no downloaded assets: geometry, textures, music and sound are generated in code. (inferred from how the first project is built)
+
+## Operating Context
+
+- Reference sites are studied with REA (github.com/morluto/rea) for techniques only; code and assets are never copied.
+- Projects live in sibling folders; each is self-contained.
+
+## Capabilities and Constraints
+
+- Projects so far: `neon-district/`, a night-city driving game (courier jobs, taxi fares, sprint races, hot cars to bring in undented, police chases, ramps, drift scoring, synth radio), and `thermal/`, an engine-less glider over endless procedural islands (rings, thermals, variometer), and `tracer-65/`, a 3D product page for a concept keyboard (live technical drawing, exploded view, playable force curve), and `murmuration/`, a WebGPU flock of up to 8,192 birds that the pointer disturbs, and `skyline/` (Sixteen Storeys), a step sequencer played by building towers whose tune is stored in the link, and `marbling/`, a paper-marbling tray whose sheet is computed exactly from the list of drops and strokes. `hall/` is the hub again as a first-person walk around a yard with seventeen pavilions. `stool/` is a drafting sheet for a stool that writes its own cut list. `ferry/` is a two-minute river-crossing game. `zoetrope/` is a turntable zoetrope under a flashing lamp. `ripple/` is a ripple tank seen from above with two droppers to drag. `harmonograph/` is a pendulum drawing machine whose figure can be saved as a picture. `sundial/` draws a sundial for any latitude and moment and explains the gap between sun time and clock time; it asks for a location only if the visitor presses a button. `strider/` is a workbench for Theo Jansen's walking linkage (credited), where any bar's length can be changed and a small walker shows the result. `pinball/` is a pinball table drawn as a flat plan, with its own flipper physics and the score as the largest thing on the page. `orrery/` shows where the planets are on any date from 1800 to 2050 and what that means for the evening and morning sky. `drape/` is a sheet of cloth made only of its threads, to pull and to cut, whose offcuts stay on the floor. `tilt/` is a ball-in-a-maze game whose maze is generated to fill the window and whose whole wall tips under the pointer, the keys or a tilted phone.
+- No build step, no backend, no tracking.
+- Undecided: collection name (working name "toaspire" is taken from the folder), hosting target, licence.
+
+## Evidence on Hand
+
+- Working builds of all seventeen projects, the hub and the walkable hall, each with a `?test` self-check that passes in Chrome.
+- Nine screenshots of our own pages in `assets/img/`, each with a provenance sidecar.
+- Independent design reviews of the hub, Tracer 65, Sixteen Storeys and Marbling (captures under `.impeccable/review*/`), and one independent bug review of the scripts.
+- No testimonials, player counts, press or benchmarks exist; do not invent any.
+
+## Product Principles
+
+1. Playable in one click: the work itself is the pitch.
+2. Original over cloned: borrow genres and techniques, never names, art or levels.
+3. Small and self-contained: a project is a folder you can read in an evening.
+4. Made in code: procedural assets before downloaded ones.

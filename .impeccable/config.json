@@ -1,0 +1,127 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "neon-district/index.html"
+        ],
+        "createdAt": "2026-12-24T21:50:10.909Z",
+        "reason": "agent decided: synthwave neon game HUD/title, glow and gradient are the domain look; not user confirmed"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "neon-district/index.html"
+        ],
+        "createdAt": "2026-12-24T21:50:10.930Z",
+        "reason": "agent decided: synthwave neon game HUD/title, glow and gradient are the domain look; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans extra condensed",
+        "files": [
+          "tracer-65/style.css"
+        ],
+        "createdAt": "2026-12-24T22:24:27.491Z",
+        "reason": "agent decided: tracer-65 is a separate surface with its own world; DESIGN.md documents the hub only; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans",
+        "files": [
+          "tracer-65/style.css"
+        ],
+        "createdAt": "2026-12-24T22:24:27.508Z",
+        "reason": "agent decided: tracer-65 is a separate surface with its own world; DESIGN.md documents the hub only; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "martian mono",
+        "files": [
+          "tracer-65/style.css"
+        ],
+        "createdAt": "2026-12-24T22:24:27.524Z",
+        "reason": "agent decided: tracer-65 is a separate surface with its own world; DESIGN.md documents the hub only; not user confirmed"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "23px",
+        "files": [
+          "hub.css"
+        ],
+        "createdAt": "2026-12-24T22:41:59.365Z",
+        "reason": "agent decided: the value is in SVG user units inside the keycap diagram (renders about 12px), not a CSS type size; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "marbling/index.html"
+        ],
+        "createdAt": "2026-12-24T23:01:21.114Z",
+        "reason": "agent decided: cream is a documented DESIGN.md token (Placard Cream) and here it is literally the marbling paper under four saturated inks; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "strider/index.html"
+        ],
+        "createdAt": "2026-12-25T00:37:35.374Z",
+        "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as the ground with cobalt ink; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "menlo",
+        "files": [
+          "neon-district/index.html"
+        ],
+        "createdAt": "2026-12-25T01:12:50.941Z",
+        "reason": "agent decided: Neon District is a separate surface with its own synthwave world (monospace HUD); DESIGN.md documents the hub's system only; not user confirmed"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "neon-district/index.html"
+        ],
+        "createdAt": "2026-12-25T01:12:50.941Z",
+        "reason": "agent decided: the tracked line is a short uppercase-style HUD hint in the game's own world, not running body text; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesque\",sans-serif",
+        "files": [
+          "thermal/index.html",
+          "murmuration/index.html"
+        ],
+        "createdAt": "2026-12-25T01:12:50.941Z",
+        "reason": "agent decided: false positive, the detector split the quoted name \"Bricolage Grotesque\", which is the documented display face; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hyperlegible\",sans-serif",
+        "files": [
+          "thermal/index.html",
+          "murmuration/index.html"
+        ],
+        "createdAt": "2026-12-25T01:12:50.941Z",
+        "reason": "agent decided: false positive, the detector split the quoted name \"Atkinson Hyperlegible\", which is the documented body face; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "stool/index.html"
+        ],
+        "createdAt": "2026-12-25T03:35:04.807Z",
+        "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as drawing paper with cobalt ink; not user confirmed"
+      }
+    ]
+  }
+}

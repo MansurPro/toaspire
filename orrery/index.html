@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orrery: where the planets are tonight</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23220e29'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fdcf17' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fdcf17'/></svg>">
+<meta name="description" content="Where the eight planets are on any date from 1800 to 2050, and which of them are in the evening sky, the morning sky, or lost in the Sun's glare.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Orrery</h1>
+  <p id="how">Drag sideways to move through time.</p>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="plan" tabindex="0" role="application" aria-label="A plan of the solar system from above. Drag sideways to move through time. With the keyboard: left and right arrows move a day, with Shift a month; Home returns to today. Each planet is a button that tells you where it is in the sky."></canvas>
+<div id="bodies"></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<div class="dock">
+  <section class="panel sky" aria-labelledby="skyh">
+    <h2 id="skyh">From Earth</h2>
+    <p id="said" role="status">The planets are placed once this page's script has loaded.</p>
+    <div class="strip" id="strip"><span class="glare" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span><span class="tick" style="left:25%" aria-hidden="true"></span><span class="tick" style="left:75%" aria-hidden="true"></span></div>
+    <p class="ends" aria-hidden="true"><span>Opposite the Sun</span><span>Before sunrise</span><span>Sun's glare</span><span>After sunset</span><span>Opposite the Sun</span></p>
+  </section>
+  <form class="panel rail" id="rail" aria-label="Time and view">
+    <label class="date">Date <input type="date" id="date" min="1800-01-01" max="2050-12-31"></label>
+    <button type="button" class="btn ghost" id="today">Today</button>
+    <button type="button" class="btn ghost switch" id="play" aria-pressed="false">Run time</button>
+    <button type="button" class="btn ghost switch" id="wide" aria-pressed="false">All eight planets</button>
+  </form>
+  <p class="source"><span class="short">Drag the plan sideways to move through time. </span><span class="long">Worked out from <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL's approximate orbital elements</a>, good to a fraction of a degree from 1800 to 2050. </span>The 15° of glare is a rule of thumb: how high a planet stands depends on your latitude and the season. Sizes are not to scale.</p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
