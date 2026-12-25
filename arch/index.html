@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arch: a round ring and a pointed one, and the line that holds them up</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3ab7'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23fbf4da' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="Two stone arches of the same span, one round and one pointed: thin the ring, load the crown, strike the centering, and see which stands and why.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Arch</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="yard" role="img" aria-describedby="said" aria-label="Two arches of the same span and thickness, one round and one pointed."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinRound">round</span><span class="pin" id="pinPointed">pointed</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The two arches">
+  <div class="controls">
+    <button type="submit" class="btn" id="go">Strike the centering</button>
+    <label class="field" for="thick">Stone <output id="thickv" aria-hidden="true"></output>
+      <input type="range" id="thick" min="6" max="36" step="1" value="14"></label>
+    <label class="field" for="load">Load <output id="loadv" aria-hidden="true"></output>
+      <input type="range" id="load" min="0" max="100" step="5" value="0"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
