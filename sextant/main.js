@@ -73,7 +73,7 @@ function draw() {
   }
   const s = star(t); if (s > 0) { ctx.fillStyle = ctx.strokeStyle = PIECE; ctx.beginPath(); ctx.arc(fx, sy, 1.5 + 3 * s, 0, 7); ctx.fill(); if (s >= 1) { ctx.beginPath(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(fx + dx * 8, sy + dy * 8); ctx.lineTo(fx + dx * 14, sy + dy * 14); } ctx.stroke(); } ctx.fillStyle = ctx.strokeStyle = INK; }      // the playing piece: the star
   ctx.restore(); ctx.beginPath(); ctx.arc(fx, fy, R, 0, 7); ctx.stroke();
-  if (geo.bare) return;
+  $('pinField').hidden = !!geo.tall; if (geo.bare) return;
   // ----- the sextant: a sixth of a circle hung from its pivot, graduated to 120 because the mirrors double the angle, so the arm swings half of what it reads -----
   const rad = r => (60 + r / 2) * Math.PI / 180, at = (r, len = arc) => [px + Math.cos(rad(r)) * len, py + Math.sin(rad(r)) * len];
   ctx.beginPath(); ctx.moveTo(...at(0)); ctx.lineTo(px, py); ctx.lineTo(...at(120)); ctx.stroke(); ctx.beginPath(); ctx.arc(px, py, arc, rad(0), rad(120)); ctx.stroke();
