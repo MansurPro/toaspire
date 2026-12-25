@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Band: a strip, a half twist, and a pair of scissors</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="A paper band joined with a half twist has one side and one edge. Run a pencil round it to find out, then cut it down the middle and see what falls out.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="panel intro">
+  <h1>Band</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="paper" tabindex="0" role="application" aria-describedby="said" aria-label="A paper band with a half twist, drawn in outline."></canvas>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The band">
+  <div class="controls">
+    <button type="button" class="btn" id="cut">Cut down the middle</button>
+    <fieldset class="count"><legend>Half twists</legend>
+      <label><input type="radio" name="twists" value="0" aria-label="0: no twist"><span>0</span></label>
+      <label><input type="radio" name="twists" value="1" aria-label="1: one half twist"><span>1</span></label>
+      <label><input type="radio" name="twists" value="2" aria-label="2: two half twists"><span>2</span></label>
+      <label><input type="radio" name="twists" value="3" aria-label="3: three half twists"><span>3</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="pencil">Run a pencil round</button>
+    <button type="button" class="btn ghost" id="spin" aria-pressed="true">Turning</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+
+<div class="panel" id="nogl" hidden>
+  <h1>This band needs WebGL</h1>
+  <p>Your browser did not offer it, so it cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
