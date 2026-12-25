@@ -98,9 +98,11 @@ for (const fam of FAMILIES) { const g = document.createElement('span'); g.classN
 for (let i = 0; i < 30; i++) { const pin = document.createElement('span'); pin.className = 'pin small'; pin.hidden = true; $('msg').append(pin); }
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key.length !== 1 || e.target.closest?.('a')) return; const ch = e.key.toUpperCase(); if (LETTERS[ch] && state === 'run') { e.preventDefault(); answer(ch); } });
 $('key').addEventListener('click', () => { keyOn = !keyOn; if (keyOn) usedKey = true; said(keyOn ? 'The key is back: every letter button shows its flags.' : 'The key is put away: the buttons show letters only. A message read through like this has its own best.'); tell(); });
+let asked = 0;
 $('rail').addEventListener('submit', e => {
   e.preventDefault();
-  seed = (seed * 7 + 13) % 99991; words = message(seed); w = l = 0; got = []; clock = 0; wrong = 0; state = 'run'; mineTo = [0, 0]; hold = 0; usedKey = keyOn;
+  if (state === 'run' && done() && performance.now() - asked > 3000) { asked = performance.now(); return said('Press again to drop this message and start another.'); }
+  asked = 0; seed = (seed * 7 + 13) % 99991; words = message(seed); w = l = 0; got = []; clock = 0; wrong = 0; state = 'run'; mineTo = [0, 0]; hold = 0; usedKey = keyOn;
   said(`Four words are coming, a letter at a time. Answer each${matchMedia('(pointer: coarse)').matches ? '' : ' on the keyboard or'} with the buttons below.`); next();
 });
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; last = performance.now(); });
