@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tack: the way upwind is a zigzag</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><path d='M8 27l8-9l-7-8l8-7' fill='none' stroke='%231b3ab7' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M22 22l3-7l3 7z' fill='%23f0683f' stroke='%231b3ab7' stroke-width='1.5'/></svg>">
+<meta name="description" content="A boat, and a buoy straight upwind. No sail will point at the wind, so steer off it, gain what you can, and turn through the wind to gain on the other side. Beat your own time to the buoy.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Tack</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="Seen from above: a boat in a channel, a buoy upwind of it."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinWind">wind</span><span class="pin" id="pinBuoy">buoy</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The boat">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Cast off</button>
+    <label class="field" for="h">Helm <output id="hv" aria-hidden="true"></output>
+      <input type="range" id="h" min="-120" max="120" step="5" value="0"></label>
+    <button type="button" class="btn ghost" id="again">Back to the start</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
