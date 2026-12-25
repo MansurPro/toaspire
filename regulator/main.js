@@ -50,7 +50,7 @@ function resize() {
 function dial([x, y], r, secs, hourOnly) {
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, l = k % 3 ? .9 : .82; ctx.moveTo(x + Math.sin(a) * r * l, y - Math.cos(a) * r * l); ctx.lineTo(x + Math.sin(a) * r, y - Math.cos(a) * r); } ctx.stroke();
   const hand = (turn, len) => { const a = turn * 2 * Math.PI; ctx.moveTo(x - Math.sin(a) * r * .08, y + Math.cos(a) * r * .08); ctx.lineTo(x + Math.sin(a) * r * len, y - Math.cos(a) * r * len); };
-  ctx.beginPath(); hand(secs / 43200, .5); if (!hourOnly) { hand(secs / 3600, .78); ctx.stroke(); ctx.beginPath(); ctx.lineWidth = 2; hand(secs / 60, .9); const a = secs / 60 * 2 * Math.PI; ctx.moveTo(x + Math.sin(a) * r * .62, y - Math.cos(a) * r * .62); ctx.arc(x + Math.sin(a) * r * .58, y - Math.cos(a) * r * .58, 3.5, 0, 7); } ctx.stroke();      // the seconds hand carries a small ring, to tell it from the minute hand ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
+  ctx.beginPath(); hand(secs / 43200, .5); if (!hourOnly) { hand(secs / 3600, .78); ctx.stroke(); ctx.beginPath(); ctx.lineWidth = 2; hand(secs / 60, .9); const a = secs / 60 * 2 * Math.PI; ctx.moveTo(x + Math.sin(a) * r * .62, y - Math.cos(a) * r * .62); ctx.arc(x + Math.sin(a) * r * .58, y - Math.cos(a) * r * .58, 3.5, 0, 7); } ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();      // (the seconds hand carries a small ring, to tell it from the minute hand)
 }
 // The chart's height for an error: evenly spaced at 1 s, 10 s, 100 s, 1000 s a day either way, so the last seconds are as plain as the first minutes.
 const rise = e => Math.sign(e) * Math.log10(1 + Math.abs(e)) / Math.log10(1001);
@@ -81,7 +81,7 @@ const nudge = by => { if (running || done) return; turns = Math.max(-40, Math.mi
 $('up').addEventListener('click', () => nudge(STEP)); $('down').addEventListener('click', () => nudge(-STEP));
 $('nut').addEventListener('keydown', e => { if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); nudge(e.key === 'PageUp' ? 1 : -1); } if (e.key === 'Enter') { e.preventDefault(); $('go').click(); } });      // a page key is one whole turn; Enter lets the day pass
 $('go').addEventListener('click', () => { if (running) return; if (done) return fresh(); running = 1e-6; mine = truth = 0; said('A day goes by.'); tell(); });
-$('nut').addEventListener('input', e => { if (running) { e.target.value = turns * 12; return; } turns = +e.target.value / 12; tell(); draw(); });
+$('nut').addEventListener('input', e => { if (running || done) { e.target.value = Math.round(turns * 12); return; }      // not while the day runs, nor once the clock is set turns = +e.target.value / 12; tell(); draw(); });
 $('nut').addEventListener('change', () => { if (!running && !done) said(`Nut ${turnsWords(turns)}. ${days.length ? 'Let a day pass to see what that did.' : 'Raising the bob quickens the clock.'}`); });
 $('rail').addEventListener('submit', e => e.preventDefault());
 addEventListener('blur', () => { away = true; }); addEventListener('focus', () => { away = false; last = performance.now(); });
