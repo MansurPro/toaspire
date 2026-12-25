@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roads: four towns and the least road that joins them</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><path d='M6 6l6 10l-6 10M26 6l-6 10l6 10M12 16h8' fill='none' stroke='%23231127' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="description" content="Join four towns with the least road. Drag two junctions out in the fields and watch the total; at the least there can be, three roads meet at 120 degrees, as soap film does.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Roads</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="application" tabindex="0" aria-describedby="said" aria-label="A map of four towns joined by roads through two junctions."></canvas>
+
+<div id="pins" aria-hidden="true"><span class="pin" id="pin00" hidden></span><span class="pin" id="pin01" hidden></span><span class="pin" id="pin02" hidden></span><span class="pin" id="pin10" hidden></span><span class="pin" id="pin11" hidden></span><span class="pin" id="pin12" hidden></span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The map">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Let soap find it</button>
+    <fieldset class="count"><legend>Towns</legend>
+      <label><input type="radio" name="lay" value="square" checked><span>Square</span></label>
+      <label><input type="radio" name="lay" value="oblong"><span>Oblong</span></label>
+      <label><input type="radio" name="lay" value="odd"><span>Uneven</span></label>
+    </fieldset>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>

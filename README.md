@@ -31,7 +31,7 @@ Each picture opens the live page.
 | [![Tesseract](assets/img/tesseract.webp)](https://mansurpro.github.io/toaspire/tesseract/)<br>**[Tesseract](https://mansurpro.github.io/toaspire/tesseract/)** | [![Balance](assets/img/balance.webp)](https://mansurpro.github.io/toaspire/balance/)<br>**[Balance](https://mansurpro.github.io/toaspire/balance/)** | [![Rotor](assets/img/rotor.webp)](https://mansurpro.github.io/toaspire/rotor/)<br>**[Rotor](https://mansurpro.github.io/toaspire/rotor/)** |
 | [![Engine](assets/img/engine.webp)](https://mansurpro.github.io/toaspire/engine/)<br>**[Engine](https://mansurpro.github.io/toaspire/engine/)** | [![Key](assets/img/key.webp)](https://mansurpro.github.io/toaspire/key/)<br>**[Key](https://mansurpro.github.io/toaspire/key/)** | [![Stops](assets/img/stops.webp)](https://mansurpro.github.io/toaspire/stops/)<br>**[Stops](https://mansurpro.github.io/toaspire/stops/)** |
 | [![Moiré](assets/img/moire.webp)](https://mansurpro.github.io/toaspire/moire/)<br>**[Moiré](https://mansurpro.github.io/toaspire/moire/)** | [![Cup](assets/img/cup.webp)](https://mansurpro.github.io/toaspire/cup/)<br>**[Cup](https://mansurpro.github.io/toaspire/cup/)** | [![Sunflower](assets/img/sunflower.webp)](https://mansurpro.github.io/toaspire/sunflower/)<br>**[Sunflower](https://mansurpro.github.io/toaspire/sunflower/)** |
-| [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | | |
+| [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | [![Roads](assets/img/roads.webp)](https://mansurpro.github.io/toaspire/roads/)<br>**[Roads](https://mansurpro.github.io/toaspire/roads/)** | |
 
 ## Running it
 
@@ -98,7 +98,8 @@ Each picture opens the live page.
 | `cup/` | Light toy: the bright curve in a teacup, built up from straight rays bounced once off the wall |
 | `sunflower/` | Growing toy: two seed heads side by side, the golden angle against an angle of your own |
 | `descent/` | Racing toy: three beads down three wires, the straight one, the fastest curve there is, and one you bend |
-| `hall/` | The hub again as a first-person walk: a yard with fifty-eight flat-coloured pavilions, one project framed in each |
+| `roads/` | Map puzzle: join four towns with the least road by dragging two forks, or let soap film find it |
+| `hall/` | The hub again as a first-person walk: a yard with fifty-nine flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
