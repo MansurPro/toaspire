@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the hub's content again as a first-person walk; one of the collection's pages. Mode: Experience.
 World: inherits the hub's system (root DESIGN.md), using its Instrument Walls layout and Instrument Drawing language: a full-viewport drawing in the room's ink on faces of the room's ground, a title placard, the readout chip, and a ruled list of rooms. The page chrome takes the two colours of the room you are standing in.
-Content: a yard (yellow/ink) with twenty-one open-fronted pavilions fanned on an arc facing the gate: Neon District (cobalt/cream), Thermal (cream/cobalt), Tracer 65 (tomato/ink), Murmuration (ink/tomato), Sixteen Storeys (cobalt/cream), Orrery (ink/yellow), Sundial (yellow/ink), Marbling (cream/cobalt), Tilt (tomato/ink), Pinball (cobalt/cream), Drape (ink/cream), Strider (cream/cobalt), Ripple Tank (yellow/ink), Harmonograph (cobalt/cream), Zoetrope (tomato/ink), Ferry (cobalt/cream), Monochord (ink/yellow), Stool (cream/cobalt), Hump Yard (ink/cream), Signal Box (tomato/ink), Mirrors (ink/tomato), and a dashed empty plot for the next one. Each pavilion has one real screenshot of the project on its back wall and its name lettered on the fascia.
+Content: a yard (yellow/ink) with twenty-two open-fronted pavilions fanned on an arc facing the gate: Neon District (cobalt/cream), Thermal (cream/cobalt), Tracer 65 (tomato/ink), Murmuration (ink/tomato), Sixteen Storeys (cobalt/cream), Orrery (ink/yellow), Sundial (yellow/ink), Marbling (cream/cobalt), Tilt (tomato/ink), Pinball (cobalt/cream), Drape (ink/cream), Strider (cream/cobalt), Ripple Tank (yellow/ink), Harmonograph (cobalt/cream), Zoetrope (tomato/ink), Ferry (cobalt/cream), Monochord (ink/yellow), Stool (cream/cobalt), Hump Yard (ink/cream), Signal Box (tomato/ink), Mirrors (ink/tomato), Quay Crane (cobalt/cream), and a dashed empty plot for the next one. Each pavilion has one real screenshot of the project on its back wall and its name lettered on the fascia.
 Action: walk up to a frame and open the project (E, Enter, click while looking, or tap); the list of rooms gives the same six links without walking.
 Constraints: static files, three.js from a CDN. No interview took place; the owner asked not to be interrupted.
 
@@ -21,7 +21,7 @@ OWN-WORLD: The hub's pairings as flat unlit architecture: a yellow yard ruled wi
 
 STORY: The visitor sees the pavilions with their names and pictures, walks into one, and opens the project.
 
-FIRST VIEWPORT: From the gate: the yellow yard, "Walk the hall." lettered on the ground inside a paving ring, and the twenty-one pavilions in a fan across the middle of the view, each open front showing its capture under its name. Title placard top left, readout top centre naming where you stand, list of places bottom left.
+FIRST VIEWPORT: From the gate: the yellow yard, "Walk the hall." lettered on the ground inside a paving ring, and the twenty-two pavilions in a fan across the middle of the view, each open front showing its capture under its name. Title placard top left, readout top centre naming where you stand, list of places bottom left.
 
 ADAPTATION: a tall (portrait) window cannot show the whole fan legibly, so it starts close with three pavilions filling its width; the rest are a turn away and all are in the list of places.
 
