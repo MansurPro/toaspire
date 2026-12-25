@@ -34,7 +34,7 @@ Each picture opens the live page.
 | [![Descent](assets/img/descent.webp)](https://mansurpro.github.io/toaspire/descent/)<br>**[Descent](https://mansurpro.github.io/toaspire/descent/)** | [![Roads](assets/img/roads.webp)](https://mansurpro.github.io/toaspire/roads/)<br>**[Roads](https://mansurpro.github.io/toaspire/roads/)** | [![Nim](assets/img/nim.webp)](https://mansurpro.github.io/toaspire/nim/)<br>**[Nim](https://mansurpro.github.io/toaspire/nim/)** |
 | [![Sieve](assets/img/sieve.webp)](https://mansurpro.github.io/toaspire/sieve/)<br>**[Sieve](https://mansurpro.github.io/toaspire/sieve/)** | [![Tower](assets/img/tower.webp)](https://mansurpro.github.io/toaspire/tower/)<br>**[Tower](https://mansurpro.github.io/toaspire/tower/)** | [![Curve](assets/img/curve.webp)](https://mansurpro.github.io/toaspire/curve/)<br>**[Curve](https://mansurpro.github.io/toaspire/curve/)** |
 | [![Life](assets/img/life.webp)](https://mansurpro.github.io/toaspire/life/)<br>**[Life](https://mansurpro.github.io/toaspire/life/)** | [![Wells](assets/img/wells.webp)](https://mansurpro.github.io/toaspire/wells/)<br>**[Wells](https://mansurpro.github.io/toaspire/wells/)** | [![Parity](assets/img/parity.webp)](https://mansurpro.github.io/toaspire/parity/)<br>**[Parity](https://mansurpro.github.io/toaspire/parity/)** |
-| [![Snowflake](assets/img/snowflake.webp)](https://mansurpro.github.io/toaspire/snowflake/)<br>**[Snowflake](https://mansurpro.github.io/toaspire/snowflake/)** | | |
+| [![Snowflake](assets/img/snowflake.webp)](https://mansurpro.github.io/toaspire/snowflake/)<br>**[Snowflake](https://mansurpro.github.io/toaspire/snowflake/)** | [![Doors](assets/img/doors.webp)](https://mansurpro.github.io/toaspire/doors/)<br>**[Doors](https://mansurpro.github.io/toaspire/doors/)** | |
 
 ## Running it
 
@@ -110,7 +110,8 @@ Each picture opens the live page.
 | `wells/` | Map toy: wells on a common, the parishes that going to the nearest makes, and a drift that evens them |
 | `parity/` | Code game: seven bits in three circles, one spoiled on the way, and the odd circles that say which |
 | `snowflake/` | Folding toy: a triangle's edge folded again and again, endless round an area that stalls |
-| `hall/` | The hub again as a first-person walk: a yard with sixty-seven flat-coloured pavilions, one project framed in each |
+| `doors/` | Game of chance: three doors, one prize, keep or swap, and a tally that settles the argument |
+| `hall/` | The hub again as a first-person walk: a yard with sixty-eight flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doors: keep your door or swap, and what the tally says</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><rect x='4' y='7' width='6' height='18' fill='%23231127'/><rect x='13' y='7' width='6' height='18' fill='none' stroke='%23231127' stroke-width='2' stroke-dasharray='3 2'/><rect x='22' y='7' width='6' height='18' fill='%23231127'/></svg>">
+<meta name="description" content="A prize behind one of three doors. Choose one; the host opens an empty one of the others and offers a swap. Play it, or play two hundred at a press, and see why swapping wins two times in three.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Doors</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<main class="board" id="board" aria-label="The doors"></main>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The game">
+  <div class="controls">
+    <button type="button" class="btn" id="again" hidden>Deal again</button>
+    <button type="button" class="btn ghost" id="many" hidden>Play a hundred each way</button>
+    <fieldset class="count"><legend>Doors</legend>
+      <label><input type="radio" name="n" value="3" checked><span>3</span></label>
+      <label><input type="radio" name="n" value="10"><span>10</span></label>
+    </fieldset>
+    <p id="said" role="status"></p>
+    <p class="source">The Monty Hall problem, named for the host of an American television game show; put in this form by Steve Selvin, 1975.</p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
