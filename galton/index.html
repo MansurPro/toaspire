@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galton: balls through pegs, and the heap that chance builds</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/></svg>">
+<meta name="description" content="Pour balls through rows of pegs. Each one bounces left or right by chance alone, and the heap in the bins comes out the same shape every time.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Galton</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="board" role="img" aria-describedby="said" aria-label="A board of rows of pegs over a row of bins, with a dashed outline of the heap chance predicts."></canvas>
+<div id="pins" aria-hidden="true"><div id="ways"></div><span class="pin" id="pinWays">ways to land here</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The board">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Pour</button>
+    <fieldset class="count"><legend>Pace</legend>
+      <label><input type="radio" name="rate" value="trickle" checked aria-label="a trickle, four balls a second"><span>Trickle</span></label>
+      <label><input type="radio" name="rate" value="pour" aria-label="a stream, forty balls a second"><span>Stream</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost" id="lot">A thousand at once</button>
+    <fieldset class="count"><legend>Rows</legend>
+      <label><input type="radio" name="rows" value="6"><span>6</span></label>
+      <label><input type="radio" name="rows" value="10" checked><span>10</span></label>
+      <label><input type="radio" name="rows" value="14"><span>14</span></label>
+    </fieldset>
+    <label class="field" for="lean">Lean <output id="leanv" aria-hidden="true"></output>
+      <input type="range" id="lean" min="30" max="70" step="5" value="50"></label>
+    <button type="button" class="btn ghost" id="clear">Empty</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
