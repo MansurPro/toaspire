@@ -19,7 +19,7 @@ Each picture opens the live page.
 | [![Ripple Tank](assets/img/ripple.webp)](https://mansurpro.github.io/toaspire/ripple/)<br>**[Ripple Tank](https://mansurpro.github.io/toaspire/ripple/)** | [![Harmonograph](assets/img/harmonograph.webp)](https://mansurpro.github.io/toaspire/harmonograph/)<br>**[Harmonograph](https://mansurpro.github.io/toaspire/harmonograph/)** | [![Zoetrope](assets/img/zoetrope.webp)](https://mansurpro.github.io/toaspire/zoetrope/)<br>**[Zoetrope](https://mansurpro.github.io/toaspire/zoetrope/)** |
 | [![Ferry](assets/img/ferry.webp)](https://mansurpro.github.io/toaspire/ferry/)<br>**[Ferry](https://mansurpro.github.io/toaspire/ferry/)** | [![Stool](assets/img/stool.webp)](https://mansurpro.github.io/toaspire/stool/)<br>**[Stool](https://mansurpro.github.io/toaspire/stool/)** | [![Hump Yard](assets/img/hump.webp)](https://mansurpro.github.io/toaspire/hump/)<br>**[Hump Yard](https://mansurpro.github.io/toaspire/hump/)** |
 | [![Monochord](assets/img/monochord.webp)](https://mansurpro.github.io/toaspire/monochord/)<br>**[Monochord](https://mansurpro.github.io/toaspire/monochord/)** | [![Signal Box](assets/img/signal.webp)](https://mansurpro.github.io/toaspire/signal/)<br>**[Signal Box](https://mansurpro.github.io/toaspire/signal/)** | [![Mirrors](assets/img/mirrors.webp)](https://mansurpro.github.io/toaspire/mirrors/)<br>**[Mirrors](https://mansurpro.github.io/toaspire/mirrors/)** |
-| [![Quay Crane](assets/img/crane.webp)](https://mansurpro.github.io/toaspire/crane/)<br>**[Quay Crane](https://mansurpro.github.io/toaspire/crane/)** | | |
+| [![Quay Crane](assets/img/crane.webp)](https://mansurpro.github.io/toaspire/crane/)<br>**[Quay Crane](https://mansurpro.github.io/toaspire/crane/)** | [![Loom](assets/img/loom.webp)](https://mansurpro.github.io/toaspire/loom/)<br>**[Loom](https://mansurpro.github.io/toaspire/loom/)** | |
 
 ## Running it
 
@@ -50,7 +50,8 @@ Each picture opens the live page.
 | `signal/` | Sorting game on a track diagram: stroke a road across the points so each lettered wagon reaches its siding |
 | `mirrors/` | Drawing toy: a round sheet with mirrors crossing at its middle, every stroke seen again in each, saved as a picture |
 | `crane/` | Twelve-box game: a quay crane whose load swings as a pendulum, and a ship that lists if loaded unevenly |
-| `hall/` | The hub again as a first-person walk: a yard with twenty-two flat-coloured pavilions, one project framed in each |
+| `loom/` | Pattern toy: eight warp and eight weft threads in two colours and a weave, making houndstooth, gingham or hairlines |
+| `hall/` | The hub again as a first-person walk: a yard with twenty-three flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 

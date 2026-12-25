@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loom: two colours of thread and the cloth they make</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f5cd1c'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23231127' stroke-width='4'/><circle cx='16' cy='16' r='2.5' fill='%23231127'/></svg>">
+<meta name="description" content="Set the colours of eight warp threads and eight weft threads, choose a weave, and see the cloth they make: houndstooth, gingham, hairlines, or one of your own.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Loom</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="cloth" role="img" aria-label="A piece of cloth drawn thread by thread."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinWarp">warp</span><span class="pin" id="pinWeft">weft</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="The loom">
+  <div class="controls">
+    <fieldset class="count"><legend>Weave</legend>
+      <label><input type="radio" name="weave" value="plain"><span>Plain</span></label>
+      <label><input type="radio" name="weave" value="twill" checked><span>Twill</span></label>
+      <label><input type="radio" name="weave" value="basket"><span>Basket</span></label>
+    </fieldset>
+    <fieldset class="threads" id="warp"><legend>Warp</legend></fieldset>
+    <fieldset class="threads" id="weft"><legend>Weft</legend></fieldset>
+    <button type="button" class="btn ghost" id="shift">Shift the weft</button>
+  </div>
+  <p id="said" role="status"></p>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
