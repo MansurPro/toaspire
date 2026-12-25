@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Descent: three beads, three wires, and the fastest way down</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><path d='M5 8q6 20 22 14' fill='none' stroke='%231b3ab7' stroke-width='4' stroke-linecap='round'/><circle cx='13' cy='20' r='4' fill='%23f0683f'/></svg>">
+<meta name="description" content="Three beads slide from one peg to another: down a straight wire, down the fastest curve there is, and down a wire you bend yourself. The shortest way is not the quickest.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="panel intro">
+  <h1>Descent</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+
+<canvas id="wall" role="img" aria-describedby="said" aria-label="Three wires from one peg down to another, with a bead on each."></canvas>
+<div id="pins" aria-hidden="true"><span class="pin" id="pinLine">straight</span><span class="pin" id="pinFast">the fastest</span><span class="pin" id="pinMine">yours</span></div>
+
+<output class="readout" id="readout" aria-live="off"></output>
+
+<form class="panel rail" id="rail" aria-label="Your wire">
+  <div class="controls">
+    <button type="button" class="btn" id="go">Let go</button>
+    <label class="field" for="dip">Sag <output id="dipv" aria-hidden="true"></output>
+      <input type="range" id="dip" min="0" max="0.65" step="0.01" value="0.12"></label>
+    <label class="field" for="low">Sags most <output id="lowv" aria-hidden="true"></output>
+      <input type="range" id="low" min="0.2" max="0.9" step="0.01" value="0.5"></label>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<script type="module" src="main.js"></script>
+</body>
+</html>
