@@ -66,7 +66,7 @@ function draw() {
   const px = wallX + 16; ctx.beginPath(); ctx.moveTo(px, Y(BED)); ctx.lineTo(px, Y(7)); for (let m = Math.ceil(BED); m <= 7; m++) { ctx.moveTo(px, Y(m)); ctx.lineTo(px + (m % 2 ? 7 : 12), Y(m)); } ctx.stroke();      // the tide pole, a mark at each metre
   if (h > BED) { ctx.beginPath(); ctx.moveTo(wallX, Y(h)); ctx.lineTo(x1, Y(h)); for (let y = Y(h) + 9, row = 0; y < Y(BED) - 3; y += 9, row++) for (let x = wallX + 36 + (row % 2) * 9; x < x1 - 8; x += 18) { ctx.moveTo(x, y); ctx.lineTo(x + 7, y); } ctx.stroke(); }      // the water: its surface, and dashes down to the bed
   // the playing piece: the boat, drawn to the wall's own scale, her keel as deep as she draws; she lies over on the bed as the water leaves her
-  const keel = Math.max(BED, h - DRAUGHT), hull = 1.2 * z, u = hull * .95, bx = wallX + (x1 - wallX) * .62; heel += ((h < BED + DRAUGHT ? Math.min(1, (BED + DRAUGHT - h) / .5) * .2 : 0) - heel) * .2;
+  const keel = Math.max(BED, h - DRAUGHT), hull = 1.2 * z, u = hull * .95, bx = wallX + (x1 - wallX) * .62; heel += ((h < BED + DRAUGHT ? Math.min(1, (BED + DRAUGHT - h) / .5) * .2 : 0) - heel) * (still.matches ? 1 : .2);
   ctx.save(); ctx.translate(bx - u * .8, Y(keel)); ctx.rotate(-heel); ctx.fillStyle = PIECE; ctx.beginPath(); ctx.moveTo(-u * .2, -hull); ctx.lineTo(u * 1.8, -hull); ctx.lineTo(u * 1.5, 0); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); ctx.fillRect(u * .7, -hull * 2.3, 3, hull * 1.3); ctx.restore(); ctx.fillStyle = INK;
   $('pinPole').style.cssText = `left:${px + 16}px;top:${Y(7) - 6}px`;
   // ----- the charts. Above: each of the three waves over the two days about this hour, the rule standing in their middle. Below: all three added, over the fifteen days. One scale for all four. -----
@@ -91,7 +91,7 @@ function draw() {
 // ---------- hands ----------
 const set = v => { t = Math.max(0, Math.min(SPAN - .01, v)); tell(!going && !drag); draw(); };
 $('go').addEventListener('click', () => { touched = true; going = !going; if (going && t > SPAN - 1) t = 0; tell(); });
-$('rail').addEventListener('input', e => { const id = e.target.id; if (id === 'time') { going = false; set(+e.target.value); } else { const k = ['moon', 'sun', 'daily'].indexOf(id); if (k >= 0) { amps[k] = +e.target.value; tell(false); draw(); } } });
+$('rail').addEventListener('input', e => { const id = e.target.id; if (id === 'time') { touched = true; going = false; set(+e.target.value); } else { const k = ['moon', 'sun', 'daily'].indexOf(id); if (k >= 0) { amps[k] = +e.target.value; tell(false); draw(); } } });
 $('rail').addEventListener('change', () => tell());
 $('rail').addEventListener('submit', e => e.preventDefault());
 const scrub = e => { touched = true; going = false; set((e.clientX - geo.cx) / geo.cw * SPAN); };
