@@ -2,7 +2,7 @@
 
 Original browser 3D projects. Static files, no build step.
 
-**Live: https://mansurpro.github.io/toaspire/** (the hub), or [walk the hall](https://mansurpro.github.io/toaspire/hall/). It is served by GitHub Pages straight from `main`, so a push is a deploy.
+**Live: https://mansurpro.github.io/toaspire/** (the hub), or [walk the hall](https://mansurpro.github.io/toaspire/hall/). It is served by GitHub Pages straight from `main`, so a push is a deploy. Made by [Mansurbek Satarov](https://mansurpro.github.io/).
 
 ![The hub: a yellow wall reading "Please touch." beside a plate of sand](assets/img/share.jpg)
 
