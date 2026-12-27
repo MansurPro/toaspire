@@ -154,6 +154,15 @@
         ],
         "createdAt": "2026-12-25T11:15:00.000Z",
         "reason": "agent decided: the cream wall is one of the hall's five documented enamels (DESIGN.md), used here as the ground for a cobalt tackle and a tomato load; not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "switchback/index.html"
+        ],
+        "createdAt": "2026-12-27T01:47:49.103Z",
+        "reason": "agent decided: Placard Cream is one of the hall's five documented enamels (DESIGN.md) and cream with cobalt a shipped pairing; not user confirmed"
       }
     ]
   }
