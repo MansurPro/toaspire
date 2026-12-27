@@ -85,3 +85,14 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
 /* A short window: the drawn strip gives its height to the wheel; its caption still carries the reason. */
 @media (max-height: 640px) { .strip { display: none; } }
 .readout:empty { display: none; }
+/* A phone on its side: the rail stands as a column down the right, the readout at the left foot, and the wheel takes the rest at full height. */
+@media (max-height: 560px) and (min-width: 700px) {
+  .rail { left: auto; right: var(--pad); top: var(--pad); bottom: auto; width: 17rem; max-height: calc(100% - var(--pad) * 2); margin: 0; padding: 0.6rem 0.7rem; overflow-y: auto; }
+  #said { flex-basis: 100%; line-height: 1.3; min-height: 0; }
+  .readout { top: auto; bottom: 0.5rem; left: var(--pad); right: auto; translate: none; min-width: 0; max-width: calc(100% - 17rem - var(--pad) * 3); white-space: normal; line-height: 1.3; text-align: left; padding: 0.4rem 0.8rem; }
+  .btn { padding: 0.6rem 0.9rem; }
+  .striplabel { display: none; }      /* it explains the strip, and there is no strip here */
+  .ratios { flex-wrap: wrap; }
+  .ratios legend { float: none; width: 100%; margin: 0 0 0.4rem; }
+  .field { flex: 1 1 6rem; width: auto; }
+}

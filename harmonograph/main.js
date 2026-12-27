@@ -78,9 +78,10 @@ $('swing').addEventListener('click', () => {
 });
 $('save').addEventListener('click', () => {
   if (swinging) settle('');
-  draw();                                                                // the print is the figure with its tracks, cut square out of the wall, not the whole window
-  const k = renderer.getPixelRatio(), side = Math.round((2 * EDGE + .3) * view.z * k), cut = document.createElement('canvas'); cut.width = cut.height = side;
-  cut.getContext('2d').drawImage(canvas, Math.round(view.cx * k - side / 2), Math.round(view.cy * k - side / 2), side, side, 0, 0, side, side);      // the camera is slid so that the middle of figure-and-tracks sits at (cx, cy)
+  // The print is the figure with its tracks, drawn again on a square of its own, two thousand pixels a side, whatever the size of the window.
+  const S = 2000, half = EDGE + .15, cut = document.createElement('canvas'), cam = new THREE.OrthographicCamera(-half - .08, half - .08, half, -half, -1, 1); cut.width = cut.height = S;
+  renderer.setPixelRatio(1); renderer.setSize(S, S, false); for (const m of [fine, rule]) m.resolution.set(half * 2 * view.z, half * 2 * view.z);
+  renderer.render(scene, cam); cut.getContext('2d').drawImage(canvas, 0, 0); resize();
   cut.toBlob(blob => { if (!blob) return said('The picture could not be made.'); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `harmonograph-${a}-${b}-off${off}-phase${phase}.png`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 2000); said('Saved as a picture.'); });
 });
 

@@ -71,10 +71,11 @@ h1 { font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--display); letter-spacing: -0.
   #said { min-height: 4.4em; }      /* three lines kept, so a long sentence never moves the field */
   .btn { padding: 0.75rem 0.8rem; font-size: 0.9375rem; }
 }
-/* A short, wide window: the button and its line go up beside the title, the readout down to the foot, and the field takes the height. */
+/* A phone on its side: the rail stands as a column down the right, the readout at the left foot, and the drawing takes the rest at full height. */
 @media (max-height: 560px) and (min-width: 700px) {
-  .rail { bottom: auto; top: var(--pad); left: auto; right: var(--pad); width: min(36rem, 60%); padding: 0.4rem 0.6rem; }
-  #said { line-height: 1.3; min-height: 3.9em; }
-  .readout { top: auto; bottom: 0.5rem; left: 50%; right: auto; translate: -50% 0; padding: 0.4rem 0.8rem; }
+  .rail { left: auto; right: var(--pad); top: var(--pad); bottom: auto; width: 17rem; max-height: calc(100% - var(--pad) * 2); margin: 0; padding: 0.6rem 0.7rem; overflow-y: auto; }
+  #said { flex-basis: 100%; line-height: 1.3; min-height: 0; }
+  .readout { top: auto; bottom: 0.5rem; left: var(--pad); right: auto; translate: none; min-width: 0; max-width: calc(100% - 17rem - var(--pad) * 3); white-space: normal; line-height: 1.3; text-align: left; padding: 0.4rem 0.8rem; }
   .btn { padding: 0.6rem 0.9rem; }
+  .field { flex: 1 1 100%; width: auto; }
 }

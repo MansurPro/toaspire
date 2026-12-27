@@ -109,16 +109,16 @@ function draw() {
 }
 function resize() {
   const go = $('go'), was = go.hidden; go.hidden = false;                 // measured with its button showing, so the button's arrival does not move the drawing
-  const rail = document.querySelector('.rail').getBoundingClientRect(), high = rail.top < innerHeight * .3, read = $('readout').getBoundingClientRect(); go.hidden = was;
-  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, high ? rail.bottom : read.bottom) + 10, bottom = (high ? read.top : rail.top) - 10;
-  const w = innerWidth, h = Math.max(120, bottom - top), cy = top + h / 2;
+  const rail = document.querySelector('.rail').getBoundingClientRect(), side = rail.left > innerWidth / 2, read = $('readout').getBoundingClientRect(); go.hidden = was;
+  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, side ? 0 : read.bottom) + 10, bottom = (side ? read.top : rail.top) - 10;
+  const w = side ? rail.left : innerWidth, h = Math.max(120, bottom - top), cy = top + h / 2;
   LOOK.set(2.5, h > w ? 12 : 8.5, 10).normalize();                        // steeper in a tall window, where the field would otherwise be a sliver
   camera.position.copy(LOOK).multiplyScalar(40); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;       // what must be in the picture, as the camera sees it: the whole field, and the air over all but its far edge
   for (const [x, y, z] of [-FIELD - .4, FIELD + .4].flatMap(x => [[x, 0, -FIELD - .3], [x, 0, FIELD + .2], [x, TOP + 1.6, -1.5], [x, TOP + 1.6, FIELD]])) { const v = new THREE.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
   const z = zoom = Math.min((w - 20) / (x1 - x0), h / (y1 - y0)), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, innerHeight, false); rule.resolution.set(w, innerHeight);
-  camera.left = mx - w / 2 / z; camera.right = mx + w / 2 / z; camera.top = my + cy / z; camera.bottom = my - (innerHeight - cy) / z; camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); rule.resolution.set(innerWidth, innerHeight);
+  camera.left = mx - w / 2 / z; camera.right = mx + (innerWidth - w / 2) / z; camera.top = my + cy / z; camera.bottom = my - (innerHeight - cy) / z; camera.updateProjectionMatrix();
   draw();
 }
 addEventListener('resize', resize); document.fonts?.ready.then(resize);

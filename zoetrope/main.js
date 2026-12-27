@@ -78,17 +78,18 @@ function tell() {
   strip();
   return flashes ? `${flashes} flashes a turn: the balls ${cb ? 'bounce, slipping ' + slip(cb) : 'bounce on the spot'}; the pegs ${cp ? 'slip ' + slip(cp) : 'stand still'}. Between flashes you go on seeing the last one.` : 'Steady light: nothing is caught, so everything whirls past.';
 }
-let band = { top: 0, h: 1 };
+let band = { top: 0, h: 1, w: 1 };
 function draw() {
   table.rotation.y = held(turn, flashes) * TAU; mark();
-  renderer.setViewport(0, innerHeight - band.top - band.h, innerWidth, band.h);
+  renderer.setViewport(0, innerHeight - band.top - band.h, band.w, band.h);
   renderer.render(scene, camera);
 }
 function resize() {
-  const top = Math.max(...[...document.querySelectorAll('.intro, .readout')].map(el => el.getBoundingClientRect().bottom)) + 8, bottom = document.querySelector('.rail').getBoundingClientRect().top - 8;
-  const room = Math.max(80, bottom - top), h = Math.min(room, 640); band = { top: top + (room - h) / 2, h };      // never drawn taller than 640 pixels, so no ball grows into a large flickering patch
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); rule.resolution.set(innerWidth, band.h);
-  camera.aspect = innerWidth / band.h;
+  const [intro, read, rail] = ['.intro', '.readout', '.rail'].map(q => document.querySelector(q).getBoundingClientRect()), side = rail.left > innerWidth / 2;      // in a short wide window the rail stands at the right and the readout at the foot
+  const top = (side ? intro.bottom : Math.max(intro.bottom, read.bottom)) + 8, bottom = (side ? read.top || innerHeight : rail.top) - 8;
+  const room = Math.max(80, bottom - top), h = Math.min(room, 640); band = { top: top + (room - h) / 2, h, w: side ? rail.left : innerWidth };      // never drawn taller than 640 pixels, so no ball grows into a large flickering patch
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); rule.resolution.set(band.w, band.h);
+  camera.aspect = band.w / band.h;
   // Fit by trial: stand back, see where the table's rim and the top of the highest bounce land, and step in until they fill the band.
   const el = 38 * Math.PI / 180, half = Math.tan(camera.fov * Math.PI / 360), v = new THREE.Vector3(); let d = 14, aim = HIGH * .3;
   for (let pass = 0; pass < 5; pass++) {

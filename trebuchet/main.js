@@ -53,9 +53,9 @@ function tell() {
   $('pinv').textContent = $('pin').value + '°'; $('pin').setAttribute('aria-valuetext', `${$('pin').value} degrees: the sling lets go when it is that far short of the arm's line`);
 }
 function resize() {
-  const rail = document.querySelector('.rail').getBoundingClientRect(), high = rail.top < innerHeight * .3, read = $('readout').getBoundingClientRect(), foot = read.top > innerHeight / 2;
-  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, foot ? 0 : read.bottom, high ? rail.bottom : 0) + 12, bottom = (high ? (foot ? read.top : innerHeight) : rail.top) - 34, W = innerWidth, H = Math.max(140, bottom - top);
-  const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = W * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const rail = document.querySelector('.rail').getBoundingClientRect(), side = rail.left > innerWidth / 2, read = $('readout').getBoundingClientRect(), foot = read.top > innerHeight / 2;
+  const top = Math.max(document.querySelector('.intro').getBoundingClientRect().bottom, foot ? 0 : read.bottom) + 12, bottom = (side ? (foot ? read.top : innerHeight) : rail.top) - 34, W = side ? rail.left : innerWidth, H = Math.max(140, bottom - top);
+  const dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   wide = W > H * 1.6;                                                     // side by side where there is the width; else the engine above and the field below
   if (wide) { const dw = Math.min(W * .36, H * 1.2); zd = Math.min(dw / 19.4, H / 16.6); split = 12 + zd * 19.4; dx = 12 + zd * 11.8; base = bottom; zf = Math.min((W - split - 30) / 252, H / 100); fx = split + 22 + zf * 8; }
   else { const dh = H * .58; zd = Math.min((W - 24) / 19.4, dh / 16.6); dx = W / 2 + zd * 2.1; split = top + dh; base = bottom; zf = Math.min((W - 28) / 252, (H - dh - 14) / 100); fx = 14 + zf * 8; }
