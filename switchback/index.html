@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switchback: bend a roller coaster, then ride it</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23fbf4da'/><path d='M2 26C8 26 8 7 13 7s5 17 10 17 3-9 7-9M8 20v8M13 8v20M18 18v10' fill='none' stroke='%232440b8' stroke-width='2'/><circle cx='13' cy='6' r='3.5' fill='%23f0683f'/></svg>">
+<meta name="description" content="Pull a roller coaster into shape by hand, then ride it from the front seat. The train has only the height you give it: too little and it stops, too sharp a bend and it hurts.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="park" tabindex="0" role="application" aria-label="A roller coaster track on a ruled field. Drag a ball on the track up or down to change its height, and the ring on the ground under it to move it. From the keyboard: comma and full stop choose a ball, page up and page down raise and lower it, the arrows move it over the ground, Q and E turn the view."></canvas>
+<header class="panel intro">
+  <h1>Switchback</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+<output class="readout" id="readout" aria-live="off"></output>
+<form class="panel rail" id="rail" aria-label="The ride">
+  <div class="controls">
+    <button type="button" class="btn" id="ride">Ride</button>
+    <button type="button" class="btn ghost" id="seat">Watch from the ground</button>
+    <fieldset class="ratios" id="starts"><legend>Start from</legend>
+      <label><input type="radio" name="track" value="Out and back" checked><span>Out and back</span></label>
+      <label><input type="radio" name="track" value="With a loop"><span>With a loop</span></label>
+      <label><input type="radio" name="track" value="Figure of eight"><span>Figure of eight</span></label>
+    </fieldset>
+    <button type="button" class="btn ghost edit" id="more">Add a ball</button>
+    <button type="button" class="btn ghost edit" id="less">Take one out</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<div class="panel" id="nogl" hidden>
+  <h1>This ride needs WebGL</h1>
+  <p>Your browser did not offer it, so the track cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
