@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lighthouse: climb it, and light it</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23202a5c'/><path d='M12 28l1.5-16h5L20 28z' fill='%23f6efe2'/><path d='M12.9 20h6.4l.4 4h-7.2z' fill='%23d8412f'/><path d='M13 7h6v5h-6z' fill='%23ffd876'/><path d='M19 9l11-4v9zM13 9L2 5v9z' fill='%23ffd876' opacity='.5'/></svg>">
+<meta name="description" content="A lighthouse cut open from the door to the lamp. Climb it by scrolling, see why the lens is cut in rings, then give the light a flash of its own and find out how far off it can be seen.">
+<link rel="preload" href="../assets/fonts/sofia-sans-extra-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<nav class="top" aria-label="Page"><a href="../">Back to the hall</a><a href="#lens">The lens</a><a href="#character">Its flash</a><a href="#range">How far</a></nav>
+<main>
+  <section class="step hero" data-view="far"><h1>Light&shy;house</h1><p class="lead">Thirty-one metres of stone on a rock, and one lamp. The door is open. Climb it before dark.</p></section>
+  <section class="step" data-view="door"><h2>Walls for the sea</h2><p>At the door the stone is well over a metre thick, because this is where the waves arrive. At the gallery it is less than half of that. There is little up there but wind.</p></section>
+  <section class="step" data-view="stair"><h2><span data-steps>138</span> steps, one way up</h2><p>The stair winds up the inside of the wall and leaves the middle of the tower clear. Something has to come down it.</p></section>
+  <section class="step" data-view="rooms"><h2>Round rooms</h2><p>A kitchen, and bunks above it. Nothing with a straight back fits a round wall, so the table stands in the open and the bunks are built to the curve.</p></section>
+  <section class="step" data-view="watch"><h2>The weight in the well</h2><p>A clock turns the lens, and a weight drives the clock. It sinks down the middle of the tower through the night, and someone winds it up again before it lands.</p></section>
+  <section class="step tall" id="lens" data-view="lens"><h2>One lamp, gathered</h2><p>A bare lamp wastes its light on the sky, the rock and the ceiling. Each ring of the lens leans just enough to bend its share out level with the sea.</p>
+    <form class="tools"><fieldset><legend>Around the lamp</legend><label><input type="radio" name="glass" value="1" checked><span>The lens</span></label><label><input type="radio" name="glass" value="0"><span>Nothing</span></label></fieldset></form><p class="tell" id="lenstell" role="status"></p></section>
+  <section class="step tall" id="character" data-view="sea"><h2>Give it a name</h2><p>No two lights near each other flash alike. That is how a sailor in the dark knows which rock this is. Choose what this one says.</p>
+    <form class="tools"><fieldset><legend>Flashes</legend><label><input type="radio" name="n" value="1"><span>1</span></label><label><input type="radio" name="n" value="2"><span>2</span></label><label><input type="radio" name="n" value="3" checked><span>3</span></label><label><input type="radio" name="n" value="4"><span>4</span></label></fieldset>
+    <label for="period">Every <output id="periodv" aria-hidden="true"></output><input type="range" id="period" min="5" max="30" step="1" value="12"></label><canvas id="strip" width="600" height="60" aria-hidden="true"></canvas></form><p class="tell" id="nametell" role="status"></p></section>
+  <section class="step tall" id="range" data-view="off"><h2>Until the sea gets in the way</h2><p>The light does not give out. The sea is curved, and past a certain distance it stands between the lamp and you. Climbing the mast buys you more.</p>
+    <form class="tools"><label for="eye">Your eye, above the water <output id="eyev" aria-hidden="true"></output><input type="range" id="eye" min="1" max="30" step="1" value="3"></label><label for="tall">The rock and tower <output id="tallv" aria-hidden="true"></output><input type="range" id="tall" min="10" max="90" step="1" value="41"></label><svg id="curve" viewBox="0 0 340 96" aria-hidden="true"></svg></form><p class="tell" id="rangetell" role="status"></p></section>
+  <section class="step last" data-view="end"><h2>Left burning</h2><p>This rock is on no chart; it was made up for this page. The bending of the light and the curve of the sea are the real ones.</p><p><a href="#top" id="down">Back down to the door</a></p></section>
+</main>
+<div id="nogl" hidden><p>This page draws the tower with WebGL, which your browser did not offer. The words, the flash and the distances still work.</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
