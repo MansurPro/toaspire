@@ -163,6 +163,26 @@
         ],
         "createdAt": "2026-12-27T01:47:49.103Z",
         "reason": "agent decided: Placard Cream is one of the hall's five documented enamels (DESIGN.md) and cream with cobalt a shipped pairing; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans",
+        "files": [
+          "lighthouse/index.html",
+          "lighthouse/style.css"
+        ],
+        "createdAt": "2026-12-27T03:27:55.844Z",
+        "reason": "agent decided: Lighthouse is a separate surface with its own type, recorded in DESIGN.md under Lighthouse Climb; not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sofia sans extra condensed",
+        "files": [
+          "lighthouse/index.html",
+          "lighthouse/style.css"
+        ],
+        "createdAt": "2026-12-27T03:27:55.862Z",
+        "reason": "agent decided: Lighthouse is a separate surface with its own type, recorded in DESIGN.md under Lighthouse Climb; not user confirmed"
       }
     ]
   }
