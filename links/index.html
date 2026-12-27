@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Links: nine holes on ruled hills</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23231127'/><ellipse cx='17' cy='25' rx='12' ry='4' fill='%23fdd018'/><path d='M18 25V6' stroke='%23fbf4da' stroke-width='2'/><path d='M18 6l9 3.5-9 3.5z' fill='%23f0683f'/><circle cx='10' cy='24' r='2.5' fill='%23fbf4da'/></svg>">
+<meta name="description" content="Nine holes of golf on hills drawn in contour lines: read the slope, judge the wind, choose the club. Every course has a number, so a friend can play the same nine.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="land" tabindex="0" role="application" aria-label="A golf hole on a hillside drawn in contour lines, seen from behind the ball. Drag or the left and right arrows turn the aim, up and down change the power, 1 to 5 choose the club, Enter hits. The line at the foot of the page says how each stroke came out."></canvas>
+<header class="panel intro">
+  <h1>Links</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+<output class="readout" id="readout" aria-live="off"></output>
+<div class="pin" id="flag" aria-hidden="true"></div>
+<form class="panel rail" id="rail" aria-label="The stroke">
+  <div class="controls">
+    <button type="submit" class="btn" id="hit">Hit</button>
+    <fieldset class="ratios"><legend>Club</legend>
+      <label><input type="radio" name="club" value="0" checked><span>Wood</span></label>
+      <label><input type="radio" name="club" value="1"><span>Long iron</span></label>
+      <label><input type="radio" name="club" value="2"><span>Short iron</span></label>
+      <label><input type="radio" name="club" value="3"><span>Wedge</span></label>
+      <label><input type="radio" name="club" value="4"><span>Putter</span></label>
+    </fieldset>
+    <label class="field" for="power">Power <output id="powerv" aria-hidden="true"></output>
+      <input type="range" id="power" min="2" max="100" step="1" value="80"></label>
+    <label class="field" for="aim">Aim <output id="aimv" aria-hidden="true"></output>
+      <input type="range" id="aim" min="-90" max="90" step="0.5" value="0"></label>
+    <button type="button" class="btn ghost" id="over" aria-pressed="false">From above</button>
+    <button type="button" class="btn ghost" id="next">Next course</button>
+    <p id="said" role="status"></p>
+  </div>
+</form>
+<div class="panel" id="nogl" hidden>
+  <h1>This course needs WebGL</h1>
+  <p>Your browser did not offer it, so the land cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
