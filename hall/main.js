@@ -1,4 +1,4 @@
-// The hall, on foot: a yard with open-fronted pavilions fanned around it, one project framed in each.
+// The hall, on foot: a yard with terraces of open-fronted pavilions rising around it, one project framed in each.
 import * as THREE from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
@@ -91,19 +91,24 @@ export const PAVILIONS = [
   { name: 'Rooftops', g: '--cobalt', i: '--cream', href: '../rooftops/', img: 'rooftops', verb: 'Play', ar: 1456 / 839 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
-// Plots on an arc facing the gate: one for each pavilion and an empty one for whatever comes next. The fan never opens wider
-// than 136 degrees; with more pavilions the plots close up and the arc's radius grows so neighbours still clear each other.
-const STEP = Math.min(22, 136 / PAVILIONS.length) * Math.PI / 180, R = Math.max(16, (PW + .1) / Math.sin(STEP / 2)), EDGE = R + 13;
-// +x is on your left as you face them, so the first pavilion stands at the left.
-export const plot = k => { const a = (PAVILIONS.length / 2 - k) * STEP; return { a, x: Math.sin(a) * R, z: Math.cos(a) * R }; };
+// A bowl: terraces of plots around the yard, each four metres above the one before so its signs show over the roofs in front, open at the gate behind you.
+// Four stairs run up between them. Each terrace fills from its middle outward; a new one is begun when the last is full.
+const RISE = 4, ROW = 14, FIRST = 22, rowR = n => FIRST + n * ROW, AISLES = [-90, -30, 30, 90, 150], SLOTS = [];
+for (let row = 0; row < 8; row++) {
+  const wide = 2 * Math.asin((PW + .1) / rowR(row)), gap = 2 / rowR(row), line = [];
+  for (const end of AISLES) { const room = Math.PI / 3 - 2 * gap, n = Math.floor(room / wide), mid = (end - 30) * Math.PI / 180; for (let k = 0; k < n; k++) line.push(mid + (k - (n - 1) / 2) * room / n); }
+  for (const a of line.sort((u, v) => Math.abs(u) - Math.abs(v) || v - u)) SLOTS.push({ a, row, y: row * RISE, x: Math.sin(a) * rowR(row), z: Math.cos(a) * rowR(row) });
+}
+export const plot = k => SLOTS[k], ROWS = plot(PAVILIONS.length).row + 1, EDGE = rowR(ROWS - 1) + PD + 4;
+// How high the ground is, this far from the middle: level where the pavilions stand, a stair between.
+export const ground = r => { const k = Math.floor((r - FIRST + 3) / ROW), t = (r - FIRST + 3) - k * ROW; return r < FIRST - 3 ? 0 : Math.min(k + clamp((t - 8.6) / (ROW - 8.6), 0, 1), ROWS - 1) * RISE; };
 for (const [k, p] of PAVILIONS.entries()) Object.assign(p, plot(k));
 // A point in a pavilion's own frame: x across its front, z into its depth.
 export const local = (p, x, z) => { const dx = x - p.x, dz = z - p.z, c = Math.cos(p.a), s = Math.sin(p.a); return [dx * c - dz * s, dx * s + dz * c]; };
 const world = (p, lx, lz) => { const c = Math.cos(p.a), s = Math.sin(p.a); return [p.x + lx * c + lz * s, p.z - lx * s + lz * c]; };
 export const inside = (x, z) => PAVILIONS.find(p => { const [lx, lz] = local(p, x, z); return Math.abs(lx) < PW && lz > 0 && lz < PD; }) || null;
 // Every pavilion is three walls (two sides and a back); its front is open.
-// A wide window starts far enough back to see every pavilion whole; a tall one cannot, so it starts close with three filling its width.
-const START = [0, TALL ? R - 18 : clamp(Math.min(...PAVILIONS.flatMap(p => [[-PW, 0], [PW, 0], [-PW, PD], [PW, PD]].map(([lx, lz]) => { const [x, z] = world(p, lx, lz); return z - Math.abs(x) / (Math.tan(FOV * Math.PI / 360) * innerWidth / innerHeight); }))) - 1, -(EDGE - 2), -9)];
+const START = [0, TALL ? 2 : -9];                                         // a wide window starts further back, and sees more of the bowl
 const WALLS = PAVILIONS.flatMap(p => [[-PW, 0, -PW, PD], [PW, 0, PW, PD], [-PW, PD, PW, PD]].map(([a, b, c, d]) => [...world(p, a, b), ...world(p, c, d)]));
 // Move by (dx, dz), then slide off any wall you ended up too close to, and stay in the yard.
 export function walk(x, z, dx, dz, r = .4) {
@@ -157,22 +162,24 @@ function sign(parent, text, ink, y, h, z, flat = false) {
 }
 const loader = new THREE.TextureLoader();
 function build() {
-  // the yard: one flat ground, a ring of paving centred where the pavilions face, and a ring at its edge
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 64).rotateX(-Math.PI / 2), faceMat[YARD.g]); scene.add(floor);
-  const rings = [];
-  for (const [rad, n] of [[R - 5, 192], [EDGE + 1.5, 256]]) for (let k = 0; k < n; k++) { const a = k / n * 6.2832, b = (k + 1) / n * 6.2832; rings.push(Math.sin(a) * rad, .01, Math.cos(a) * rad, Math.sin(b) * rad, .01, Math.cos(b) * rad); }
+  // the ground: one flat colour, its terraces told by a ring at every step of the stairs
+  const profile = [[0, 0]], rings = [], ringAt = (rad, y) => { const n = 192; for (let k = 0; k < n; k++) { const a = k / n * 6.2832, b = (k + 1) / n * 6.2832; rings.push(Math.sin(a) * rad, y, Math.cos(a) * rad, Math.sin(b) * rad, y, Math.cos(b) * rad); } };
+  ringAt(FIRST - 5, .01);
+  for (let k = 0; k < ROWS; k++) { profile.push([rowR(k) - 3, k * RISE], [rowR(k) + 5.6, k * RISE]); if (k < ROWS - 1) for (let q = 0; q <= 8; q++) { const rad = rowR(k) + 5.6 + (ROW - 8.6) * q / 8; ringAt(rad, ground(rad) + .02); } }
+  profile.push([EDGE + 1.5, (ROWS - 1) * RISE]); ringAt(EDGE + 1.5, (ROWS - 1) * RISE + .02);
+  scene.add(new THREE.Mesh(new THREE.LatheGeometry(profile.map(q => new THREE.Vector2(...q)), 192), faceMat[YARD.g]));
   ruled(scene, rings, YARD.i);
   sign(scene, 'Walk the hall.', tone[YARD.i].str, 0, TALL ? .55 : 1.3, START[1] + (TALL ? 2.6 : innerHeight < 760 ? 5.4 : 3.6), true);      // further off in a short window, clear of the list of places
   // the empty plot: a dashed outline on the ground where the next pavilion will stand
   const next = Object.assign({ name: 'Next plot' }, plot(PAVILIONS.length)), g = new THREE.Group(), dash = [];
-  g.position.set(next.x, 0, next.z); g.rotation.y = next.a; scene.add(g);
+  g.position.set(next.x, next.y, next.z); g.rotation.y = next.a; scene.add(g);
   const side = (ax, az, bx, bz) => { for (let k = 0; k < 10; k += 2) dash.push(ax + (bx - ax) * k / 10, .01, az + (bz - az) * k / 10, ax + (bx - ax) * (k + 1) / 10, .01, az + (bz - az) * (k + 1) / 10); };
   side(-PW, 0, PW, 0); side(PW, 0, PW, PD); side(PW, PD, -PW, PD); side(-PW, PD, -PW, 0);
   ruled(g, dash, YARD.i); sign(g, 'Next plot', tone[YARD.i].str, 0, .8, 1.1, true);
   nextPlot = next;
 
   for (const p of PAVILIONS) {
-    const g = p.group = new THREE.Group(); g.position.set(p.x, 0, p.z); g.rotation.y = p.a; scene.add(g);
+    const g = p.group = new THREE.Group(); g.position.set(p.x, p.y, p.z); g.rotation.y = p.a; scene.add(g);
     const f = faceMat[p.g], x = PW, d = PD, h = PH, ink = tone[p.i].str;
     quad(g, f, [-x, .005, 0], [x, .005, 0], [x, .005, d], [-x, .005, d]); quad(g, f, [-x, h, 0], [x, h, 0], [x, h, d], [-x, h, d]);      // floor, roof
     quad(g, f, [-x, 0, 0], [-x, 0, d], [-x, h, d], [-x, h, 0]); quad(g, f, [x, 0, 0], [x, 0, d], [x, h, d], [x, h, 0]);                  // sides
@@ -219,7 +226,7 @@ function onPicture(px, py) {                                             // does
   if (!near) return false;
   const [hw, y0, fh] = near.frame; let x0 = 1e9, x1 = -1e9, ya = 1e9, yb = -1e9;
   for (const [lx, y] of [[-hw, y0], [hw, y0], [-hw, y0 + fh], [hw, y0 + fh]]) {
-    const [wx, wz] = world(near, lx, PD); _v.set(wx, y, wz).project(camera);
+    const [wx, wz] = world(near, lx, PD); _v.set(wx, near.y + y, wz).project(camera);
     const sx = (_v.x + 1) / 2 * innerWidth, sy = (1 - _v.y) / 2 * innerHeight; x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); ya = Math.min(ya, sy); yb = Math.max(yb, sy);
   }
   return px >= x0 && px <= x1 && py >= ya && py <= yb;
@@ -260,7 +267,7 @@ function frame(now) {
   const push = Math.max(1, Math.hypot(fwd, strafe));                    // a diagonal is no faster than straight ahead, so no single step is long enough to cross a wall
   for (let k = 0; k < 2; k++) [me.x, me.z] = walk(me.x, me.z, (s * fwd - c * strafe) * sp / push / 2, (c * fwd + s * strafe) * sp / push / 2);
   if (!reduce) me.bob += (fwd || strafe ? 9 : 0) * dt;
-  camera.position.set(me.x, EYE + Math.sin(me.bob) * .035, me.z);
+  camera.position.set(me.x, ground(Math.hypot(me.x, me.z)) + EYE + Math.sin(me.bob) * .035, me.z);
   camera.rotation.set(0, 0, 0); camera.rotateY(me.yaw + Math.PI); camera.rotateX(me.pitch);        // a camera looks down -z, so turn it round to face the pavilions
 
   const here = inside(me.x, me.z), place = here || YARD;
@@ -298,6 +305,9 @@ if (location.search.includes('test')) {
   console.assert(inside(x, z) === p, 'a side wall keeps you in', local(p, x, z));
   [x, z] = [0, 0]; for (let i = 0; i < 400; i++) [x, z] = walk(x, z, 0, -.2);
   console.assert(Math.hypot(x, z) <= EDGE + 1e-9, 'the yard has an edge', x, z);
+  console.assert(PAVILIONS.every((q, k) => PAVILIONS.slice(k + 1).every(o => o.row !== q.row || Math.hypot(o.x - q.x, o.z - q.z) >= PW * 2 + .1)) && PAVILIONS.every(q => [0, PD].every(d => [-PW, 0, PW].every(w => Math.abs(ground(Math.hypot(...world(q, w, d))) - q.y) < 1e-9))), 'pavilions stand clear of each other, on level ground');
+  [x, z] = [0, 0]; for (let i = 0; i < 1200; i++) [x, z] = walk(x, z, Math.sin(Math.PI / 6) * .07, Math.cos(Math.PI / 6) * .07);
+  console.assert(Math.hypot(x, z) > EDGE - .1 && ground(Math.hypot(x, z)) === (ROWS - 1) * RISE, 'a stair runs clear from the yard to the top', x, z);
   console.assert(PAVILIONS.every(q => tone[q.g] && tone[q.i] && q.g !== q.i) && WALLS.length === PAVILIONS.length * 3 && places.length === PAVILIONS.length + 2 && PAVILIONS.every((q, k) => places[k + 1].getAttribute('href') === q.href), 'every pavilion has two colours and three walls, and the list of places matches them');
   console.log('HALL SELFTEST DONE');
 }

@@ -72,3 +72,9 @@ h1 { font: 800 clamp(2.25rem, 5vw, 3.75rem)/0.95 var(--display); letter-spacing:
   #stick.used::before, #stick.used::after { display: none; }
   .plan a, .plan button { min-height: 44px; }
 }
+/* A phone on its side: the placard steps back to its name and the way out from the start, so the bowl can be seen. */
+@media (max-height: 560px) {
+  #how { display: none; }
+  .intro { width: auto; padding: 0.7rem 1rem; }
+  h1 { font-size: 1.375rem; line-height: 1.1; margin-bottom: 0.2rem; }
+}

@@ -153,6 +153,6 @@ Use a throwaway Chrome profile as above, and close that Chrome when done. What w
 3. `index.html`: add a `<section class="sec sec-NAME" id="NAME" data-stop>` wall before `#made`, a link in the Exhibits menu at the top, and a button on the closing wall.
 4. `hub.css`: give the wall a ground/ink pair (`--g`, `--i`), add it to the flex rules, and flip the side of the walls after it so placards keep alternating.
 5. `hub.js`: write a figure generator that returns `[positions, sizes]`, add it to `figs` in page order, and add its name (`FIGURES`), its note (`NOTES`) and its height (`FIG_TOP`). The shader needs no change.
-6. `hall/`: add the project to `PAVILIONS` in `main.js` and to the list of places in `index.html` (the self-check compares the two). The fan of plots respaces itself.
+6. `hall/`: add the project to `PAVILIONS` in `main.js` and to the list of places in `index.html` (the self-check compares the two). The terraces fill from the middle outward, and a new one is begun when the last is full.
 
 The sand plate keeps every figure in one float texture (a block of rows per figure, one texel per grain) and the shader looks each grain up by its index, so figures are not limited by vertex attributes. It needs WebGL 2.
