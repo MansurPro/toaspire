@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit House: a small house in pieces, and how it goes together</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23135241'/><path d='M5 15L16 6l11 9' fill='none' stroke='%23f0683f' stroke-width='3.5'/><path d='M8 16v10h16V16l-8-6.5z' fill='%23fbf4da'/><path d='M14 26v-7h5v7' fill='%23135241'/></svg>">
+<meta name="description" content="A concept for a small timber house, laid out as a kit on a cutting mat. Scroll to put it up piece by piece, move the sun round it, and slice it open.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="model" aria-hidden="true"></canvas>
+<nav class="top" aria-label="Page">
+  <a href="../">Back to the hall</a>
+  <a href="#sun">The sun</a>
+  <a href="#cut">Inside</a>
+  <a href="#parts">Parts</a>
+</nav>
+<main>
+  <section class="step hero" id="kit" data-view="flat">
+    <h1>Kit House</h1>
+    <p class="lead">A small house in <span data-count>221</span> pieces, laid out in the order you will want them. Scroll, and put it up.</p>
+  </section>
+  <section class="step" data-view="floor" data-stage="0">
+    <h2>Twelve piles, level.</h2>
+    <p>No slab. Six beams rest on the piles and the boards run across them, so the ground underneath stays ground.</p>
+  </section>
+  <section class="step" data-view="frame" data-stage="1">
+    <h2>Six frames, all the same.</h2>
+    <p>Two posts, a tie and two rafters make a frame. Stand one every <span class="n">2.16 m</span> and run the purlins through them.</p>
+  </section>
+  <section class="step" data-view="walls" data-stage="2">
+    <h2>The south side is mostly window.</h2>
+    <p>Panels fill the bays. Glass goes where the winter sun will be; the north side keeps two small openings and its warmth.</p>
+  </section>
+  <section class="step" data-view="roof" data-stage="3">
+    <h2>A steep roof, and it sticks out.</h2>
+    <p>Twenty sheets, then forty-two battens. The eaves reach past the wall on purpose. You will see why when the sun comes round.</p>
+  </section>
+  <section class="step" data-view="rooms" data-stage="4">
+    <h2>A deck, a loft, a stove.</h2>
+    <p>One room to live in, one to sleep in, and a loft up a ladder for whoever gets there first.</p>
+  </section>
+  <section class="step tall" id="sun" data-view="sun">
+    <h2>Shade in June, sun in December.</h2>
+    <p>The eaves stop the high summer sun and let the low winter sun straight in. Move it and see.</p>
+    <form class="tools" id="sunform">
+      <label for="hour">Hour <output id="hourv" aria-hidden="true"></output><input type="range" id="hour" min="4" max="20" step="0.1" value="12"></label>
+      <label for="month">Month <output id="monthv" aria-hidden="true"></output><input type="range" id="month" min="1" max="12" step="1" value="12"></label>
+      <label for="lat">Latitude <output id="latv" aria-hidden="true"></output><input type="range" id="lat" min="0" max="66" step="1" value="45"></label>
+      <button type="button" id="day">Run the day</button>
+    </form>
+    <p class="tell" id="suntell" role="status"></p>
+  </section>
+  <section class="step tall" id="cut" data-view="cut">
+    <h2>Slice it anywhere.</h2>
+    <p>The cut face shows in orange, the way a section is drawn.</p>
+    <form class="tools" id="cutform">
+      <label for="slice">Cut from the south <output id="slicev" aria-hidden="true"></output><input type="range" id="slice" min="0" max="1" step="0.005" value="0.52"></label>
+    </form>
+    <p class="tell" id="cuttell"></p>
+  </section>
+  <section class="sheet" id="parts">
+    <div class="wrap">
+      <h2>What is in the box</h2>
+      <p>Added up from the model on this page, not from a brochure.</p>
+      <table>
+        <thead><tr><th scope="col">Piece</th><th scope="col">How many</th><th scope="col">Longest</th><th scope="col">End to end</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="small">Kit House is a concept made for this collection. Nobody sells it, and nobody has checked it against a building code.</p>
+      <p><a href="#kit">Take it apart again</a></p>
+    </div>
+  </section>
+</main>
+<div id="nogl" hidden><p>This page draws a model with WebGL, which your browser did not offer. The words and the parts list still work.</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

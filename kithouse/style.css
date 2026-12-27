@@ -1,0 +1,71 @@
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("../assets/fonts/atkinson-hyperlegible-700-latin.woff2") format("woff2"); }
+
+/* A model-maker's bench: a green cutting mat with its printed grid, pale wood and card on it, one lamp. Not the hall's enamel walls; a room of its own. */
+:root {
+  --mat: oklch(0.4 0.075 168);
+  --print: oklch(0.72 0.08 165);
+  --card: oklch(0.965 0.02 95);
+  --paint: oklch(0.67 0.185 36);
+  --ink: oklch(0.22 0.035 168);
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Atkinson Hyperlegible", sans-serif;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scrollbar-color: var(--print) var(--mat); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--mat); color: var(--card); font: 400 1.1875rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--paint); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--card); outline-offset: 4px; }
+a { color: inherit; font-weight: 700; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+h1, h2 { font-family: var(--display); font-weight: 800; margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(3.75rem, 11vw, 9rem); line-height: 0.88; }
+h2 { font-size: clamp(2.125rem, 4.2vw, 3.5rem); line-height: 0.98; }
+p { margin: 0; max-width: 34ch; text-wrap: pretty; }
+
+#model { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.top { position: fixed; z-index: 3; top: 0; left: 0; right: 0; padding: 1rem var(--pad); display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 1rem; }
+.top a { text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; } .top a:hover { border-color: currentColor; } .top a:first-child { margin-right: auto; }
+
+.listing .top { color: var(--ink); background: var(--card); }
+main { position: relative; z-index: 1; pointer-events: none; }      /* the model behind can be turned by hand between the words */
+.step { min-height: 125vh; padding: 0 var(--pad); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.1rem; }
+.step > * { max-width: min(27rem, 40vw); }
+.step h2 { max-width: min(30rem, 42vw); }
+.hero { min-height: 100vh; min-height: 100svh; justify-content: flex-end; padding-bottom: clamp(2rem, 8vh, 5rem); }
+.hero h1 { max-width: none; } .hero .lead { max-width: 30ch; font-size: 1.375rem; line-height: 1.4; }
+.tall { min-height: 170vh; }
+.n { white-space: nowrap; }
+
+/* the two places where the model is worked: a slip of card with its controls, as a jig sits on the mat */
+.tools { pointer-events: auto; width: min(24rem, 40vw); display: grid; gap: 0.9rem; background: var(--card); color: var(--ink); padding: 1.1rem 1.2rem 1.2rem; }
+.tools label { display: grid; grid-template-columns: 1fr auto; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.tools output { font-variant-numeric: tabular-nums; }
+.tools input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tools input::-webkit-slider-runnable-track { height: 3px; background: var(--ink); } .tools input::-moz-range-track { height: 3px; background: var(--ink); }
+.tools input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.25rem; height: 1.25rem; margin-top: calc(-0.625rem + 1.5px); border-radius: 50%; background: var(--paint); border: 3px solid var(--ink); } .tools input::-moz-range-thumb { width: 1rem; height: 1rem; border-radius: 50%; background: var(--paint); border: 3px solid var(--ink); }
+.tools button { font: 800 1.0625rem/1 var(--display); background: var(--ink); color: var(--card); border: 0; padding: 0.85rem 1rem; cursor: pointer; } .tools button:hover { background: var(--mat); }
+.tools :focus-visible { outline-color: var(--ink); }
+.tell { font-weight: 700; font-variant-numeric: tabular-nums; min-height: 4.5em; }
+
+.sheet { pointer-events: auto; background: var(--card); color: var(--ink); padding: clamp(3rem, 9vw, 7rem) var(--pad); }
+.sheet .wrap { max-width: 56rem; margin: 0 auto; display: grid; gap: 1.5rem; } .sheet p { max-width: 60ch; }
+.sheet ::selection { background: var(--ink); color: var(--card); } .sheet :focus-visible { outline-color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--ink); } th:first-child, td:first-child { text-align: left; } td:last-child, th:last-child { padding-right: 0; } td { white-space: nowrap; }
+thead th { border-bottom-width: 3px; vertical-align: bottom; } tbody th[colspan] { padding-top: 1.75rem; font: 800 1.375rem/1.1 var(--display); letter-spacing: -0.02em; border-bottom-width: 3px; } tbody th[scope="row"] { font-weight: 400; } tfoot td, tfoot th { font-weight: 700; }
+.small { font-size: 1rem; }
+#nogl { position: fixed; z-index: 4; right: var(--pad); bottom: var(--pad); background: var(--card); color: var(--ink); padding: 1rem; }
+
+/* On a phone the model takes the upper half and the words stand below it on the mat. */
+@media (max-width: 760px) {
+  .step { justify-content: flex-end; padding-bottom: 9vh; } .step > *, .step h2 { max-width: 100%; } .tools { width: 100%; }
+  .step p { max-width: 38ch; } .top { font-size: 0.9375rem; gap: 0.25rem 1rem; padding: 0.7rem var(--pad); }
+  .tall > p:not(.tell) { display: none; } .tall { padding-bottom: 4vh; gap: 0.8rem; } .tools { gap: 0.4rem; padding: 0.8rem 1rem 0.9rem; }      /* the controls and the house share one window */
+  .tell { min-height: 4.5em; font-size: 1rem; } th, td { padding-right: 0.5rem; }
+}
+@media (pointer: coarse) { .tools input { height: 2.75rem; } .top a { padding: 0.6rem 0; } }
+@media (max-height: 560px) and (min-width: 700px) { h2 { font-size: 1.75rem; } .step { gap: 0.6rem; font-size: 1rem; } .tools { gap: 0.3rem; padding: 0.7rem 0.9rem; } .tools input { height: 1.6rem; } .tell { min-height: 3em; } h1 { font-size: 4.5rem; } }

@@ -39,7 +39,7 @@ Each picture opens the live page.
 | [![Cam](assets/img/cam.webp)](https://mansurpro.github.io/toaspire/cam/)<br>**[Cam](https://mansurpro.github.io/toaspire/cam/)** | [![Leap](assets/img/leap.webp)](https://mansurpro.github.io/toaspire/leap/)<br>**[Leap](https://mansurpro.github.io/toaspire/leap/)** | [![Queens](assets/img/queens.webp)](https://mansurpro.github.io/toaspire/queens/)<br>**[Queens](https://mansurpro.github.io/toaspire/queens/)** |
 | [![Tack](assets/img/tack.webp)](https://mansurpro.github.io/toaspire/tack/)<br>**[Tack](https://mansurpro.github.io/toaspire/tack/)** | [![Floor](assets/img/floor.webp)](https://mansurpro.github.io/toaspire/floor/)<br>**[Floor](https://mansurpro.github.io/toaspire/floor/)** | [![Rooftops](assets/img/rooftops.webp)](https://mansurpro.github.io/toaspire/rooftops/)<br>**[Rooftops](https://mansurpro.github.io/toaspire/rooftops/)** |
 | [![Switchback](assets/img/switchback.webp)](https://mansurpro.github.io/toaspire/switchback/)<br>**[Switchback](https://mansurpro.github.io/toaspire/switchback/)** | [![Links](assets/img/links.webp)](https://mansurpro.github.io/toaspire/links/)<br>**[Links](https://mansurpro.github.io/toaspire/links/)** | [![Tramlines](assets/img/tramlines.webp)](https://mansurpro.github.io/toaspire/tramlines/)<br>**[Tramlines](https://mansurpro.github.io/toaspire/tramlines/)** |
-| [![Piste](assets/img/piste.webp)](https://mansurpro.github.io/toaspire/piste/)<br>**[Piste](https://mansurpro.github.io/toaspire/piste/)** | [![Dogfight](assets/img/dogfight.webp)](https://mansurpro.github.io/toaspire/dogfight/)<br>**[Dogfight](https://mansurpro.github.io/toaspire/dogfight/)** | |
+| [![Piste](assets/img/piste.webp)](https://mansurpro.github.io/toaspire/piste/)<br>**[Piste](https://mansurpro.github.io/toaspire/piste/)** | [![Dogfight](assets/img/dogfight.webp)](https://mansurpro.github.io/toaspire/dogfight/)<br>**[Dogfight](https://mansurpro.github.io/toaspire/dogfight/)** | [![Kit House](assets/img/kithouse.webp)](https://mansurpro.github.io/toaspire/kithouse/)<br>**[Kit House](https://mansurpro.github.io/toaspire/kithouse/)** |
 
 ## Running it
 
@@ -131,7 +131,8 @@ Each picture opens the live page.
 | `tramlines/` | Transit game: lay four tram lines through a growing town whose crowds reverse from morning to night, with only so much rail |
 | `piste/` | Ski race: carve, tuck and jump down a numbered mountain through the gates, against a pacer and then your own best run |
 | `dogfight/` | Flying game: a biplane against patrol after patrol over ruled fields, height traded for speed and every shot led |
-| `hall/` | The hub again as a first-person walk: a yard with eighty-three flat-coloured pavilions, one project framed in each |
+| `kithouse/` | A 3D website for a concept house: 221 pieces on a cutting mat that build themselves as you scroll, a sun to move and a section to cut |
+| `hall/` | The hub again as a first-person walk: a yard with eighty-four flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
