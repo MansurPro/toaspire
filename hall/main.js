@@ -92,6 +92,7 @@ export const PAVILIONS = [
   { name: 'Switchback', g: '--cream', i: '--cobalt', href: '../switchback/', img: 'switchback', verb: 'Ride', ar: 1456 / 839 },
   { name: 'Links', g: '--ink', i: '--yellow', href: '../links/', img: 'links', verb: 'Play', ar: 1456 / 839 },
   { name: 'Tramlines', g: '--tomato', i: '--ink', href: '../tramlines/', img: 'tramlines', verb: 'Play', ar: 1456 / 839 },
+  { name: 'Piste', g: '--cobalt', i: '--cream', href: '../piste/', img: 'piste', verb: 'Ski', ar: 1456 / 839 },
 ];
 const PW = 3, PD = 5, PH = 4.4, EYE = 1.6, TALL = innerWidth < innerHeight, FOV = TALL ? 84 : 70;
 // A bowl: terraces of plots around the yard, each four metres above the one before so its signs show over the roofs in front, open at the gate behind you.
