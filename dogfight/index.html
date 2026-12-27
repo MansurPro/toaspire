@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dogfight: biplanes over ruled fields</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f0683f'/><path d='M3 11h26M3 18h26M8 11v7M24 11v7' stroke='%23231127' stroke-width='3'/><circle cx='16' cy='15' r='5' fill='%23fbf4da' stroke='%23231127' stroke-width='2'/><path d='M11 27h10' stroke='%23231127' stroke-width='3'/></svg>">
+<meta name="description" content="Fly a biplane against patrol after patrol. Trade height for speed, get behind them, and shoot where they are going to be.">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="sky" tabindex="0" role="application" aria-label="A sky over ruled fields, seen from behind your aeroplane. The arrows or W, A, S and D fly it: left and right bank and turn, up climbs, down dives. The space bar fires. The line at the foot of the page says how the fight is going."></canvas>
+<header class="panel intro">
+  <h1>Dogfight</h1>
+  <p><a href="../">Back to the hall</a></p>
+</header>
+<output class="readout" id="readout" aria-live="off"></output>
+<div class="sight" id="sight" aria-hidden="true"></div>
+<div id="marks" aria-hidden="true"></div>
+<button type="button" class="btn leap" id="fire" aria-label="Fire">Fire</button>
+<div class="panel rail" id="rail">
+  <div class="controls">
+    <button type="button" class="btn" id="again">Start again</button>
+    <p id="said" role="status"></p>
+  </div>
+</div>
+<div class="panel" id="nogl" hidden>
+  <h1>This sky needs WebGL</h1>
+  <p>Your browser did not offer it, so the aeroplanes cannot be drawn here.</p>
+  <p><a href="../">Back to the hall</a></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
