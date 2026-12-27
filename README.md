@@ -37,7 +37,7 @@ Each picture opens the live page.
 | [![Snowflake](assets/img/snowflake.webp)](https://mansurpro.github.io/toaspire/snowflake/)<br>**[Snowflake](https://mansurpro.github.io/toaspire/snowflake/)** | [![Doors](assets/img/doors.webp)](https://mansurpro.github.io/toaspire/doors/)<br>**[Doors](https://mansurpro.github.io/toaspire/doors/)** | [![Lens](assets/img/lens.webp)](https://mansurpro.github.io/toaspire/lens/)<br>**[Lens](https://mansurpro.github.io/toaspire/lens/)** |
 | [![Truss](assets/img/truss.webp)](https://mansurpro.github.io/toaspire/truss/)<br>**[Truss](https://mansurpro.github.io/toaspire/truss/)** | [![Shuffle](assets/img/shuffle.webp)](https://mansurpro.github.io/toaspire/shuffle/)<br>**[Shuffle](https://mansurpro.github.io/toaspire/shuffle/)** | [![Needles](assets/img/needles.webp)](https://mansurpro.github.io/toaspire/needles/)<br>**[Needles](https://mansurpro.github.io/toaspire/needles/)** |
 | [![Cam](assets/img/cam.webp)](https://mansurpro.github.io/toaspire/cam/)<br>**[Cam](https://mansurpro.github.io/toaspire/cam/)** | [![Leap](assets/img/leap.webp)](https://mansurpro.github.io/toaspire/leap/)<br>**[Leap](https://mansurpro.github.io/toaspire/leap/)** | [![Queens](assets/img/queens.webp)](https://mansurpro.github.io/toaspire/queens/)<br>**[Queens](https://mansurpro.github.io/toaspire/queens/)** |
-| [![Tack](assets/img/tack.webp)](https://mansurpro.github.io/toaspire/tack/)<br>**[Tack](https://mansurpro.github.io/toaspire/tack/)** | [![Floor](assets/img/floor.webp)](https://mansurpro.github.io/toaspire/floor/)<br>**[Floor](https://mansurpro.github.io/toaspire/floor/)** | |
+| [![Tack](assets/img/tack.webp)](https://mansurpro.github.io/toaspire/tack/)<br>**[Tack](https://mansurpro.github.io/toaspire/tack/)** | [![Floor](assets/img/floor.webp)](https://mansurpro.github.io/toaspire/floor/)<br>**[Floor](https://mansurpro.github.io/toaspire/floor/)** | [![Rooftops](assets/img/rooftops.webp)](https://mansurpro.github.io/toaspire/rooftops/)<br>**[Rooftops](https://mansurpro.github.io/toaspire/rooftops/)** |
 
 ## Running it
 
@@ -123,7 +123,8 @@ Each picture opens the live page.
 | `queens/` | Board puzzle: eight queens, none able to take another, on a board that shows what is covered |
 | `tack/` | Sailing game: beat a boat upwind to a buoy when she cannot point at the wind |
 | `floor/` | Drawing toy: a chequered floor in true perspective, made by ruler alone |
-| `hall/` | The hub again as a first-person walk: a yard with seventy-seven flat-coloured pavilions, one project framed in each |
+| `rooftops/` | Running and leaping game: five letters over the roofs of a town, against a postman who runs by the same rules |
+| `hall/` | The hub again as a first-person walk: a yard with seventy-eight flat-coloured pavilions, one project framed in each |
 
 Self-checks: add `?test` to any page and read the browser console. When re-testing after an edit, reload without the cache: the bundled Python server sends no cache headers, and Chrome will reuse old scripts and styles.
 
