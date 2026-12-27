@@ -147,6 +147,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: var
 .mark { font: 800 1.5rem/1 var(--display); letter-spacing: -0.03em; }
 .intro { width: min(27rem, 100%); margin-top: auto; position: sticky; bottom: var(--pad); }
 .sec-plate > h1 + .intro { margin-top: clamp(2rem, 28vh, 22rem); }
+.start { margin-top: 1rem; }
+@media (pointer: coarse) { .start { line-height: 2.2; } }      /* room for a thumb between the lines */
 .gestures { display: flex; gap: 1.25rem; list-style: none; margin: 1rem 0 0; padding: 0; font-weight: 700; font-size: 0.9375rem; }
 .gestures li { display: grid; justify-items: start; gap: 0.3rem; }
 .gestures svg { width: 3rem; height: 3rem; }
